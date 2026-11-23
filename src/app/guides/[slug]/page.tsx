@@ -96,7 +96,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
       '@type': 'Organization',
       name: 'BengalCampus',
       url: 'https://bengalcampus.in',
-      logo: 'https://bengalcampus.in/icon.svg',
+      logo: 'https://bengalcampus.in/logo.png',
     },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,

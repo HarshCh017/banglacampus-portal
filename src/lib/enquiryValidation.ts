@@ -28,6 +28,9 @@ export const studentEnquirySchema = z.object({
     .max(80, 'Full name cannot exceed 80 characters')
     .regex(/^[\p{L}\s.'-]+$/u, 'Full name should only contain letters, spaces, and standard name characters'),
 
+  // Mobile / WhatsApp Phone Number
+  phone: z.string().trim().optional(),
+
   // Field 2: Class 10 Percentage
   class10Percentage: z
     .number({ invalid_type_error: 'Please enter a valid percentage' })

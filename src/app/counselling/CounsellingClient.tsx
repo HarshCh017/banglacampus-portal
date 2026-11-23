@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { INDIAN_STATES_AND_UTS } from '@/data/indianStates';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -14,11 +15,16 @@ import {
   GraduationCap,
   Sparkles,
   Loader2,
+  MapPin,
+  ChevronDown,
 } from 'lucide-react';
 
 export function CounsellingClient() {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
+  const [class10Percentage, setClass10Percentage] = useState('');
+  const [class12Percentage, setClass12Percentage] = useState('');
+  const [state, setState] = useState('West Bengal');
   const [rank, setRank] = useState('');
   const [branch, setBranch] = useState('Computer Science & Engineering');
   const [consent, setConsent] = useState(true);
@@ -49,9 +55,26 @@ export function CounsellingClient() {
     e.preventDefault();
     setErrorMsg('');
 
+    if (name.trim().length < 2) {
+      setErrorMsg('Please enter your full name (minimum 2 characters).');
+      return;
+    }
+
     const cleanMobile = mobile.replace(/[^0-9]/g, '');
     if (cleanMobile.length !== 10) {
       setErrorMsg('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    const p10 = parseFloat(class10Percentage);
+    if (class10Percentage && (isNaN(p10) || p10 < 30 || p10 > 100)) {
+      setErrorMsg('Please enter a valid Class 10 percentage between 30 and 100.');
+      return;
+    }
+
+    const p12 = parseFloat(class12Percentage);
+    if (class12Percentage && (isNaN(p12) || p12 < 30 || p12 > 100)) {
+      setErrorMsg('Please enter a valid Class 12 percentage between 30 and 100.');
       return;
     }
 
@@ -67,13 +90,21 @@ export function CounsellingClient() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          fullName: name.trim(),
           studentName: name.trim(),
+          phone: cleanMobile,
           mobileNumber: cleanMobile,
-          state: 'West Bengal',
+          class10Percentage: !isNaN(p10) ? p10 : undefined,
+          class12Percentage: !isNaN(p12) ? p12 : undefined,
+          state: state || 'West Bengal',
+          preferredCollege: 'jadavpur-university-engineering',
           preferredCollegeSlug: 'jadavpur-university-engineering',
           preferredBranch: branch,
+          consent: true,
           consentGiven: consent,
           notes: rank ? `WBJEE Rank: ${rank}` : undefined,
+          rank: rank ? parseInt(rank, 10) : undefined,
+          source: 'Get Guidance Page (/counselling)',
           hp_field: '',
         }),
       });
@@ -207,20 +238,60 @@ export function CounsellingClient() {
                 </div>
               </div>
 
-              {/* WBJEE Rank (Optional) */}
+              {/* Class 10 & 12 Marks (%) */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-[#102A56]">
+                    Class 10 Marks (%)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="30"
+                    max="100"
+                    value={class10Percentage}
+                    onChange={(e) => setClass10Percentage(e.target.value)}
+                    placeholder="e.g. 85.5"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white text-sm text-[#102A56] font-mono focus:border-[#1455B8]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-[#102A56]">
+                    Class 12 Marks (%)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="30"
+                    max="100"
+                    value={class12Percentage}
+                    onChange={(e) => setClass12Percentage(e.target.value)}
+                    placeholder="e.g. 82.0"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white text-sm text-[#102A56] font-mono focus:border-[#1455B8]"
+                  />
+                </div>
+              </div>
+
+              {/* Home State / Domicile */}
               <div className="space-y-1">
                 <label className="block text-xs font-semibold text-[#102A56]">
-                  WBJEE Rank <span className="text-[#64748B] font-normal">(Optional)</span>
+                  Home State / Domicile
                 </label>
-                <input
-                  type="number"
-                  min="1"
-                  max="120000"
-                  value={rank}
-                  onChange={(e) => setRank(e.target.value)}
-                  placeholder="e.g. 4500 (if declared)"
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white text-sm text-[#102A56] focus:border-[#1455B8]"
-                />
+                <div className="relative">
+                  <select
+                    value={state}
+                    onChange={(e) => setState(e.target.value)}
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white text-xs font-semibold text-[#102A56] focus:border-[#1455B8] appearance-none cursor-pointer pr-10"
+                  >
+                    {INDIAN_STATES_AND_UTS.map((st) => (
+                      <option key={st.name} value={st.name}>
+                        {st.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#64748B] absolute right-3 top-3.5 pointer-events-none" />
+                </div>
               </div>
 
               {/* Preferred Branch */}
@@ -241,6 +312,22 @@ export function CounsellingClient() {
                   <option value="Civil Engineering">Civil Engineering</option>
                   <option value="Undecided / Open to Guidance">Undecided / Open to Guidance</option>
                 </select>
+              </div>
+
+              {/* WBJEE Rank (Optional) */}
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold text-[#102A56]">
+                  WBJEE Rank <span className="text-[#64748B] font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  max="120000"
+                  value={rank}
+                  onChange={(e) => setRank(e.target.value)}
+                  placeholder="e.g. 4500 (if declared)"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-[#FAFBFD] focus:bg-white text-sm text-[#102A56] focus:border-[#1455B8]"
+                />
               </div>
 
               {/* Consent Checkbox */}

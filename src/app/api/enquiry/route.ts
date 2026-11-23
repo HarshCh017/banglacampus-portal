@@ -103,6 +103,7 @@ export async function POST(req: NextRequest) {
       // 7. Persistence to Google Sheets & local queue
       const result = await persistStudentEnquiry({
         ...validData,
+        phone: validData.phone || body.phone,
         formType: 'ENQUIRY',
       }, {
         ipHash,

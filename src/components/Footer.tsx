@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
-  GraduationCap,
   ShieldCheck,
   ArrowUp,
   ArrowRight,
@@ -60,15 +60,17 @@ export function Footer() {
 
           {/* Column 1: Brand */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-3 group" style={{ textDecoration: 'none' }}>
+            <Link href="/" className="flex items-center gap-3 group" style={{ textDecoration: 'none' }} aria-label="BengalCampus Home">
               <div
-                className="w-10 h-10 flex items-center justify-center transition-colors"
-                style={{
-                  background: '#102A56',
-                  borderRadius: '10px',
-                }}
+                className="w-11 h-11 flex items-center justify-center transition-transform group-hover:scale-105"
               >
-                <GraduationCap className="w-5 h-5 text-white" />
+                <Image
+                  src="/logo.png"
+                  alt="BengalCampus Logo"
+                  width={44}
+                  height={44}
+                  className="w-11 h-11 object-contain drop-shadow-xs"
+                />
               </div>
               <div>
                 <h3

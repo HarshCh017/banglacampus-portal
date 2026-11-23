@@ -78,14 +78,14 @@ export function CollegeCampusBanner({ college }: CollegeCampusBannerProps) {
           </span>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-[#102A56] tracking-tight leading-tight">
             {college.slug === 'iem-kolkata'
-              ? 'IEM Kolkata (Institute of Engineering & Management), Kolkata'
+              ? 'Institute of Engineering & Management (IEM Kolkata) — Salt Lake Sector V'
               : college.slug === 'haldia-institute-of-technology'
               ? 'Haldia Institute of Technology (HIT Haldia)'
               : `${college.name} Review: Fees, Placements & Admission Guidance`}
           </h1>
           <p className="text-xs sm:text-sm text-[#6a6a6a] max-w-2xl leading-relaxed">
             {college.slug === 'iem-kolkata'
-              ? 'Explore Institute of Engineering & Management (IEM Kolkata) in Salt Lake Sector V: B.Tech programmes, official IEMJEE 2027 entrance route, verified ₹9.45L semester fee schedule, and audited NIRF placement records. BengalCampus is an independent research guide.'
+              ? 'Explore IEM Kolkata (Salt Lake Sector V): 2026–27 B.Tech & MBA admissions, official IEMJEE exam route, verified ₹9.45L 8-semester fee schedule, WBJEE closing ranks, and audited NIRF placement records (₹6.00 LPA median). Independent research guide.'
               : college.slug === 'haldia-institute-of-technology'
               ? 'Explore Haldia Institute of Technology (HIT Haldia) in Hatiberia, Purba Medinipur: 14 B.Tech programmes, official 2026–27 fee schedule (₹6.12L without hostel / ₹7.61L with hostel), WBJEE & JEE Main closing cutoffs, and NIRF placement benchmarks. BengalCampus provides independent research guidance.'
               : `Considering ${college.shortName}? Check which campus and branch your rank qualifies for, verified 4-year tuition fees, and audited placement benchmarks. BengalCampus provides independent guidance while you compare your options.`}
@@ -154,6 +154,18 @@ export function CollegeCampusBanner({ college }: CollegeCampusBannerProps) {
                   className="text-[11px] font-semibold px-2 py-0.5"
                 >
                   Affiliated to UEM Kolkata
+                </span>
+
+                <span
+                  style={{
+                    borderRadius: 9999,
+                    background: '#ECFDF5',
+                    color: '#065F46',
+                    border: '1px solid #A7F3D0',
+                  }}
+                  className="text-[11px] font-bold px-2.5 py-0.5"
+                >
+                  NIRF 151–200 Rank Band
                 </span>
               </>
             ) : college.slug === 'haldia-institute-of-technology' ? (

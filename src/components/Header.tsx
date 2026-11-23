@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Search, GraduationCap, Scale, BookOpen, Compass } from 'lucide-react';
 import { useComparison } from '@/context/ComparisonContext';
@@ -71,17 +72,15 @@ export function Header() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between">
 
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div
-              style={{
-                background: 'rgba(255, 255, 255, 0.1)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-              }}
-              className="w-10 h-10 rounded-xl flex items-center justify-center transition-all group-hover:bg-white/20"
-            >
-              <GraduationCap
-                className="w-6 h-6 text-[#F4B740] transition-transform group-hover:scale-105"
-                aria-hidden="true"
+          <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="BengalCampus Home">
+            <div className="relative w-10 h-10 flex items-center justify-center transition-transform group-hover:scale-105">
+              <Image
+                src="/logo.png"
+                alt="BengalCampus Logo"
+                width={40}
+                height={40}
+                priority
+                className="w-10 h-10 object-contain drop-shadow-xs"
               />
             </div>
             <span className="font-extrabold text-xl tracking-tight leading-none text-white">
@@ -210,8 +209,14 @@ export function Header() {
               style={{ backgroundColor: '#102A56', borderTopLeftRadius: '20px', borderTopRightRadius: '20px' }}
               className="flex items-center justify-between px-5 py-4 text-white"
             >
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-[#F4B740]" />
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src="/logo.png"
+                  alt="BengalCampus Logo"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7 object-contain"
+                />
                 <span className="font-extrabold text-base tracking-tight text-white">
                   Bengal<span className="text-[#60A5FA]">Campus</span>
                 </span>

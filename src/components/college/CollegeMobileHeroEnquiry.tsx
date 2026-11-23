@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { College } from '@/types/college';
 import { useComparison } from '@/context/ComparisonContext';
+import { INDIAN_STATES_AND_UTS } from '@/data/indianStates';
 import {
   CheckCircle2,
   AlertCircle,
@@ -28,15 +29,14 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
   const selected = isInCompare(college.slug);
 
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [examTaken, setExamTaken] = useState<'yes' | 'no' | null>(null);
-  const [examName, setExamName] = useState('WBJEE 2026');
-  const [rank, setRank] = useState('');
+  const [class10Percentage, setClass10Percentage] = useState('');
+  const [class12Percentage, setClass12Percentage] = useState('');
   const [preferredBranch, setPreferredBranch] = useState(
     college.programs[0]?.name || 'Computer Science & Engineering (CSE)'
   );
   const [state, setState] = useState('West Bengal');
+  const [consent, setConsent] = useState(true);
   const [hpField, setHpField] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -72,8 +72,20 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
       return;
     }
 
-    if (examTaken === null) {
-      setErrorMsg('Please select whether you have taken an entrance exam.');
+    const p10 = parseFloat(class10Percentage);
+    if (isNaN(p10) || p10 < 30 || p10 > 100) {
+      setErrorMsg('Please enter a valid Class 10 percentage between 30 and 100.');
+      return;
+    }
+
+    const p12 = parseFloat(class12Percentage);
+    if (isNaN(p12) || p12 < 30 || p12 > 100) {
+      setErrorMsg('Please enter a valid Class 12 percentage between 30 and 100.');
+      return;
+    }
+
+    if (!consent) {
+      setErrorMsg('Please agree to the privacy consent to receive counselling guidance.');
       return;
     }
 
@@ -89,12 +101,11 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
         body: JSON.stringify({
           fullName: fullName.trim(),
           phone: cleanPhone,
-          email: email.trim(),
-          examTaken: examTaken === 'yes' ? `${examName}${rank ? ` (Rank: ${rank})` : ''}` : 'No Exam / Direct',
-          rank: rank.trim() || undefined,
+          class10Percentage: p10,
+          class12Percentage: p12,
+          state,
           preferredCollege: college.slug,
           preferredBranch,
-          state,
           consent: true,
           consentVersion: 'v1.1-mobile-hero',
           hp_field: hpField,
@@ -178,25 +189,50 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
                   <span className="font-semibold text-emerald-300">{college.shortName}</span> has
                   been assigned to our desk.
                 </p>
-                {submissionId && (
-                  <div className="inline-block px-3 py-1 bg-white/10 rounded-full font-mono text-[11px] text-emerald-200 border border-white/15">
-                    Ref #{submissionId}
+
+                <div
+                  style={{ borderRadius: '8px', border: '1px solid rgba(255,255,255,0.15)' }}
+                  className="bg-black/40 p-3 text-xs text-slate-300 max-w-xs mx-auto space-y-1 text-left"
+                >
+                  <div className="flex justify-between">
+                    <span>College:</span>
+                    <span className="font-semibold text-white">{college.shortName}</span>
                   </div>
-                )}
+                  <div className="flex justify-between">
+                    <span>Branch:</span>
+                    <span className="font-semibold text-white">{preferredBranch}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Scores:</span>
+                    <span className="font-semibold text-white">
+                      10th: {class10Percentage}% · 12th: {class12Percentage}%
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Domicile:</span>
+                    <span className="font-semibold text-white">{state}</span>
+                  </div>
+                  {submissionId && (
+                    <div className="flex justify-between pt-1 border-t border-white/10">
+                      <span>Ref ID:</span>
+                      <span className="font-mono font-bold text-emerald-300">{submissionId}</span>
+                    </div>
+                  )}
+                </div>
+
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setFullName('');
-                      setEmail('');
                       setPhone('');
-                      setExamTaken(null);
-                      setRank('');
+                      setClass10Percentage('');
+                      setClass12Percentage('');
                     }}
                     className="text-xs text-emerald-300 underline font-semibold hover:text-emerald-200 cursor-pointer"
                   >
-                    Submit for another student or course →
+                    Submit for another branch or student →
                   </button>
                 </div>
               </div>
@@ -236,7 +272,7 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
                   </p>
                 </div>
 
-                {/* Disclaimer Callout Box (Matches reference image) */}
+                {/* Disclaimer Callout Box */}
                 <div
                   style={{ borderRadius: '10px' }}
                   className="p-3 bg-[#eefbf4] border border-[#bbf0d0] text-xs text-[#1e293b] leading-relaxed shadow-2xs"
@@ -276,22 +312,6 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
                   />
                 </div>
 
-                {/* Email */}
-                <div className="space-y-1">
-                  <label htmlFor="mob-enq-email" className="block text-xs font-semibold text-white">
-                    Email <span className="text-slate-300 font-normal">(Optional)</span>
-                  </label>
-                  <input
-                    id="mob-enq-email"
-                    type="email"
-                    placeholder="Your Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    style={{ borderRadius: '8px' }}
-                    className="w-full h-11 px-3.5 bg-black/40 border border-white/20 text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/50 text-xs transition-all"
-                  />
-                </div>
-
                 {/* Phone */}
                 <div className="space-y-1">
                   <label htmlFor="mob-enq-phone" className="block text-xs font-semibold text-white">
@@ -318,116 +338,111 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
                   </div>
                 </div>
 
-                {/* Entrance Exam Question (Matches A / B options in reference image) */}
-                <div className="space-y-1.5 pt-1">
-                  <label className="block text-xs font-semibold text-white">
-                    Have you taken a relevant entrance exam? <span className="text-emerald-400">*</span>
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {/* Option A: Yes */}
-                    <button
-                      type="button"
-                      onClick={() => setExamTaken('yes')}
+                {/* Class 10 & 12 Marks (%) */}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="space-y-1">
+                    <label htmlFor="mob-enq-p10" className="block text-xs font-semibold text-white">
+                      Class 10 Marks (%) <span className="text-emerald-400">*</span>
+                    </label>
+                    <input
+                      id="mob-enq-p10"
+                      type="number"
+                      step="0.1"
+                      min="30"
+                      max="100"
+                      required
+                      placeholder="e.g. 85.5"
+                      value={class10Percentage}
+                      onChange={(e) => setClass10Percentage(e.target.value)}
                       style={{ borderRadius: '8px' }}
-                      className={`h-11 px-3.5 border transition-all flex items-center gap-2.5 cursor-pointer text-left ${
-                        examTaken === 'yes'
-                          ? 'bg-emerald-600/30 border-emerald-400 text-white font-bold ring-1 ring-emerald-400/50'
-                          : 'bg-black/30 border-white/20 text-slate-300 hover:border-white/40'
-                      }`}
-                    >
-                      <span
-                        style={{ borderRadius: '4px' }}
-                        className={`w-5 h-5 flex items-center justify-center text-[10px] font-bold ${
-                          examTaken === 'yes' ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-300'
-                        }`}
-                      >
-                        A
-                      </span>
-                      <span className="text-xs">Yes</span>
-                    </button>
+                      className="w-full h-11 px-3.5 bg-black/40 border border-white/20 text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/50 text-xs transition-all font-mono"
+                    />
+                  </div>
 
-                    {/* Option B: No */}
-                    <button
-                      type="button"
-                      onClick={() => setExamTaken('no')}
+                  <div className="space-y-1">
+                    <label htmlFor="mob-enq-p12" className="block text-xs font-semibold text-white">
+                      Class 12 Marks (%) <span className="text-emerald-400">*</span>
+                    </label>
+                    <input
+                      id="mob-enq-p12"
+                      type="number"
+                      step="0.1"
+                      min="30"
+                      max="100"
+                      required
+                      placeholder="e.g. 82.0"
+                      value={class12Percentage}
+                      onChange={(e) => setClass12Percentage(e.target.value)}
                       style={{ borderRadius: '8px' }}
-                      className={`h-11 px-3.5 border transition-all flex items-center gap-2.5 cursor-pointer text-left ${
-                        examTaken === 'no'
-                          ? 'bg-emerald-600/30 border-emerald-400 text-white font-bold ring-1 ring-emerald-400/50'
-                          : 'bg-black/30 border-white/20 text-slate-300 hover:border-white/40'
-                      }`}
-                    >
-                      <span
-                        style={{ borderRadius: '4px' }}
-                        className={`w-5 h-5 flex items-center justify-center text-[10px] font-bold ${
-                          examTaken === 'no' ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-300'
-                        }`}
-                      >
-                        B
-                      </span>
-                      <span className="text-xs">No</span>
-                    </button>
+                      className="w-full h-11 px-3.5 bg-black/40 border border-white/20 text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/50 text-xs transition-all font-mono"
+                    />
                   </div>
                 </div>
 
-                {/* Conditional Exam & Rank Details when Yes */}
-                {examTaken === 'yes' && (
-                  <div className="space-y-2.5 p-3 rounded-xl bg-black/40 border border-white/15 animate-fadeIn">
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                          Exam Name
-                        </label>
-                        <select
-                          value={examName}
-                          onChange={(e) => setExamName(e.target.value)}
-                          style={{ borderRadius: '6px' }}
-                          className="w-full h-9 px-2 bg-[#09221C] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400"
-                        >
-                          <option value="WBJEE 2026">WBJEE 2026</option>
-                          <option value="JEE Main">JEE Main</option>
-                          <option value="WBJEE 2025 (Dropper)">WBJEE 2025</option>
-                          <option value="JELET (Lateral)">JELET (Lateral)</option>
-                          <option value="Other Entrance">Other</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                          GMR / Rank <span className="text-slate-400 font-normal">(if known)</span>
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. 8450"
-                          value={rank}
-                          onChange={(e) => setRank(e.target.value)}
-                          style={{ borderRadius: '6px' }}
-                          className="w-full h-9 px-2.5 bg-[#09221C] border border-white/20 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:border-emerald-400"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                        Preferred Branch
-                      </label>
-                      <select
-                        value={preferredBranch}
-                        onChange={(e) => setPreferredBranch(e.target.value)}
-                        style={{ borderRadius: '6px' }}
-                        className="w-full h-9 px-2 bg-[#09221C] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400"
-                      >
-                        {college.programs.map((prog) => (
-                          <option key={prog.slug} value={prog.name}>
-                            {prog.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                {/* Target B.Tech Branch */}
+                <div className="space-y-1">
+                  <label htmlFor="mob-enq-branch" className="block text-xs font-semibold text-white">
+                    Target B.Tech Branch
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="mob-enq-branch"
+                      value={preferredBranch}
+                      onChange={(e) => setPreferredBranch(e.target.value)}
+                      style={{ borderRadius: '8px' }}
+                      className="w-full h-11 px-3.5 bg-[#09221C] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400 transition-all appearance-none cursor-pointer pr-10"
+                    >
+                      {college.programs.map((p) => (
+                        <option key={p.slug} value={p.name} className="bg-[#09221C] text-white">
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-slate-300 absolute right-3 top-3.5 pointer-events-none" />
                   </div>
-                )}
+                </div>
 
-                {/* Submit Button */}
+                {/* Home State / Domicile */}
+                <div className="space-y-1">
+                  <label htmlFor="mob-enq-state" className="block text-xs font-semibold text-white">
+                    Home State / Domicile
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="mob-enq-state"
+                      value={state}
+                      onChange={(e) => setState(e.target.value)}
+                      style={{ borderRadius: '8px' }}
+                      className="w-full h-11 px-3.5 bg-[#09221C] border border-white/20 text-white text-xs focus:outline-none focus:border-emerald-400 transition-all appearance-none cursor-pointer pr-10"
+                    >
+                      {INDIAN_STATES_AND_UTS.map((st) => (
+                        <option key={st.name} value={st.name} className="bg-[#09221C] text-white">
+                          {st.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-slate-300 absolute right-3 top-3.5 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Consent */}
+                <label className="flex items-start gap-2 cursor-pointer text-[11px] text-slate-300 pt-1">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5 rounded border-white/30 text-emerald-500 focus:ring-emerald-400 cursor-pointer bg-black/40"
+                  />
+                  <span>
+                    I agree to receive independent admission counselling under the{' '}
+                    <Link href="/privacy-policy" className="text-emerald-300 underline hover:text-emerald-200">
+                      Privacy Policy
+                    </Link>{' '}
+                    (DPDP Act 2023). Zero spam guarantee.
+                  </span>
+                </label>
+
+                {/* Submit CTA Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -440,7 +455,7 @@ export function CollegeMobileHeroEnquiry({ college }: CollegeMobileHeroEnquiryPr
                       <span>Submitting Request…</span>
                     </>
                   ) : (
-                    <span>Request Free Counselling Guidance</span>
+                    <span>Get Free Counselling Call</span>
                   )}
                 </button>
               </form>

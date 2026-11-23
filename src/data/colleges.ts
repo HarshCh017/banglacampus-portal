@@ -100,11 +100,15 @@ export const VERIFIED_COLLEGES: College[] = [
     nirfRankEngineering2024: 'Rank Band 151-200',
     officialWebsite: 'https://iem.edu.in',
     overview:
-      'Pioneering private autonomous engineering institution in West Bengal established in 1989, located at the core of Salt Lake Sector V IT hub. It is part of the IEM-UEM Group, affiliated with University of Engineering & Management (UEM), Kolkata (and historically MAKAUT). B.Tech admissions are currently conducted through the official IEMJEE examination route.',
+      'Pioneering private autonomous engineering institution in West Bengal established in 1989, located at GN-34/2, Ashram Building in the core of Salt Lake Sector V IT hub (with management programmes at Management House). Part of the prestigious IEM-UEM Group, affiliated with University of Engineering & Management (UEM), Kolkata (historically affiliated with MAKAUT). Offers AICTE-approved, UGC-autonomous B.Tech, M.Tech, MBA, MCA, BBA, and BCA courses. Primary admissions are conducted through the official IEMJEE entrance test alongside historical WBJEE Code #104 and JEE Main 10% All-India Quota.',
     programs: [
       { name: 'Computer Science & Engineering', slug: 'cse', intakeEst: 240, nbaAccredited: true },
       { name: 'CSE (AI & Machine Learning)', slug: 'cse-aiml', intakeEst: 180, nbaAccredited: false },
       { name: 'CSE (Artificial Intelligence)', slug: 'cse-ai', intakeEst: 120, nbaAccredited: false },
+      { name: 'CSE (Data Science)', slug: 'cse-ds', intakeEst: 120, nbaAccredited: false },
+      { name: 'CSE (Internet of Things - IoT)', slug: 'cse-iot', intakeEst: 60, nbaAccredited: false },
+      { name: 'CSE (Cyber Security)', slug: 'cse-cyber', intakeEst: 60, nbaAccredited: false },
+      { name: 'Computer Science & Business Systems (CSBS)', slug: 'csbs', intakeEst: 60, nbaAccredited: false },
       { name: 'Information Technology', slug: 'it', intakeEst: 180, nbaAccredited: true },
       { name: 'Electronics & Communication Engineering', slug: 'ece', intakeEst: 180, nbaAccredited: true },
       { name: 'Electrical Engineering', slug: 'ee', intakeEst: 60, nbaAccredited: true },
@@ -134,7 +138,7 @@ export const VERIFIED_COLLEGES: College[] = [
         { branchName: 'Biotechnology [Newtown Campus - UEM]', totalCourseFee: 945000, admissionFirstSemFee: 140000, eligibility: '60% marks in 10th & 12th, 12th PCM / IEMJEE rank', admissionWithoutExam: true },
       ],
     },
-    acceptedExams: ['IEMJEE (Current Published Route)', 'WBJEE (Historical Archive)', 'JEE Main'],
+    acceptedExams: ['IEMJEE (Current Published Route)', 'WBJEE (Code 104 Historical Benchmark)', 'JEE Main (10% All-India Quota)', 'JELET (B.Tech Lateral Entry)'],
     hostelAvailable: true,
     contact: {
       officialEmail: 'admissions@iem.edu.in',

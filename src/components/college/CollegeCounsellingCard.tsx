@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { College } from '@/types/college';
+import { INDIAN_STATES_AND_UTS } from '@/data/indianStates';
 import {
   Headphones,
   CheckCircle2,
@@ -15,6 +16,8 @@ import {
   GraduationCap,
   Loader2,
   Lock,
+  MapPin,
+  Percent,
 } from 'lucide-react';
 
 interface CollegeCounsellingCardProps {
@@ -36,6 +39,9 @@ export function CollegeCounsellingCard({
 }: CollegeCounsellingCardProps) {
   const [name, setName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
+  const [class10Percentage, setClass10Percentage] = useState<string>('');
+  const [class12Percentage, setClass12Percentage] = useState<string>('');
+  const [state, setState] = useState<string>('West Bengal');
   const [rank, setRank] = useState<string>('');
 
   const collegeName = college ? college.name : 'West Bengal Engineering Admissions';
@@ -84,6 +90,18 @@ export function CollegeCounsellingCard({
       return;
     }
 
+    const p10 = parseFloat(class10Percentage);
+    if (class10Percentage && (isNaN(p10) || p10 < 30 || p10 > 100)) {
+      setErrorMsg('Please enter a valid Class 10 percentage between 30 and 100');
+      return;
+    }
+
+    const p12 = parseFloat(class12Percentage);
+    if (class12Percentage && (isNaN(p12) || p12 < 30 || p12 > 100)) {
+      setErrorMsg('Please enter a valid Class 12 percentage between 30 and 100');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -93,10 +111,12 @@ export function CollegeCounsellingCard({
         body: JSON.stringify({
           fullName: name.trim(),
           phone: cleanPhone,
+          class10Percentage: !isNaN(p10) ? p10 : undefined,
+          class12Percentage: !isNaN(p12) ? p12 : undefined,
+          state: state || 'West Bengal',
           rank: rank ? parseInt(rank.replace(/[^0-9]/g, ''), 10) : undefined,
           preferredCollege: collegeSlug,
           preferredBranch: branch,
-          state: 'West Bengal',
           source: `Counselling Card (${variant}): ${collegeName}`,
           consent: true,
           consentGiven: true,
@@ -242,9 +262,8 @@ export function CollegeCounsellingCard({
             </div>
           </div>
 
-          {/* Row: WBJEE Rank & Target Branch */}
-          <div className={`grid ${variant === 'banner' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-3`}>
-            {/* WBJEE Rank */}
+          {/* Row: Class 10 & 12 Marks (%) */}
+          <div className="grid grid-cols-2 gap-3">
             <div>
               <label
                 style={{
@@ -255,26 +274,29 @@ export function CollegeCounsellingCard({
                   marginBottom: 6,
                 }}
               >
-                WBJEE Rank <span style={{ color: '#6a6a6a', fontWeight: 400 }}>(Optional)</span>
+                10th Marks (%)
               </label>
               <div className="relative">
-                <Award
+                <Percent
                   style={{
                     position: 'absolute',
                     left: 12,
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    width: 16,
-                    height: 16,
+                    width: 15,
+                    height: 15,
                     color: '#929292',
                     pointerEvents: 'none',
                   }}
                 />
                 <input
-                  type="text"
-                  value={rank}
-                  onChange={(e) => setRank(e.target.value)}
-                  placeholder="e.g. 4500"
+                  type="number"
+                  step="0.1"
+                  min="30"
+                  max="100"
+                  value={class10Percentage}
+                  onChange={(e) => setClass10Percentage(e.target.value)}
+                  placeholder="e.g. 85.5"
                   style={{
                     width: '100%',
                     height: 44,
@@ -283,7 +305,7 @@ export function CollegeCounsellingCard({
                     borderRadius: 8,
                     border: '1px solid #dddddd',
                     background: '#ffffff',
-                    fontSize: 14,
+                    fontSize: 13,
                     color: '#222222',
                     outline: 'none',
                     transition: 'border-color 0.15s',
@@ -294,6 +316,61 @@ export function CollegeCounsellingCard({
               </div>
             </div>
 
+            <div>
+              <label
+                style={{
+                  display: 'block',
+                  fontSize: 13,
+                  fontWeight: 500,
+                  color: '#222222',
+                  marginBottom: 6,
+                }}
+              >
+                12th Marks (%)
+              </label>
+              <div className="relative">
+                <Percent
+                  style={{
+                    position: 'absolute',
+                    left: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: 15,
+                    height: 15,
+                    color: '#929292',
+                    pointerEvents: 'none',
+                  }}
+                />
+                <input
+                  type="number"
+                  step="0.1"
+                  min="30"
+                  max="100"
+                  value={class12Percentage}
+                  onChange={(e) => setClass12Percentage(e.target.value)}
+                  placeholder="e.g. 82.0"
+                  style={{
+                    width: '100%',
+                    height: 44,
+                    paddingLeft: 38,
+                    paddingRight: 14,
+                    borderRadius: 8,
+                    border: '1px solid #dddddd',
+                    background: '#ffffff',
+                    fontSize: 13,
+                    color: '#222222',
+                    outline: 'none',
+                    transition: 'border-color 0.15s',
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = '#102A56')}
+                  onBlur={(e) => (e.target.style.borderColor = '#dddddd')}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Row: Target Branch & Home State / Domicile */}
+          <div className={`grid ${variant === 'banner' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-3`}>
             {/* Target Branch */}
             <div>
               <label
@@ -358,6 +435,122 @@ export function CollegeCounsellingCard({
                   ▼
                 </div>
               </div>
+            </div>
+
+            {/* Home State / Domicile */}
+            <div>
+              <label
+                style={{
+                  display: 'block',
+                  fontSize: 13,
+                  fontWeight: 500,
+                  color: '#222222',
+                  marginBottom: 6,
+                }}
+              >
+                Home State / Domicile
+              </label>
+              <div className="relative">
+                <MapPin
+                  style={{
+                    position: 'absolute',
+                    left: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: 16,
+                    height: 16,
+                    color: '#929292',
+                    pointerEvents: 'none',
+                  }}
+                />
+                <select
+                  value={state}
+                  onChange={(e) => setState(e.target.value)}
+                  style={{
+                    width: '100%',
+                    height: 44,
+                    paddingLeft: 38,
+                    paddingRight: 32,
+                    borderRadius: 8,
+                    border: '1px solid #dddddd',
+                    background: '#ffffff',
+                    fontSize: 13,
+                    color: '#222222',
+                    outline: 'none',
+                    appearance: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {INDIAN_STATES_AND_UTS.map((st) => (
+                    <option key={st.name} value={st.name}>
+                      {st.name}
+                    </option>
+                  ))}
+                </select>
+                <div
+                  style={{
+                    position: 'absolute',
+                    right: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: '#6a6a6a',
+                    pointerEvents: 'none',
+                    fontSize: 10,
+                  }}
+                >
+                  ▼
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* WBJEE Rank (Optional) */}
+          <div>
+            <label
+              style={{
+                display: 'block',
+                fontSize: 13,
+                fontWeight: 500,
+                color: '#222222',
+                marginBottom: 6,
+              }}
+            >
+              WBJEE Rank <span style={{ color: '#6a6a6a', fontWeight: 400 }}>(Optional)</span>
+            </label>
+            <div className="relative">
+              <Award
+                style={{
+                  position: 'absolute',
+                  left: 12,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  width: 16,
+                  height: 16,
+                  color: '#929292',
+                  pointerEvents: 'none',
+                }}
+              />
+              <input
+                type="text"
+                value={rank}
+                onChange={(e) => setRank(e.target.value)}
+                placeholder="e.g. 4500"
+                style={{
+                  width: '100%',
+                  height: 44,
+                  paddingLeft: 38,
+                  paddingRight: 14,
+                  borderRadius: 8,
+                  border: '1px solid #dddddd',
+                  background: '#ffffff',
+                  fontSize: 14,
+                  color: '#222222',
+                  outline: 'none',
+                  transition: 'border-color 0.15s',
+                }}
+                onFocus={(e) => (e.target.style.borderColor = '#102A56')}
+                onBlur={(e) => (e.target.style.borderColor = '#dddddd')}
+              />
             </div>
           </div>
 
@@ -468,18 +661,45 @@ export function CollegeCounsellingCard({
           </div>
 
           <div
-            style={{
-              display: 'inline-block',
-              padding: '6px 14px',
-              borderRadius: 9999,
-              background: '#f7f7f7',
-              border: '1px solid #dddddd',
-              fontSize: 12,
-              color: '#3f3f3f',
-              fontFamily: 'monospace',
-            }}
+            style={{ borderRadius: '8px', border: '1px solid #dddddd' }}
+            className="bg-[#f7f7f7] p-3 text-xs text-[#6a6a6a] max-w-sm mx-auto space-y-1 text-left"
           >
-            Ref ID: <strong>{submissionId || 'BC-CONFIRMED'}</strong>
+            <div className="flex justify-between">
+              <span>College:</span>
+              <span className="font-semibold text-[#222222]">{collegeShortName}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Branch:</span>
+              <span className="font-semibold text-[#222222]">{branch}</span>
+            </div>
+            {class10Percentage && (
+              <div className="flex justify-between">
+                <span>10th Marks:</span>
+                <span className="font-semibold text-[#222222]">{class10Percentage}%</span>
+              </div>
+            )}
+            {class12Percentage && (
+              <div className="flex justify-between">
+                <span>12th Marks:</span>
+                <span className="font-semibold text-[#222222]">{class12Percentage}%</span>
+              </div>
+            )}
+            <div className="flex justify-between">
+              <span>Domicile:</span>
+              <span className="font-semibold text-[#222222]">{state}</span>
+            </div>
+            {rank && (
+              <div className="flex justify-between">
+                <span>WBJEE Rank:</span>
+                <span className="font-semibold text-[#222222]">{rank}</span>
+              </div>
+            )}
+            {submissionId && (
+              <div className="flex justify-between pt-1" style={{ borderTop: '1px solid #dddddd' }}>
+                <span>Ref ID:</span>
+                <span className="font-mono font-bold text-[#102A56]">{submissionId}</span>
+              </div>
+            )}
           </div>
 
           <div>
@@ -489,6 +709,8 @@ export function CollegeCounsellingCard({
                 setSubmitted(false);
                 setName('');
                 setPhone('');
+                setClass10Percentage('');
+                setClass12Percentage('');
                 setRank('');
               }}
               style={{

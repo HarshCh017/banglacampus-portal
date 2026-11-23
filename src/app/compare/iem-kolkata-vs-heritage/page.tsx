@@ -26,11 +26,15 @@ export const metadata: Metadata = {
   keywords: [
     'IEM Kolkata vs Heritage',
     'IEM vs Heritage Institute of Technology',
+    'IEM Kolkata vs Heritage Institute of Technology 2026',
+    'IEM vs Heritage vs Techno India 2026',
     'IEM Kolkata vs HITK',
     'IEM Kolkata fees vs Heritage',
     'IEM Kolkata placement vs Heritage placement',
     'IEM Kolkata cutoff vs Heritage cutoff',
     'which is better IEM or Heritage',
+    'best private engineering college in kolkata 2026',
+    'best private engineering college in west bengal 2026',
   ],
   alternates: {
     canonical: 'https://bengalcampus.in/compare/iem-kolkata-vs-heritage',

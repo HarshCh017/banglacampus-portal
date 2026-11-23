@@ -2,12 +2,16 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { INDIAN_STATES_AND_UTS } from '@/data/indianStates';
 import { ShieldCheck, CheckCircle2, ArrowRight, UserCheck, Loader2, Sparkles } from 'lucide-react';
 
 export function GuidanceCallout() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [class10Percentage, setClass10Percentage] = useState('');
+  const [class12Percentage, setClass12Percentage] = useState('');
+  const [state, setState] = useState('West Bengal');
   const [rank, setRank] = useState('');
   const [branch, setBranch] = useState('Computer Science');
   const [submitting, setSubmitting] = useState(false);
@@ -36,6 +40,18 @@ export function GuidanceCallout() {
       return;
     }
 
+    const p10 = parseFloat(class10Percentage);
+    if (class10Percentage && (isNaN(p10) || p10 < 30 || p10 > 100)) {
+      setErrorMsg('Please enter a valid Class 10 percentage between 30 and 100');
+      return;
+    }
+
+    const p12 = parseFloat(class12Percentage);
+    if (class12Percentage && (isNaN(p12) || p12 < 30 || p12 > 100)) {
+      setErrorMsg('Please enter a valid Class 12 percentage between 30 and 100');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch('/api/enquiry', {
@@ -44,8 +60,12 @@ export function GuidanceCallout() {
         body: JSON.stringify({
           fullName: name.trim(),
           phone: cleanPhone,
+          class10Percentage: !isNaN(p10) ? p10 : undefined,
+          class12Percentage: !isNaN(p12) ? p12 : undefined,
+          state: state || 'West Bengal',
           rank: rank ? parseInt(rank.replace(/[^0-9]/g, ''), 10) : undefined,
           targetBranch: branch,
+          preferredBranch: branch,
           source: 'Homepage Guidance Banner',
           consentGiven: true,
         }),
@@ -253,13 +273,16 @@ export function GuidanceCallout() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
-                        Expected Rank
+                        10th Marks (%)
                       </label>
                       <input
-                        type="text"
-                        placeholder="e.g. 3,500 GMR"
-                        value={rank}
-                        onChange={(e) => setRank(e.target.value)}
+                        type="number"
+                        step="0.1"
+                        min="30"
+                        max="100"
+                        placeholder="e.g. 85.5"
+                        value={class10Percentage}
+                        onChange={(e) => setClass10Percentage(e.target.value)}
                         className="w-full px-3.5 py-2.5 text-sm transition-all"
                         style={{
                           borderRadius: '8px',
@@ -271,6 +294,57 @@ export function GuidanceCallout() {
                         onFocus={(e) => { e.target.style.borderColor = '#102A56'; }}
                         onBlur={(e) => { e.target.style.borderColor = '#dddddd'; }}
                       />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                        12th Marks (%)
+                      </label>
+                      <input
+                        type="number"
+                        step="0.1"
+                        min="30"
+                        max="100"
+                        placeholder="e.g. 82.0"
+                        value={class12Percentage}
+                        onChange={(e) => setClass12Percentage(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm transition-all"
+                        style={{
+                          borderRadius: '8px',
+                          border: '1px solid #dddddd',
+                          color: '#222222',
+                          background: '#ffffff',
+                          outline: 'none',
+                        }}
+                        onFocus={(e) => { e.target.style.borderColor = '#102A56'; }}
+                        onBlur={(e) => { e.target.style.borderColor = '#dddddd'; }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                        Home State / Domicile
+                      </label>
+                      <select
+                        value={state}
+                        onChange={(e) => setState(e.target.value)}
+                        className="w-full px-3 py-2.5 text-sm transition-all cursor-pointer"
+                        style={{
+                          borderRadius: '8px',
+                          border: '1px solid #dddddd',
+                          color: '#222222',
+                          background: '#ffffff',
+                          outline: 'none',
+                        }}
+                      >
+                        {INDIAN_STATES_AND_UTS.map((st) => (
+                          <option key={st.name} value={st.name}>
+                            {st.name}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <div>
@@ -296,6 +370,28 @@ export function GuidanceCallout() {
                         <option value="Any Branch">Any Branch</option>
                       </select>
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                      Expected WBJEE Rank <span style={{ color: '#6a6a6a', fontWeight: 400 }}>(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 3,500 GMR"
+                      value={rank}
+                      onChange={(e) => setRank(e.target.value)}
+                      className="w-full px-3.5 py-2.5 text-sm transition-all"
+                      style={{
+                        borderRadius: '8px',
+                        border: '1px solid #dddddd',
+                        color: '#222222',
+                        background: '#ffffff',
+                        outline: 'none',
+                      }}
+                      onFocus={(e) => { e.target.style.borderColor = '#102A56'; }}
+                      onBlur={(e) => { e.target.style.borderColor = '#dddddd'; }}
+                    />
                   </div>
 
                   <button

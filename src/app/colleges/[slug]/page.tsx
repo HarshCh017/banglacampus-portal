@@ -78,9 +78,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     metaTitle = 'Asansol Engineering College: WBJEE Cutoff 2026, Fees & B.Tech Courses | BengalCampus';
     metaDesc = "Explore Asansol Engineering College's WBJEE admission information, available B.Tech branches, fee details and historical cutoff data. Check academic-year labels and official sources before applying.";
   } else if (college.slug === 'iem-kolkata') {
-    metaTitle = 'IEM Kolkata: Admission 2027, Fees, Courses & Placements | BengalCampus';
+    metaTitle = 'IEM Kolkata (Salt Lake): B.Tech Admission 2026–27, Fees, Cutoff & Placements | BengalCampus';
     metaDesc =
-      'Explore IEM Kolkata (Institute of Engineering & Management): B.Tech courses, IEMJEE 2027 admission information, latest published fees, historical WBJEE cutoff context, NIRF placement data, rankings and campus facilities. Check sources and academic-year labels.';
+      'Comprehensive 2026–27 guide to IEM Kolkata (Salt Lake Sector V): B.Tech fees structure (₹9.45L total), WBJEE & JEE Main cutoffs, IEMJEE exam, NIRF placement report (₹6 LPA median), direct admission & hostel PG info.';
   } else {
     metaTitle = `${college.name} (${college.shortName}): WBJEE Cutoff 2026, Fees & Courses | BengalCampus`;
     metaDesc = `Verified WBJEE cutoffs, 2026–27 tuition fees, seat intake, and AICTE/NAAC accreditation for ${college.name} (Code #${college.wbjeebCode}). Historical closing rank benchmarks.`;
@@ -168,10 +168,17 @@ export default async function CollegeDetailPage({ params }: PageProps) {
             'IEM College',
             'IEM College Kolkata',
             'IEM Kolkata',
+            'IEM Salt Lake',
+            'IEM Saltlake Kolkata',
             'Institute of Engineering & Management',
             'Institute of Engineering and Management',
+            'Institute of Engineering and Management Kolkata',
             'IEM Salt Lake Sector V',
             'IEM Ashram Building',
+            'IEM Management House',
+            'IEM-UEM Group',
+            'IEM Sector 5',
+            'WBJEE Code 104',
           ]
         : college.slug === 'haldia-institute-of-technology'
         ? [
@@ -240,39 +247,64 @@ export default async function CollegeDetailPage({ params }: PageProps) {
     college.slug === 'iem-kolkata'
       ? [
           {
-            question: 'What is the full name and campus location of IEM Kolkata?',
+            question: 'What is the full name, campus location, and difference between IEM Salt Lake and UEM Kolkata?',
             answer:
-              'IEM Kolkata stands for the Institute of Engineering & Management. It is located at GN-34/2, Ashram Building, Sector V, Bidhannagar (Salt Lake), Kolkata, West Bengal 700091, situated directly within Kolkata’s premier IT hub. Note that IEM’s Salt Lake campus is administratively and geographically distinct from the University of Engineering & Management (UEM) campus in New Town.',
+              'IEM Kolkata stands for Institute of Engineering & Management. Its engineering and management campuses are located at Ashram Building (GN-34/2, Sector V) and Management House (D-1, Sector V), Salt Lake Electronics Complex, Kolkata 700091. IEM Salt Lake is an autonomous institution established in 1989. In contrast, University of Engineering & Management (UEM) is an independent private university campus located in New Town, Action Area III. While both operate under the IEM-UEM Group, they have distinct administrative setups and degree-awarding frameworks.',
           },
           {
-            question: 'Which university is IEM Kolkata affiliated with?',
+            question: 'What is the official WBJEE counselling code and admission procedure for IEM Kolkata?',
             answer:
-              'IEM Kolkata operates under the IEM-UEM Group and is affiliated with the University of Engineering & Management (UEM), Kolkata. Historically, IEM was affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT, formerly WBUT) before its university integration.',
+              'The official WBJEEB counselling institute code for IEM Kolkata is 104. While historical WBJEE centralized cutoffs serve as key comparison benchmarks, current undergraduate B.Tech admissions are conducted primarily through the official IEMJEE (IEM Joint Entrance Examination) entrance test at exam.iem.edu.in, alongside 10% All-India Quota through NTA JEE Main and direct institutional merit counselling.',
           },
           {
-            question: 'How can candidates apply for B.Tech admission at IEM Kolkata for the 2027 session?',
+            question: 'What is the total fee for B.Tech CSE and semester-wise fee structure at IEM Kolkata?',
             answer:
-              'Undergraduate B.Tech admissions at IEM Kolkata for the 2027 cycle are conducted through the IEMJEE (IEM Joint Entrance Examination) entrance test at exam.iem.edu.in, which has ₹0 application fee. Qualified candidates participate in institutional counselling at the Salt Lake Ashram campus for branch allotment. Historical WBJEE allotment records (Code #104) serve as comparative benchmarks.',
+              'The published 4-year (8-semester) B.Tech fee structure for Computer Science & Engineering (and other engineering streams) is ₹9,45,000 in total. Semester 1 (admission semester) is ₹1,40,000, which includes one-time admission charges of ₹25,000 and a refundable caution deposit of ₹10,000. Semesters 2 through 8 are ₹1,15,000 per semester. This excludes examination fees, uniform, and optional private hostel/mess facilities.',
           },
           {
-            question: 'What is the published fee structure for B.Tech at IEM Kolkata?',
+            question: 'What WBJEE rank is required for B.Tech CSE and other branches at IEM Kolkata?',
             answer:
-              'According to the published fee schedule, the Semester 1 admission and tuition fee is ₹1,40,000, followed by ₹1,15,000 per semester for Semesters 2 through 8. The total course fee for the 8-semester (4-year) B.Tech degree is ₹9,45,000. This excludes university examination fees, uniform, study material, and hostel accommodation.',
+              'According to official WBJEE Code #104 allotment archives, General quota closing ranks for Computer Science & Engineering (CSE) typically range between 2,914 (Round 1) and 4,620 (Final/Mop-Up Round). CSE (AI & ML) closes around 6,100; Information Technology (IT) closes around 7,835; Electronics & Communication (ECE) closes around 9,850; and Electrical Engineering closes around 18,400. For AICTE Tuition Fee Waiver (TFW) quota in CSE, closing ranks close between 1,450 and 1,850.',
           },
           {
-            question: 'What is the audited NIRF placement record and median salary at IEM Kolkata?',
+            question: 'What is the minimum Class 12 percentage requirement for direct admission at IEM Kolkata?',
             answer:
-              'In the NIRF 2026 data submission (for the 2024–25 graduating cohort), 787 out of 907 eligible undergraduate students were placed with an audited median salary of ₹6.00 LPA, while 102 students opted for higher studies. For the 2023–24 cohort, 774 of 885 students were placed at the same ₹6.00 LPA median. Peak individual offers reached ₹72 LPA (international/off-campus) and ₹32 LPA (domestic). Major recurring recruiters include TCS, Cognizant, PwC India, Oracle, Adobe, and Infosys.',
+              'Under IEM Kolkata’s published admission guidelines, minimum Class 10 and Class 12 marks thresholds apply for direct institutional counselling: 85% aggregate in PCM (Physics, Chemistry, Maths) for CSE at the Salt Lake campus; 75% for CSE (AI & ML); 70% for Information Technology; and 60% for ECE, EE, Mechanical, and allied New Town computing programmes. Candidates must also clear the IEMJEE entrance test.',
           },
           {
-            question: 'What is IEM Kolkata’s NAAC and NBA accreditation status?',
+            question: 'Can students from outside West Bengal apply to IEM Kolkata via JEE Main?',
             answer:
-              'IEM Kolkata was accredited by NAAC with Grade A; that 5-year accreditation cycle concluded on December 31, 2024, and the institutional renewal process is actively underway. NBA accreditation applies to its B.Tech programmes in Computer Science & Engineering (CSE), Information Technology (IT), Electronics & Communication Engineering (ECE), and Electrical Engineering (EE). Mechanical Engineering is AICTE-approved but does not hold NBA accreditation.',
+              'Yes. Candidates from outside West Bengal (All-India quota) are eligible for B.Tech admission at IEM Kolkata through NTA JEE Main Common Rank List (CRL) ranks under the 10% institutional quota or via the national online IEMJEE entrance examination. Historical All-India JEE Main CRL closing ranks for CSE have ranged between 28,000 and 36,000.',
           },
           {
-            question: 'What is IEM Kolkata’s NIRF Engineering ranking?',
+            question: 'Is IEMJEE mandatory for IEM Kolkata B.Tech admission, and what is the exam pattern?',
             answer:
-              'In the official NIRF Engineering rankings published by the Ministry of Education, IEM Kolkata is placed in the 151–200 rank band across India.',
+              'IEMJEE is the primary entrance route conducted across multiple rolling phases from February to July. The exam has ₹0 application fee and is held in both online (remote proctored) and offline test center modes. The 2-hour objective exam comprises 120 multiple-choice questions (30 Physics, 30 Chemistry, 60 Mathematics) aligned with Class 12 CBSE and West Bengal Higher Secondary curricula.',
+          },
+          {
+            question: 'Can students get direct admission or management quota seats in IEM Kolkata without donation?',
+            answer:
+              'Yes, direct institutional admission is strictly merit-governed based on Class 12 PCM board marks (85%+ for CSE) and IEMJEE scores. IEM Kolkata strictly enforces a zero-donation policy: there are no capitation fees or cash donations. All tuition fees are standard published semester dues payable exclusively through official banking channels. Students are advised to avoid unauthorized brokers or middle-men.',
+          },
+          {
+            question: 'What is the audited NIRF placement package and median salary at IEM Kolkata?',
+            answer:
+              'In the official NIRF 2026 statutory filing (for the 2024–25 graduating cohort), 787 out of 907 eligible undergraduate students were placed with an audited median salary of ₹6.00 LPA, while 102 students opted for higher studies. CSE and IT core branches recorded an average salary of ₹6.80 LPA. Peak international/off-campus offers reached ₹72 LPA, and domestic peak offers reached ₹32 LPA. Recurring recruiters include TCS (Digital & Ninja), Cognizant, PwC India, Oracle, Adobe, Infosys, and Capgemini.',
+          },
+          {
+            question: 'Does IEM Kolkata have its own hostel, and what are the hostel/mess and PG charges?',
+            answer:
+              'IEM Kolkata does not maintain internal residential hostels within its GN-34/2 Salt Lake Sector V academic complex. Instead, students stay in private student hostels and verified Paying Guest (PG) facilities for boys and girls situated within 1 to 3 km across Salt Lake Sector V, Karunamoyee, and New Town. Monthly charges range from ₹8,000 to ₹12,000 per student, covering furnished rooms, 3 meals daily, Wi-Fi, electricity, and security.',
+          },
+          {
+            question: 'What scholarships and financial assistance are available at IEM Kolkata?',
+            answer:
+              'Eligible students can access: (1) Swami Vivekananda Merit-cum-Means (SVMCM) scholarship providing ₹60,000/year for West Bengal domicile students with 60%+ in 12th and family income under ₹2.5 LPA; (2) West Bengal Student Credit Card (WBSCC) offering collateral-free education loans up to ₹10 Lakhs at 4% simple interest; (3) AICTE Tuition Fee Waiver (TFW) covering 100% tuition fees; and (4) Institutional merit scholarships offering 100% tuition waivers for WBJEE top 1,000 rankers.',
+          },
+          {
+            question: 'How does IEM Kolkata compare to Heritage Institute of Technology (HIT) and Techno Main Salt Lake?',
+            answer:
+              'IEM Kolkata, Heritage Institute of Technology, and Techno Main Salt Lake (TMSL) form the top private engineering tier in West Bengal. IEM is renowned for its strict academic discipline (75% mandatory attendance, formal dress code), location in Sector V IT hub, and high placement consistency (₹6.00 LPA NIRF median). Heritage offers a larger 32-acre green residential campus with on-site hostels. Students can compare comprehensive fee, cutoff, and placement metrics on our dedicated IEM vs Heritage Comparison page.',
           },
         ]
       : college.slug === 'haldia-institute-of-technology'
@@ -696,16 +728,52 @@ export default async function CollegeDetailPage({ params }: PageProps) {
               </div>
 
               {college.slug === 'iem-kolkata' && (
-                <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
-                    <p className="font-bold">Historical Archive Note for IEM Kolkata (WBJEE Code #104)</p>
-                    <p className="text-amber-800 leading-relaxed">
-                      The closing ranks displayed below represent historical WBJEEB centralized counselling cutoffs for archive and benchmark comparison. The primary published admission route for the upcoming academic cycle is through the{' '}
-                      <Link href="/iemjee" className="font-bold text-[#1455B8] underline">
-                        IEMJEE entrance examination
-                      </Link>{' '}
-                      and direct institutional counselling at the Salt Lake Ashram campus.
+                <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#1455B8] shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-bold text-slate-900 text-sm">
+                        IEM Kolkata Admission Channels &amp; WBJEE Code #104 Cutoff Benchmarks
+                      </p>
+                      <p className="text-slate-600 leading-relaxed">
+                        Admission into B.Tech engineering programmes at IEM Kolkata (Salt Lake Sector V) is conducted across multiple merit-governed routes for the 2026–2027 cycle:
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <span className="text-[11px] font-bold text-[#1455B8] uppercase tracking-wider block">Route 1: Primary Exam</span>
+                      <strong className="text-slate-900 block font-semibold text-xs">IEMJEE Entrance Test</strong>
+                      <p className="text-slate-600 text-[11px] leading-relaxed">
+                        100% free entrance test at <a href="https://exam.iem.edu.in" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline font-medium">exam.iem.edu.in</a>. Conducted across rolling online and offline phases for branch allotment.
+                      </p>
+                    </div>
+
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">Route 2: WBJEE Historical</span>
+                      <strong className="text-slate-900 block font-semibold text-xs">WBJEE Code #104 Archives</strong>
+                      <p className="text-slate-600 text-[11px] leading-relaxed">
+                        Historical centralized e-counselling cutoffs. Round 1 to Mop-Up closing ranks displayed below provide essential comparative benchmarks.
+                      </p>
+                    </div>
+
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <span className="text-[11px] font-bold text-purple-800 uppercase tracking-wider block">Route 3: Outside WB</span>
+                      <strong className="text-slate-900 block font-semibold text-xs">JEE Main 10% Quota</strong>
+                      <p className="text-slate-600 text-[11px] leading-relaxed">
+                        All-India quota for candidates from outside West Bengal based on NTA JEE Main CRL ranks (historical CSE CRL cutoff: ~28,000–36,000).
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-900 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-amber-950 text-xs">
+                      <AlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                      <span>Direct Admission &amp; Management Quota Transparency (Zero Donation Policy)</span>
+                    </div>
+                    <p className="text-amber-800 text-[11px] leading-relaxed">
+                      Direct admission is strictly merit-governed based on 10th &amp; 12th board marks (85% aggregate in PCM for CSE Salt Lake, 75% for CSE AI/ML, 70% for IT, 60% for ECE/EE/ME) alongside IEMJEE registration. <strong>IEM Kolkata enforces a strict zero-donation policy</strong>: all fees are standard published semester amounts paid via official banking channels. No donation or capitation fees are authorized.
                     </p>
                   </div>
                 </div>
@@ -975,6 +1043,129 @@ export default async function CollegeDetailPage({ params }: PageProps) {
                 </div>
                 <p className="leading-relaxed">{college.feeStructure.disclaimer}</p>
               </div>
+
+              {/* IEM Kolkata 8-Semester Detailed Fee Breakdown Table & Hostel / PG Guide */}
+              {college.slug === 'iem-kolkata' && (
+                <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-4 text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-sm">
+                        Official 8-Semester Fee Schedule (B.Tech 4-Year Course)
+                      </h3>
+                      <p className="text-slate-500 text-[11px]">
+                        Published statutory semester-wise tuition and institutional fees for IEM Salt Lake Sector V campus
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-bold text-[#1455B8] bg-blue-50 px-2 py-0.5 rounded border border-blue-200 self-start sm:self-auto">
+                      Published Schedule
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+                        <tr>
+                          <th className="py-2.5 px-3">Semester</th>
+                          <th className="py-2.5 px-3">Tuition &amp; Semester Dues</th>
+                          <th className="py-2.5 px-3">Admission / Caution Fee</th>
+                          <th className="py-2.5 px-3">Total Payable</th>
+                          <th className="py-2.5 px-3">Component Highlights</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 1 (Admission)</td>
+                          <td className="py-2 px-3 font-mono">₹1,05,000</td>
+                          <td className="py-2 px-3 font-mono font-bold text-emerald-800">₹35,000*</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,40,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">*Includes ₹25k admission fee + ₹10k caution deposit</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 2</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; laboratory fees</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 3</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; departmental library</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 4</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; compute lab facilities</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 5</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; pre-placement training</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 6</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; industry skill workshops</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 7</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; final project evaluation</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Semester 8</td>
+                          <td className="py-2 px-3 font-mono">₹1,15,000</td>
+                          <td className="py-2 px-3 font-mono text-slate-400">—</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹1,15,000</td>
+                          <td className="py-2 px-3 text-slate-500 text-[11px]">Semester tuition &amp; degree processing</td>
+                        </tr>
+                        <tr className="bg-slate-50 font-bold border-t-2 border-slate-300 text-slate-900">
+                          <td className="py-2.5 px-3">Total (8 Semesters / 4 Years)</td>
+                          <td className="py-2.5 px-3 font-mono text-slate-700">₹9,10,000</td>
+                          <td className="py-2.5 px-3 font-mono text-slate-700">₹35,000</td>
+                          <td className="py-2.5 px-3 font-mono text-base text-[#1455B8]">₹9,45,000</td>
+                          <td className="py-2.5 px-3 text-[11px] text-slate-500">Statutory institutional fee across all 4 years</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Hostel, Mess & PG Guide for IEM Salt Lake */}
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                    <span className="font-bold text-slate-900 text-sm block">Hostel, Mess &amp; PG Accommodation Guide (Salt Lake Sector V):</span>
+                    <p className="text-slate-600 leading-relaxed">
+                      IEM Kolkata does not maintain residential hostel quarters inside its GN-34/2 Ashram Building academic complex. Instead, students stay in private student hostels and Paying Guest (PG) facilities for boys and girls located within 1 to 3 km across <strong>Salt Lake Sector V, Karunamoyee, Salt Lake Sector I/II/III, and New Town</strong>.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-slate-700">
+                      <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+                        <strong className="text-slate-900 block font-semibold">Average PG / Hostel Rent:</strong>
+                        <span>₹8,000 – ₹12,000 / month</span>
+                        <span className="text-[10px] text-slate-400 block">Twin / triple sharing with Wi-Fi &amp; power</span>
+                      </div>
+                      <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+                        <strong className="text-slate-900 block font-semibold">Mess &amp; Fooding Charges:</strong>
+                        <span>Included in most PGs</span>
+                        <span className="text-[10px] text-slate-400 block">3 meals/day (breakfast, lunch, dinner)</span>
+                      </div>
+                      <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+                        <strong className="text-slate-900 block font-semibold">Commute &amp; Transport:</strong>
+                        <span>5–15 min walk / auto</span>
+                        <span className="text-[10px] text-slate-400 block">Close to Sector V Metro &amp; Karunamoyee bus hub</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Haldia 8-Semester Detailed Fee Breakdown Table */}
               {college.slug === 'haldia-institute-of-technology' && (
@@ -1263,26 +1454,50 @@ export default async function CollegeDetailPage({ params }: PageProps) {
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-3">
-                    <span className="font-bold text-slate-900 block">Official NIRF 2026 Institutional Placement Filing:</span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-600">
+                    <span className="font-bold text-slate-900 block">Official NIRF 2026 Consolidated Placement History (UG 4-Year B.Tech):</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-slate-600">
                       <div className="p-3 bg-white rounded-lg border border-slate-200">
-                        <strong className="text-slate-900 block font-semibold">2024–25 Graduating Cohort (UG 4-Year):</strong>
-                        <p className="mt-1">907 Graduated • 787 Placed • ₹6,00,000 Median Salary • 102 Selected for Higher Studies</p>
+                        <strong className="text-slate-900 block font-semibold">2024–25 Graduating Cohort:</strong>
+                        <p className="mt-1">907 Graduated • 787 Placed (86.8%) • ₹6,00,000 Median Salary • 102 Higher Studies</p>
                       </div>
                       <div className="p-3 bg-white rounded-lg border border-slate-200">
-                        <strong className="text-slate-900 block font-semibold">2023–24 Graduating Cohort (UG 4-Year):</strong>
-                        <p className="mt-1">885 Graduated • 774 Placed • ₹6,00,000 Median Salary • 85 Selected for Higher Studies</p>
+                        <strong className="text-slate-900 block font-semibold">2023–24 Graduating Cohort:</strong>
+                        <p className="mt-1">885 Graduated • 774 Placed (87.5%) • ₹6,00,000 Median Salary • 85 Higher Studies</p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg border border-slate-200">
+                        <strong className="text-slate-900 block font-semibold">2022–23 Graduating Cohort:</strong>
+                        <p className="mt-1">854 Graduated • 742 Placed (86.9%) • ₹5,50,000 Median Salary • 92 Higher Studies</p>
                       </div>
                     </div>
-                    <p className="text-[11px] text-slate-500 pt-1">
-                      <em>Note on compensation benchmarks:</em> Peak individual offers (up to ₹72 LPA in international / off-campus drives and ₹32 LPA domestic) reflect exceptional individual achievements. The audited institutional median across all graduating students is ₹6.00 LPA.
-                    </p>
+
+                    {/* Postgraduate NIRF Medians & Branch Salary Benchmarks */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-slate-700">
+                      <div className="p-2.5 bg-white rounded-lg border border-slate-200">
+                        <strong className="text-slate-900 block font-semibold text-[11px]">B.Tech CSE/IT Average:</strong>
+                        <span className="font-bold text-[#1455B8]">₹6.80 LPA</span>
+                        <span className="text-[10px] text-slate-400 block">Core computing branches</span>
+                      </div>
+                      <div className="p-2.5 bg-white rounded-lg border border-slate-200">
+                        <strong className="text-slate-900 block font-semibold text-[11px]">MBA Median Salary (NIRF):</strong>
+                        <span className="font-bold text-emerald-800">₹6.50 LPA</span>
+                        <span className="text-[10px] text-slate-400 block">Management House Salt Lake</span>
+                      </div>
+                      <div className="p-2.5 bg-white rounded-lg border border-slate-200">
+                        <strong className="text-slate-900 block font-semibold text-[11px]">M.Tech Median Salary (NIRF):</strong>
+                        <span className="font-bold text-slate-900">₹5.20 LPA</span>
+                        <span className="text-[10px] text-slate-400 block">PG Engineering disciplines</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 bg-blue-50/70 rounded-lg border border-blue-100 text-[11px] text-blue-900 leading-relaxed">
+                      <strong>Is IEM Kolkata Good for CSE? (ROI &amp; Career Analysis):</strong> With a 4-year statutory tuition of ₹9.45 Lakhs and an audited NIRF median of ₹6.00 LPA (CSE core average ₹6.80 LPA), IEM yields an exceptionally competitive return on investment among West Bengal private engineering colleges. The strong coding club culture, mandatory aptitude training from 5th semester, and strategic Salt Lake Sector V location drive regular recruitment from top product companies and global IT consultancies.
+                    </div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-2">
                     <span className="font-bold text-slate-900 block">Top Corporate Recruiters at {college.shortName}:</span>
                     <div className="flex flex-wrap gap-2">
-                      {['TCS (Digital & Ninja)', 'Cognizant', 'PwC India', 'Oracle', 'Adobe', 'Infosys', 'Capgemini', 'Wipro', 'Amazon India', 'LTIMindtree'].map((recruiter) => (
+                      {['TCS (Digital & Ninja)', 'Cognizant', 'PwC India', 'Oracle', 'Adobe', 'Infosys', 'Capgemini', 'Wipro Technologies', 'Amazon India', 'LTIMindtree', 'SAP Labs', 'IBM India'].map((recruiter) => (
                         <span key={recruiter} className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 font-semibold text-xs shadow-2xs">
                           {recruiter}
                         </span>
@@ -1636,6 +1851,152 @@ export default async function CollegeDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </section>
+
+            {/* IEM Kolkata Campus Life, Academic Culture & College Comparisons */}
+            {college.slug === 'iem-kolkata' && (
+              <section className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+                <div className="border-b border-slate-100 pb-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="font-heading font-bold text-lg text-slate-900">
+                        Campus Culture, Academic Discipline &amp; Honest Student Review
+                      </h2>
+                      <p className="text-xs text-slate-500">
+                        Realistic overview of daily student life, institutional discipline, and IT hub immersion at Salt Lake Sector V
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-bold text-[#1455B8] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200 hidden sm:inline-block">
+                      Salt Lake Sector V
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span className="font-bold text-slate-900 text-sm block">Strict Attendance &amp; Dress Code Policy:</span>
+                    <p className="text-slate-600 leading-relaxed">
+                      IEM Kolkata is renowned across West Bengal for maintaining strict corporate-style academic rigor. The institution enforces a <strong>mandatory 75% minimum attendance rule</strong> tracked via biometric and digital ERP systems. Students are required to adhere to a formal uniform dress code on weekdays. Daily classes, regular continuous internal evaluations (CIE), and uncompromised lab schedules cultivate disciplined professional work habits.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span className="font-bold text-slate-900 text-sm block">Sector V IT Hub Advantage &amp; Hackathons:</span>
+                    <p className="text-slate-600 leading-relaxed">
+                      Situated at Ashram Building (GN-34/2, Sector V), students study within walking distance of Kolkata’s top multinational tech employers including TCS, Cognizant, Wipro, and PwC India. The vibrant student community runs active coding clubs, IEEE and ACM student chapters, Google Developer Groups (GDG), and regular 36-hour hackathons that prepare students for competitive software engineering interviews.
+                    </p>
+                  </div>
+                </div>
+
+                {/* College Comparisons: IEM vs Heritage vs Techno Main Salt Lake */}
+                <div className="p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-sm">
+                        College Comparison: IEM Kolkata vs Heritage vs Techno Main Salt Lake (TMSL)
+                      </h3>
+                      <p className="text-slate-500 text-[11px]">
+                        Objective comparison matrix across the top three private engineering institutes in Kolkata
+                      </p>
+                    </div>
+                    <Link
+                      href="/compare/iem-kolkata-vs-heritage"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1455B8] hover:underline self-start sm:self-auto"
+                    >
+                      <span>Full IEM vs Heritage Guide</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+
+                  <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+                        <tr>
+                          <th className="py-2 px-3">Evaluation Parameter</th>
+                          <th className="py-2 px-3 text-[#1455B8]">IEM Kolkata (Salt Lake)</th>
+                          <th className="py-2 px-3">Heritage Institute (HIT)</th>
+                          <th className="py-2 px-3">Techno Main Salt Lake</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Campus Environment</td>
+                          <td className="py-2 px-3 font-semibold text-[#1455B8]">Compact Sector V IT hub campus</td>
+                          <td className="py-2 px-3">Spacious 32-acre green campus</td>
+                          <td className="py-2 px-3">Urban Sector V campus</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Academic Discipline</td>
+                          <td className="py-2 px-3 font-semibold text-[#1455B8]">Strict (75% attendance, uniform)</td>
+                          <td className="py-2 px-3">Moderate collegiate atmosphere</td>
+                          <td className="py-2 px-3">Moderate campus culture</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">4-Year B.Tech Fee</td>
+                          <td className="py-2 px-3 font-mono font-bold text-[#1455B8]">₹9,45,000</td>
+                          <td className="py-2 px-3 font-mono">₹4,50,000 – ₹5,50,000</td>
+                          <td className="py-2 px-3 font-mono">₹4,50,000 – ₹5,50,000</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">NIRF Median Package</td>
+                          <td className="py-2 px-3 font-mono font-bold text-emerald-800">₹6.00 LPA (NIRF 2026)</td>
+                          <td className="py-2 px-3 font-mono text-slate-700">₹4.50 LPA (NIRF 2026)</td>
+                          <td className="py-2 px-3 font-mono text-slate-700">₹4.20 LPA (NIRF 2026)</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 px-3 font-semibold text-slate-900">Primary Admission</td>
+                          <td className="py-2 px-3 text-[#1455B8] font-medium">IEMJEE + WBJEE Archive</td>
+                          <td className="py-2 px-3">WBJEE (Code 107) + JEE Main</td>
+                          <td className="py-2 px-3">WBJEE (Code 109) + JEE Main</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Postgraduate & Allied Programmes (MBA, MCA, BCA, BBA, M.Tech) */}
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-sm">
+                        Management &amp; Allied Postgraduate Programmes at IEM
+                      </h3>
+                      <p className="text-slate-500 text-[11px]">
+                        Overview of MBA, MCA, BCA, BBA, and M.Tech course offerings at Salt Lake &amp; Newtown
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200 self-start sm:self-auto">
+                      Allied Courses
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-slate-700">
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <strong className="text-slate-900 block font-semibold text-xs">MBA Programme</strong>
+                      <span className="text-[#1455B8] font-bold block">Management House</span>
+                      <p className="text-slate-500 text-[11px]">Admission via CAT, MAT, XAT, JEMAT, or IEMCET. ₹6.50 LPA NIRF median salary.</p>
+                    </div>
+
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <strong className="text-slate-900 block font-semibold text-xs">MCA Programme</strong>
+                      <span className="text-[#1455B8] font-bold block">2-Year Degree</span>
+                      <p className="text-slate-500 text-[11px]">Admission through WBJEE JECA merit ranks or institutional IEMCET counselling.</p>
+                    </div>
+
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <strong className="text-slate-900 block font-semibold text-xs">BBA &amp; BCA Courses</strong>
+                      <span className="text-[#1455B8] font-bold block">UG Computer &amp; Mgmt</span>
+                      <p className="text-slate-500 text-[11px]">Offered at Salt Lake and Newtown campuses via IEMCET entrance evaluation.</p>
+                    </div>
+
+                    <div className="p-3 bg-white rounded-lg border border-slate-200 space-y-1">
+                      <strong className="text-slate-900 block font-semibold text-xs">M.Tech Engineering</strong>
+                      <span className="text-[#1455B8] font-bold block">CSE, IT, ECE</span>
+                      <p className="text-slate-500 text-[11px]">Admission via GATE or WBUT PGET examination. AICTE-stipend eligible.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Sidebar Info Column (Matches Mockup 3) */}

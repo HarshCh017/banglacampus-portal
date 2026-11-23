@@ -12,11 +12,23 @@ export const metadata: Metadata = {
     'IEMJEE',
     'IEMJEE 2026',
     'IEMJEE 2027',
+    'IEMJEE 2026 exam date',
+    'IEMJEE 2026 registration',
+    'IEMJEE 2026 syllabus',
+    'IEMJEE 2026 exam pattern',
+    'IEMJEE 2026 offline exam date',
+    'IEMJEE 2026 online exam',
+    'IEMJEE 2026 cutoff',
+    'IEMJEE 2026 counselling',
+    'IEMCET 2026',
+    'IEMCET 2026 exam date registration',
+    'IEMCET 2026 bba bca mca mtech',
+    'IEMCET 2027 iem kolkata',
+    'IEM Kolkata lateral entry 2026',
+    'IEM Kolkata JELET admission 2026',
     'IEM entrance exam',
     'IEM college exam',
     'IEM Kolkata admission test',
-    'IEMJEE syllabus',
-    'IEMJEE exam date',
   ],
   alternates: {
     canonical: 'https://bengalcampus.in/iemjee',
@@ -175,6 +187,34 @@ export default function IemjeePage() {
                 >
                   View IEM Kolkata Profile
                 </Link>
+              </div>
+
+              {/* IEMCET & B.Tech Lateral Entry (JELET) Information */}
+              <div className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4 text-xs text-slate-700">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-100 pb-2">
+                  <h3 className="text-base font-bold text-slate-900 font-heading">
+                    IEMCET 2026–2027 &amp; B.Tech Lateral Entry (JELET)
+                  </h3>
+                  <span className="text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200 self-start sm:self-auto">
+                    Allied Admissions
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-100 space-y-1.5">
+                    <strong className="text-slate-900 block font-semibold text-xs">IEMCET 2026–2027 (Non-B.Tech Courses)</strong>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      IEM Common Entrance Test (IEMCET) evaluates candidates seeking admission to <strong>BBA, BCA, MCA, MBA, and M.Tech</strong> programmes across IEM Salt Lake and Newtown campuses. Online registrations and syllabus details are hosted at <a href="https://iemcet.uem.edu.in" target="_blank" rel="noopener noreferrer" className="text-brandBlue-600 underline font-medium">iemcet.uem.edu.in</a>.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-100 space-y-1.5">
+                    <strong className="text-slate-900 block font-semibold text-xs">B.Tech Lateral Entry via WBJEE JELET</strong>
+                    <p className="text-slate-600 text-[11px] leading-relaxed">
+                      Diploma in Engineering and B.Sc graduates can gain direct 2nd-year (3rd semester) lateral entry into B.Tech programmes via the <strong>WBJEE JELET examination</strong> or through institutional lateral entry evaluation at the Salt Lake Ashram campus.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* How to Download Hall Ticket */}
