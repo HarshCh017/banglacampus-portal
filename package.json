@@ -7,12 +7,19 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/optimize-html.mjs",
+    "postbuild": "node scripts/optimize-html.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "tsx --test tests/**/*.test.ts",
     "audit": "tsx scripts/audit-provenance.ts"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ],
   "dependencies": {
     "@formkit/auto-animate": "^0.10.2",
     "@gsap/react": "^2.1.2",

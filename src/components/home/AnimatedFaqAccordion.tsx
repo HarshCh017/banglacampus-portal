@@ -52,21 +52,14 @@ export function AnimatedFaqAccordion({ faqs }: AnimatedFaqAccordionProps) {
               >
                 {faq.q}
               </span>
-              <div
+              <ChevronDown
                 style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 9999,
-                  background: isOpen ? '#EAF2FF' : '#f7f7f7',
-                  border: '1px solid #dddddd',
-                  color: isOpen ? '#102A56' : '#6a6a6a',
                   transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.2s ease, background 0.2s ease',
+                  transition: 'transform 0.2s ease',
+                  color: isOpen ? '#102A56' : '#6a6a6a',
                 }}
-                className="flex items-center justify-center shrink-0"
-              >
-                <ChevronDown className="w-4 h-4" />
-              </div>
+                className="w-5 h-5 shrink-0"
+              />
             </button>
 
             {isOpen && (

@@ -4,13 +4,8 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  MapPin,
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Check,
-  Plus,
-  Building2,
 } from 'lucide-react';
 import { VERIFIED_COLLEGES } from '@/data/colleges';
 import { useComparison } from '@/context/ComparisonContext';
@@ -19,9 +14,7 @@ const FEATURED_IMAGES: Record<string, string> = {
   'jadavpur-university-engineering': '/images/colleges/jadavpur-university-engineering-2.jpg',
   'kalyani-government-engineering-college': '/images/colleges/kalyani-government-engineering-college.jpg',
   'iem-kolkata': '/images/colleges/iem-kolkata.jpg',
-  'techno-main-salt-lake': '/images/colleges/techno-main-salt-lake.jpg',
-  'jalpaiguri-government-engineering-college': '/images/colleges/jalpaiguri-government-engineering-college-4.jpg',
-  'haldia-institute-of-technology': '/images/colleges/haldia-institute-of-technology-3.jpg',
+  'heritage-institute-of-technology': '/images/colleges/heritage-institute-of-technology.jpg',
 };
 
 export function FeaturedColleges() {
@@ -33,9 +26,7 @@ export function FeaturedColleges() {
       'jadavpur-university-engineering',
       'kalyani-government-engineering-college',
       'iem-kolkata',
-      'techno-main-salt-lake',
-      'jalpaiguri-government-engineering-college',
-      'haldia-institute-of-technology',
+      'heritage-institute-of-technology',
     ].includes(c.slug)
   );
 
@@ -160,10 +151,10 @@ export function FeaturedColleges() {
           </div>
         </div>
 
-        {/* Carousel / 3-col grid */}
+        {/* Carousel / 4-col grid */}
         <div
           ref={scrollContainerRef}
-          className="flex lg:grid lg:grid-cols-3 gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-4 pt-1"
+          className="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-4 pt-1"
         >
           {featured.map((college) => {
             const selected = isInCompare(college.slug);
@@ -219,163 +210,76 @@ export function FeaturedColleges() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
 
-                  {/* Category badge — top-left */}
-                  <div style={{ position: 'absolute', top: 10, left: 10, zIndex: 10 }}>
-                    <span
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 600,
-                        padding: '3px 10px',
-                        borderRadius: 9999,
-                        background: isGovt ? '#0F8B70' : '#102A56',
-                        color: '#ffffff',
-                        letterSpacing: '0.03em',
-                      }}
-                    >
-                      {isGovt ? 'Government' : 'Autonomous'}
-                    </span>
-                  </div>
+                  {/* Category badge */}
+                  <span
+                    className={`absolute top-2.5 left-2.5 z-10 text-[10px] font-semibold px-2.5 py-0.5 rounded-full text-white ${
+                      isGovt ? 'bg-[#0F8B70]' : 'bg-[#102A56]'
+                    }`}
+                  >
+                    {isGovt ? 'Government' : 'Autonomous'}
+                  </span>
 
                   {/* NAAC badge */}
                   {college.naacGrade && (
-                    <div style={{ position: 'absolute', top: 10, right: 10, zIndex: 10 }}>
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 600,
-                          padding: '3px 8px',
-                          borderRadius: 9999,
-                          background: '#ffffff',
-                          color: '#3f3f3f',
-                          border: '1px solid #dddddd',
-                        }}
-                      >
-                        NAAC {college.naacGrade}
-                      </span>
-                    </div>
+                    <span className="absolute top-2.5 right-2.5 z-10 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#3f3f3f] border border-[#dddddd]">
+                      NAAC {college.naacGrade}
+                    </span>
                   )}
                 </Link>
 
                 {/* Card Body */}
-                <div style={{ padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-                  {/* Name + location */}
+                <div className="p-4 flex flex-col justify-between gap-3 flex-1">
                   <div>
                     <Link href={`/colleges/${college.slug}`}>
-                      <h3
-                        style={{
-                          fontSize: 16,
-                          fontWeight: 600,
-                          color: '#222222',
-                          lineHeight: 1.3,
-                          marginBottom: 2,
-                        }}
-                        className="hover:text-[#102A56] transition-colors truncate"
-                      >
+                      <h3 className="text-base font-semibold text-[#222222] hover:text-[#102A56] transition-colors truncate">
                         {college.shortName || college.name}
                       </h3>
                     </Link>
-                    <div
-                      style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#6a6a6a', fontSize: 14 }}
-                    >
-                      <MapPin style={{ width: 13, height: 13, flexShrink: 0 }} />
-                      <span className="truncate">{college.city}, West Bengal</span>
-                    </div>
+                    <p className="text-[#6a6a6a] text-xs mt-0.5 truncate">
+                      {college.city}, West Bengal
+                    </p>
                   </div>
 
                   {/* Metrics row */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '10px 12px',
-                      borderRadius: 10,
-                      background: '#f7f7f7',
-                    }}
-                  >
+                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#f7f7f7] text-xs">
                     <div>
-                      <span style={{ fontSize: 11, color: '#6a6a6a', display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <span className="text-[10px] text-[#6a6a6a] uppercase tracking-wider block font-medium">
                         Annual Tuition
                       </span>
-                      <span style={{ fontSize: 14, fontWeight: 600, color: '#222222', display: 'block' }}>
+                      <span className="font-semibold text-[#222222] block">
                         {college.feeStructure.annualTuitionMin
                           ? `₹${college.feeStructure.annualTuitionMin.toLocaleString('en-IN')}`
                           : 'Notice pending'}
                       </span>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ fontSize: 11, color: '#6a6a6a', display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <div className="text-right">
+                      <span className="text-[10px] text-[#6a6a6a] uppercase tracking-wider block font-medium">
                         Branches
                       </span>
-                      <span style={{ fontSize: 14, fontWeight: 600, color: '#222222', display: 'block' }}>
+                      <span className="font-semibold text-[#222222] block">
                         {college.programs?.length || '—'}
                       </span>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      paddingTop: 8,
-                      borderTop: '1px solid #dddddd',
-                    }}
-                  >
+                  <div className="flex items-center justify-between pt-2 border-t border-[#dddddd]">
                     <Link
                       href={`/colleges/${college.slug}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 4,
-                        fontSize: 13,
-                        fontWeight: 500,
-                        color: '#102A56',
-                      }}
-                      aria-label={`View profile and cutoffs for ${college.shortName}`}
+                      className="text-xs font-semibold text-[#102A56] hover:underline"
                     >
-                      <span>View Profile</span>
-                      <ArrowRight style={{ width: 13, height: 13 }} />
+                      View Profile &rarr;
                     </Link>
 
-                    {/* Compare pill button — navy outline */}
                     <button
                       type="button"
-                      aria-label={`Compare ${college.shortName} with other colleges`}
-                      onClick={() => {
-                        if (selected) {
-                          removeFromCompare(college.slug);
-                        } else {
-                          addToCompare(college.slug);
-                        }
-                      }}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 4,
-                        padding: '4px 12px',
-                        borderRadius: 9999,
-                        fontSize: 12,
-                        fontWeight: 500,
-                        cursor: 'pointer',
-                        transition: 'all 0.15s',
-                        background: selected ? '#102A56' : 'transparent',
-                        color: selected ? '#ffffff' : '#102A56',
-                        border: `1px solid #102A56`,
-                      }}
+                      aria-label={`Compare ${college.shortName}`}
+                      onClick={() => selected ? removeFromCompare(college.slug) : addToCompare(college.slug)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border border-[#102A56] ${
+                        selected ? 'bg-[#102A56] text-white' : 'text-[#102A56] hover:bg-slate-50'
+                      }`}
                     >
-                      {selected ? (
-                        <>
-                          <Check style={{ width: 11, height: 11 }} />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus style={{ width: 11, height: 11 }} />
-                          <span>Compare</span>
-                        </>
-                      )}
+                      {selected ? '✓ Added' : '+ Compare'}
                     </button>
                   </div>
                 </div>
@@ -402,8 +306,7 @@ export function FeaturedColleges() {
               transition: 'all 0.15s',
             }}
           >
-            <span>Explore All 20 Verified Engineering Colleges</span>
-            <ArrowRight style={{ width: 15, height: 15, color: '#102A56' }} />
+            Explore All 20 Verified Engineering Colleges &rarr;
           </Link>
         </div>
       </div>

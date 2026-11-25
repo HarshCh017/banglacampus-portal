@@ -73,16 +73,14 @@ export function Header() {
 
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="BengalCampus Home">
-            <div className="relative w-10 h-10 flex items-center justify-center transition-transform group-hover:scale-105">
-              <Image
-                src="/logo.png"
-                alt="BengalCampus Logo"
-                width={40}
-                height={40}
-                priority
-                className="w-10 h-10 object-contain drop-shadow-xs"
-              />
-            </div>
+            <Image
+              src="/logo.png"
+              alt="BengalCampus Logo"
+              width={40}
+              height={40}
+              priority
+              className="w-10 h-10 object-contain drop-shadow-xs transition-transform group-hover:scale-105"
+            />
             <span className="font-extrabold text-xl tracking-tight leading-none text-white">
               Bengal<span className="text-[#60A5FA]">Campus</span>
             </span>
@@ -118,11 +116,11 @@ export function Header() {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-2.5 shrink-0">
-            {/* Search pill — desktop */}
+            {/* Search button — responsive */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex items-center gap-2 px-4 py-2 text-sm rounded-full cursor-pointer transition-all duration-150 text-white/90 hover:text-white"
+              className="flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-auto px-0 md:px-4 py-0 md:py-2 text-sm rounded-full cursor-pointer transition-all duration-150 text-white/90 hover:text-white"
               style={{
                 border: '1px solid rgba(255, 255, 255, 0.2)',
                 backgroundColor: 'rgba(255, 255, 255, 0.08)',
@@ -130,9 +128,9 @@ export function Header() {
               aria-label="Search colleges (⌘K)"
             >
               <Search className="w-4 h-4 text-white/80" aria-hidden="true" />
-              <span className="font-medium text-xs">Search colleges</span>
+              <span className="hidden md:inline font-medium text-xs">Search colleges</span>
               <kbd
-                className="text-[10px] font-mono px-1.5 py-0.5 rounded"
+                className="hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded"
                 style={{
                   background: 'rgba(255, 255, 255, 0.15)',
                   border: '1px solid rgba(255, 255, 255, 0.25)',
@@ -141,20 +139,6 @@ export function Header() {
               >
                 ⌘K
               </kbd>
-            </button>
-
-            {/* Search icon button — mobile */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="md:hidden flex items-center justify-center w-10 h-10 cursor-pointer rounded-full transition-colors text-white"
-              style={{
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-              }}
-              aria-label="Search colleges"
-            >
-              <Search className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {/* CTA: Predict College */}

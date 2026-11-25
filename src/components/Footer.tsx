@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ShieldCheck,
-  ArrowUp,
-  ArrowRight,
 } from 'lucide-react';
 
 export function Footer() {
@@ -95,7 +93,6 @@ export function Footer() {
               {[
                 'AICTE Audited',
                 'WBJEEB Sourced',
-                'Zero Commission',
                 'DPDP 2023 Compliant',
               ].map((tag) => (
                 <span
@@ -151,30 +148,24 @@ export function Footer() {
                 { href: '/colleges/iem-kolkata', label: 'IEM Kolkata (Salt Lake)', rank: '#104' },
                 { href: '/colleges/heritage-institute-of-technology', label: 'Heritage Institute (HITK)', rank: '#108' },
                 { href: '/colleges/kalyani-government-engineering-college', label: 'Kalyani Govt. Engg. College', rank: '#102' },
-                { href: '/colleges/techno-main-salt-lake', label: 'Techno Main Salt Lake', rank: '#110' },
-                { href: '/colleges/haldia-institute-of-technology', label: 'Haldia Institute (HIT-Haldia)', rank: '#105' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between"
+                    className="flex items-center justify-between hover:text-[#102A56] transition-colors"
                     style={linkStyle}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#102A56'; }}
-                    onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#3f3f3f'; }}
                   >
-                    <span>{item.label}</span>
-                    <span className="font-mono" style={{ fontSize: '11px', color: '#6a6a6a' }}>{item.rank}</span>
+                    {item.label}
+                    <span className="font-mono text-[11px] text-[#6a6a6a]">{item.rank}</span>
                   </Link>
                 </li>
               ))}
               <li className="pt-1">
                 <Link
                   href="/colleges"
-                  className="inline-flex items-center gap-1 font-semibold"
-                  style={{ fontSize: '14px', color: '#102A56', textDecoration: 'none' }}
+                  className="inline-flex items-center gap-1 font-semibold text-sm text-[#102A56]"
                 >
-                  <span>View All 29 Verified Colleges</span>
-                  <ArrowRight className="w-3 h-3" />
+                  View All 20 Verified Colleges &rarr;
                 </Link>
               </li>
             </ul>
@@ -184,43 +175,28 @@ export function Footer() {
           <div>
             <h4 style={headStyle}>Regulatory Citations</h4>
             <ul className="space-y-2">
-              {sources.map((s, idx) => (
+              {sources.slice(0, 4).map((s, idx) => (
                 <li key={idx}>
                   <a
                     href={s.href}
                     target={s.href.startsWith('http') ? '_blank' : undefined}
                     rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-center justify-between"
+                    className="flex items-center justify-between hover:text-[#102A56] transition-colors"
                     style={linkStyle}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#102A56'; }}
-                    onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#3f3f3f'; }}
                   >
-                    <span>{s.name}</span>
-                    <span
-                      className="font-mono"
-                      style={{
-                        fontSize: '10px',
-                        color: '#6a6a6a',
-                        background: '#f7f7f7',
-                        border: '1px solid #dddddd',
-                        borderRadius: '4px',
-                        padding: '1px 5px',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
+                    {s.name}
+                    <span className="font-mono text-[10px] text-[#6a6a6a] bg-[#f7f7f7] border border-[#dddddd] rounded px-1.5 py-0.5">
                       {s.badge}
                     </span>
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="pt-1">
                 <Link
                   href="/methodology"
-                  className="inline-flex items-center gap-1 font-semibold"
-                  style={{ fontSize: '14px', color: '#102A56', textDecoration: 'none' }}
+                  className="inline-flex items-center gap-1 font-semibold text-sm text-[#102A56]"
                 >
-                  <span>Audit Methodology Gazette</span>
-                  <ArrowRight className="w-3 h-3" />
+                  Audit Methodology &rarr;
                 </Link>
               </li>
             </ul>
@@ -266,8 +242,7 @@ export function Footer() {
               padding: '6px 14px',
             }}
           >
-            <ArrowUp className="w-3.5 h-3.5" />
-            <span>Top</span>
+            &uarr; Top
           </button>
         </div>
 
@@ -286,17 +261,13 @@ export function Footer() {
               { href: '/disclaimer', label: 'Disclaimer' },
               { href: '/cookie-policy', label: 'Cookie Policy' },
             ].map((item) => (
-              <React.Fragment key={item.href}>
-                <span className="hidden sm:inline" style={{ color: '#dddddd' }}>•</span>
-                <Link
-                  href={item.href}
-                  style={{ fontSize: '13px', fontWeight: 400, color: '#6a6a6a', textDecoration: 'none' }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#102A56'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = '#6a6a6a'; }}
-                >
-                  {item.label}
-                </Link>
-              </React.Fragment>
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs text-[#6a6a6a] hover:text-[#102A56] transition-colors"
+              >
+                {item.label}
+              </Link>
             ))}
           </div>
 

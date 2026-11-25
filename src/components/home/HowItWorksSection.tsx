@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import {
   Sparkles,
-  ArrowRight,
   SlidersHorizontal,
   Layers,
   Scale,
@@ -106,73 +105,30 @@ export function HowItWorksSection() {
         </div>
 
         {/* 4 Step Process Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" style={{ marginBottom: 40 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {steps.map((st, sIdx) => {
             const Icon = st.icon;
             return (
               <div
                 key={sIdx}
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid #dddddd',
-                  borderRadius: 14,
-                  padding: '24px 20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12,
-                  transition: 'box-shadow 0.2s, transform 0.2s',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.boxShadow =
-                    'rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.1) 0 4px 8px';
-                  (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.boxShadow = 'none';
-                  (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)';
-                }}
+                className="bg-white border border-[#dddddd] rounded-xl p-5 flex flex-col gap-2.5 transition-all hover:-translate-y-0.5 hover:shadow-xs"
               >
                 {/* Step number + icon row */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span
-                    style={{
-                      fontSize: 48,
-                      fontWeight: 700,
-                      color: '#dddddd',
-                      lineHeight: 1,
-                    }}
-                  >
+                <div className="flex items-center justify-between">
+                  <span className="text-3xl sm:text-4xl font-bold text-[#dddddd] leading-none">
                     {st.num}
                   </span>
-                  {/* Icon circle */}
-                  <div
-                    style={{
-                      width: 42,
-                      height: 42,
-                      borderRadius: 9999,
-                      background: '#f7f7f7',
-                      border: '1px solid #dddddd',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Icon style={{ width: 20, height: 20, color: '#102A56' }} />
+                  <div className="w-9 h-9 rounded-full bg-[#f7f7f7] border border-[#dddddd] flex items-center justify-center shrink-0">
+                    <Icon style={{ width: 18, height: 18, color: '#102A56' }} />
                   </div>
                 </div>
 
-                <div>
-                  <h3 style={{ fontSize: 16, fontWeight: 600, color: '#222222', marginBottom: 2 }}>
-                    {st.title}
-                  </h3>
-                  <span style={{ fontSize: 12, fontWeight: 500, color: '#6a6a6a', display: 'block', marginBottom: 6 }}>
-                    {st.subtitle}
-                  </span>
-                  <p style={{ fontSize: 14, fontWeight: 400, color: '#6a6a6a', lineHeight: 1.6 }}>
-                    {st.desc}
-                  </p>
-                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-[#222222]">
+                  {st.title} <span className="text-xs font-normal text-[#6a6a6a]">({st.subtitle})</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6a6a6a] leading-relaxed">
+                  {st.desc}
+                </p>
               </div>
             );
           })}
@@ -200,38 +156,18 @@ export function HowItWorksSection() {
             {tiers.map((t, tIdx) => (
               <div
                 key={tIdx}
-                style={{
-                  background: '#f7f7f7',
-                  borderRadius: 10,
-                  padding: '18px 16px',
-                  border: '1px solid #dddddd',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 8,
-                }}
+                className="bg-[#f7f7f7] rounded-lg p-4 border border-[#dddddd] flex flex-col gap-2"
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <h4 style={{ fontSize: 14, fontWeight: 600, color: '#222222' }}>{t.name}</h4>
-                  <span
-                    style={{
-                      fontSize: 10,
-                      fontWeight: 600,
-                      padding: '2px 8px',
-                      borderRadius: 9999,
-                      background: '#ffffff',
-                      border: '1px solid #dddddd',
-                      color: '#3f3f3f',
-                      whiteSpace: 'nowrap',
-                      flexShrink: 0,
-                    }}
-                  >
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-sm font-semibold text-[#222222]">{t.name}</h4>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#dddddd] text-[#3f3f3f] shrink-0">
                     {t.badge}
                   </span>
                 </div>
-                <p style={{ fontSize: 11, fontFamily: 'monospace', fontWeight: 600, color: '#6a6a6a' }}>
+                <p className="text-[11px] font-mono font-semibold text-[#6a6a6a]">
                   {t.rule}
                 </p>
-                <p style={{ fontSize: 13, color: '#6a6a6a', lineHeight: 1.6 }}>{t.desc}</p>
+                <p className="text-xs sm:text-sm text-[#6a6a6a] leading-relaxed">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -266,8 +202,7 @@ export function HowItWorksSection() {
                 flexShrink: 0,
               }}
             >
-              <span>Test the Predictor with Your Rank</span>
-              <ArrowRight style={{ width: 13, height: 13 }} />
+              Test the Predictor with Your Rank &rarr;
             </Link>
           </div>
         </div>

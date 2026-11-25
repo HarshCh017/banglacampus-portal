@@ -3,7 +3,18 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { INDIAN_STATES_AND_UTS } from '@/data/indianStates';
-import { ShieldCheck, CheckCircle2, ArrowRight, UserCheck, Loader2, Sparkles } from 'lucide-react';
+import { ShieldCheck, UserCheck, Sparkles } from 'lucide-react';
+
+const PRIORITY_STATES = [
+  'West Bengal',
+  'Bihar',
+  'Jharkhand',
+  'Odisha',
+  'Assam',
+  'Tripura',
+  'Uttar Pradesh',
+  'Other State / All India',
+];
 
 export function GuidanceCallout() {
   const router = useRouter();
@@ -122,20 +133,10 @@ export function GuidanceCallout() {
             </p>
 
             {/* 4 Value Pillars with Checkmark Icons */}
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               {benefits.map((b, i) => (
-                <div key={i} className="flex items-center gap-3 text-sm font-medium" style={{ color: '#3f3f3f' }}>
-                  <div
-                    className="w-5 h-5 flex items-center justify-center shrink-0"
-                    style={{
-                      borderRadius: '9999px',
-                      background: '#f0fdf4',
-                      border: '1px solid #bbf7d0',
-                      color: '#0B7A62',
-                    }}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                  </div>
+                <div key={i} className="flex items-center gap-2.5 text-sm font-medium text-[#3f3f3f]">
+                  <span className="text-[#0B7A62] font-bold text-sm shrink-0">✓</span>
                   <span>{b}</span>
                 </div>
               ))}
@@ -184,7 +185,7 @@ export function GuidanceCallout() {
                       color: '#0B7A62',
                     }}
                   >
-                    <CheckCircle2 className="w-6 h-6" />
+                    <span className="text-xl font-bold leading-none">✓</span>
                   </div>
                   <h4 className="font-heading font-semibold text-base" style={{ color: '#222222' }}>
                     Request Received!
@@ -339,9 +340,9 @@ export function GuidanceCallout() {
                           outline: 'none',
                         }}
                       >
-                        {INDIAN_STATES_AND_UTS.map((st) => (
-                          <option key={st.name} value={st.name}>
-                            {st.name}
+                        {PRIORITY_STATES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
                           </option>
                         ))}
                       </select>
@@ -407,17 +408,7 @@ export function GuidanceCallout() {
                     onMouseEnter={(e) => { if (!submitting) (e.currentTarget as HTMLButtonElement).style.background = '#0e2347'; }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = '#102A56'; }}
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending Request...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Request Free Guidance</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
+                    {submitting ? 'Sending Request...' : 'Request Free Guidance \u2192'}
                   </button>
 
                   <p className="text-[10px] text-center" style={{ color: '#6a6a6a' }}>

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { GraduationCap, Building2, Layers, ArrowRight, IndianRupee } from 'lucide-react';
+import { GraduationCap, Building2, Layers } from 'lucide-react';
 
 export function CategoryCards() {
   const categories = [
@@ -157,51 +157,14 @@ export function CategoryCards() {
               </div>
 
               {/* Lower: fee pill + arrow */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  paddingTop: 14,
-                  marginTop: 14,
-                  borderTop: '1px solid #dddddd',
-                }}
-              >
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    padding: '4px 12px',
-                    borderRadius: 9999,
-                    background: '#ffffff',
-                    border: '1px solid #dddddd',
-                    fontSize: 12,
-                    fontWeight: 500,
-                    color: '#3f3f3f',
-                  }}
-                >
-                  <IndianRupee style={{ width: 11, height: 11 }} />
-                  <span>{cat.feeRange}</span>
+              <div className="flex items-center justify-between pt-3.5 mt-3.5 border-t border-[#dddddd]">
+                <span className="px-3 py-1 rounded-full bg-white border border-[#dddddd] text-xs font-medium text-[#3f3f3f]">
+                  {cat.feeRange}
                 </span>
 
-                <div
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 9999,
-                    background: '#102A56',
-                    color: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    transition: 'opacity 0.15s, transform 0.15s',
-                  }}
-                  className="group-hover:scale-105"
-                >
-                  <ArrowRight style={{ width: 15, height: 15 }} />
-                </div>
+                <span className="w-8 h-8 rounded-full bg-[#102A56] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-sm font-bold">
+                  &rarr;
+                </span>
               </div>
             </Link>
           );

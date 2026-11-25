@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, Clock, ArrowRight, Compass, Sparkles } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { VERIFIED_ARTICLES } from '@/data/articles';
 import { RESOURCE_ARTICLES } from '@/data/resources';
 
@@ -27,8 +27,6 @@ export function GuidesPreview() {
     'WBJEE Process',
     'Counselling',
     'College Selection',
-    'Branches',
-    'Fees & Scholarships',
   ];
 
   // Comprehensive verified guides database mapped with categories & high-resolution imagery
@@ -216,56 +214,33 @@ export function GuidesPreview() {
 
             <div className="flex flex-col flex-1 p-4">
               {/* Publication Date & Read Time */}
-              <div className="flex items-center gap-3 mb-2" style={{ fontSize: '12px', color: '#6a6a6a' }}>
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5" style={{ color: '#6a6a6a' }} />
-                  <span>
-                    {new Date(guide.publishedAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" style={{ color: '#6a6a6a' }} />
-                  <span>{guide.readTimeMinutes} min read</span>
-                </span>
-              </div>
+              <p className="mb-2 text-xs text-[#6a6a6a]">
+                {new Date(guide.publishedAt).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })} • {guide.readTimeMinutes} min read
+              </p>
 
               {/* Guide Title */}
-              <h3
-                className="font-heading font-semibold leading-snug line-clamp-2 mb-2 transition-colors"
-                style={{ fontSize: '16px', color: '#222222' }}
-              >
-                <Link href={guide.href} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <h3 className="font-heading font-semibold text-base leading-snug line-clamp-2 mb-2 text-[#222222]">
+                <Link href={guide.href} className="hover:text-[#102A56] transition-colors">
                   {guide.title}
                 </Link>
               </h3>
 
               {/* Guide Excerpt */}
-              <p
-                className="line-clamp-2 leading-relaxed flex-1"
-                style={{ fontSize: '13px', color: '#6a6a6a' }}
-              >
+              <p className="line-clamp-2 text-xs sm:text-sm text-[#6a6a6a] leading-relaxed flex-1">
                 {guide.description}
               </p>
 
               {/* Read Article Link */}
-              <div
-                className="pt-4 mt-3 flex items-center justify-between"
-                style={{ borderTop: '1px solid #f0f0f0' }}
+              <Link
+                href={guide.href}
+                className="pt-3 mt-3 border-t border-[#f0f0f0] inline-flex items-center font-semibold text-xs text-[#102A56] hover:underline"
               >
-                <Link
-                  href={guide.href}
-                  className="inline-flex items-center gap-1.5 font-semibold group/link"
-                  style={{ fontSize: '13px', color: '#102A56', textDecoration: 'none' }}
-                >
-                  <span>Read Full Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
-                </Link>
-              </div>
+                Read Full Guide &rarr;
+              </Link>
             </div>
           </article>
         ))}
@@ -337,7 +312,7 @@ export function GuidesPreview() {
         }}
       >
         <div className="flex items-center gap-2" style={{ fontSize: '13px', color: '#3f3f3f' }}>
-          <Sparkles className="w-4 h-4 shrink-0" style={{ color: '#102A56' }} />
+          <span style={{ color: '#102A56' }}>✦</span>
           <span>
             Viewing {displayedGuides.length} curated articles in{' '}
             <strong style={{ color: '#222222' }}>{activeCategory}</strong>
@@ -349,8 +324,7 @@ export function GuidesPreview() {
           className="inline-flex items-center gap-1.5 font-semibold"
           style={{ fontSize: '13px', color: '#102A56', textDecoration: 'none' }}
         >
-          <span>Open all {activeCategory === 'All' ? 'admission' : activeCategory} guides in Library</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          Open all {activeCategory === 'All' ? 'admission' : activeCategory} guides in Library &rarr;
         </Link>
       </div>
     </section>

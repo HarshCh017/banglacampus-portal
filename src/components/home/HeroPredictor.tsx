@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Search, MapPin, ArrowRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export function HeroPredictor() {
   const router = useRouter();
@@ -78,26 +78,17 @@ export function HeroPredictor() {
           </p>
         </div>
 
-        {/* Pill search bar — desktop */}
-        <div className="max-w-3xl mx-auto mb-5">
+        {/* Pill search bar — Responsive Single Form */}
+        <div className="max-w-3xl mx-auto mb-6">
           <form
             onSubmit={handlePredict}
-            style={{
-              height: '64px',
-              borderRadius: '9999px',
-              backgroundColor: '#ffffff',
-              border: '1px solid #dddddd',
-              boxShadow:
-                'rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.1) 0 4px 8px',
-            }}
-            className="hidden sm:flex items-center overflow-hidden transition-shadow hover:shadow-[rgba(0,0,0,0.02)_0_0_0_1px,rgba(0,0,0,0.06)_0_2px_8px,rgba(0,0,0,0.14)_0_6px_14px]"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center bg-white border border-[#dddddd] rounded-2xl sm:rounded-full shadow-xs hover:shadow-md transition-shadow overflow-hidden"
           >
             {/* Segment 1: Rank */}
-            <div className="flex-1 px-6 py-2 flex flex-col justify-center min-w-0">
+            <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 sm:border-r border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-rank"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-0.5"
+                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 WBJEE Rank
               </label>
@@ -107,20 +98,15 @@ export function HeroPredictor() {
                 placeholder="e.g. 2,450"
                 value={rank}
                 onChange={(e) => setRank(e.target.value)}
-                style={{ fontSize: '14px', fontWeight: 600, color: '#102A56' }}
-                className="w-full bg-transparent placeholder:text-gray-400 focus:outline-none"
+                className="w-full bg-transparent text-sm font-semibold text-[#102A56] placeholder:text-gray-400 focus:outline-none"
               />
             </div>
 
-            {/* Divider */}
-            <div style={{ width: '1px', height: '32px', backgroundColor: '#dddddd', flexShrink: 0 }} />
-
             {/* Segment 2: Category */}
-            <div className="flex-1 px-6 py-2 flex flex-col justify-center min-w-0">
+            <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 sm:border-r border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-category"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-0.5"
+                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 Category
               </label>
@@ -128,27 +114,22 @@ export function HeroPredictor() {
                 id="hero-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                style={{ fontSize: '14px', fontWeight: 600, color: '#102A56' }}
-                className="w-full bg-transparent focus:outline-none cursor-pointer appearance-none"
+                className="w-full bg-transparent text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
               >
                 <option value="General">General / Open</option>
-                <option value="TFW">TFW (Tuition Fee Waiver)</option>
-                <option value="SC">SC (Scheduled Caste)</option>
-                <option value="ST">ST (Scheduled Tribe)</option>
+                <option value="TFW">TFW (Fee Waiver)</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
                 <option value="OBC-A">OBC-A</option>
                 <option value="OBC-B">OBC-B</option>
               </select>
             </div>
 
-            {/* Divider */}
-            <div style={{ width: '1px', height: '32px', backgroundColor: '#dddddd', flexShrink: 0 }} />
-
             {/* Segment 3: Branch */}
-            <div className="flex-1 px-6 py-2 flex flex-col justify-center min-w-0">
+            <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-branch"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-0.5"
+                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 Branch
               </label>
@@ -156,8 +137,7 @@ export function HeroPredictor() {
                 id="hero-branch"
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
-                style={{ fontSize: '14px', fontWeight: 600, color: '#102A56' }}
-                className="w-full bg-transparent focus:outline-none cursor-pointer appearance-none"
+                className="w-full bg-transparent text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
               >
                 <option value="All Branches">All Branches</option>
                 <option value="Computer Science (CSE)">Computer Science (CSE)</option>
@@ -168,127 +148,15 @@ export function HeroPredictor() {
               </select>
             </div>
 
-            {/* CTA Orb */}
-            <div className="pr-2">
+            {/* CTA Button / Orb */}
+            <div className="p-3 sm:p-0 sm:pr-2">
               <button
                 type="submit"
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '9999px',
-                  backgroundColor: '#102A56',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                  border: 'none',
-                  cursor: 'pointer',
-                }}
-                className="hover:bg-[#0E3A70] active:scale-95 transition-all"
                 aria-label="Predict College Matches"
+                className="w-full sm:w-12 h-11 sm:h-12 rounded-xl sm:rounded-full bg-[#102A56] hover:bg-[#0E3A70] text-white flex items-center justify-center gap-2 font-bold text-sm transition-all cursor-pointer shadow-xs"
               >
-                <Search style={{ width: '20px', height: '20px', color: '#ffffff' }} />
-              </button>
-            </div>
-          </form>
-
-          {/* Mobile stacked form */}
-          <form
-            onSubmit={handlePredict}
-            style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #dddddd',
-              borderRadius: '16px',
-              boxShadow: 'rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.08) 0 4px 12px',
-            }}
-            className="flex sm:hidden flex-col gap-0 overflow-hidden"
-          >
-            <div className="px-5 py-4 border-b border-[#dddddd]">
-              <label
-                htmlFor="hero-rank-m"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-1"
-              >
-                WBJEE Rank
-              </label>
-              <input
-                id="hero-rank-m"
-                type="text"
-                placeholder="e.g. 2,450"
-                value={rank}
-                onChange={(e) => setRank(e.target.value)}
-                style={{ fontSize: '15px', fontWeight: 600, color: '#102A56', width: '100%' }}
-                className="bg-transparent placeholder:text-gray-400 focus:outline-none"
-              />
-            </div>
-            <div className="px-5 py-4 border-b border-[#dddddd]">
-              <label
-                htmlFor="hero-category-m"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-1"
-              >
-                Category
-              </label>
-              <select
-                id="hero-category-m"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                style={{ fontSize: '15px', fontWeight: 600, color: '#102A56', width: '100%' }}
-                className="bg-transparent focus:outline-none cursor-pointer"
-              >
-                <option value="General">General / Open</option>
-                <option value="TFW">TFW (Tuition Fee Waiver)</option>
-                <option value="SC">SC</option>
-                <option value="ST">ST</option>
-                <option value="OBC-A">OBC-A</option>
-                <option value="OBC-B">OBC-B</option>
-              </select>
-            </div>
-            <div className="px-5 py-4 border-b border-[#dddddd]">
-              <label
-                htmlFor="hero-branch-m"
-                style={{ fontSize: '11px', fontWeight: 700, color: '#6a6a6a', letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                className="block mb-1"
-              >
-                Branch
-              </label>
-              <select
-                id="hero-branch-m"
-                value={branch}
-                onChange={(e) => setBranch(e.target.value)}
-                style={{ fontSize: '15px', fontWeight: 600, color: '#102A56', width: '100%' }}
-                className="bg-transparent focus:outline-none cursor-pointer"
-              >
-                <option value="All Branches">All Branches</option>
-                <option value="Computer Science (CSE)">Computer Science (CSE)</option>
-                <option value="Information Technology (IT)">Information Technology (IT)</option>
-                <option value="Electronics & Communication (ECE)">Electronics &amp; Comm. (ECE)</option>
-                <option value="Electrical Engineering (EE)">Electrical Engineering (EE)</option>
-                <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
-              </select>
-            </div>
-            <div className="px-4 py-4">
-              <button
-                type="submit"
-                style={{
-                  width: '100%',
-                  height: '52px',
-                  borderRadius: '9999px',
-                  backgroundColor: '#102A56',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: '15px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                }}
-                className="hover:bg-[#0E3A70] active:scale-[0.98] transition-all"
-              >
-                <Search style={{ width: '18px', height: '18px' }} />
-                Predict Matches
+                <Search style={{ width: 18, height: 18 }} />
+                <span className="sm:hidden font-semibold">Predict Matches</span>
               </button>
             </div>
           </form>
@@ -346,50 +214,47 @@ export function HeroPredictor() {
             <Link
               key={idx}
               href={col.href}
-              style={{ borderRadius: '14px', overflow: 'hidden', textDecoration: 'none', display: 'flex', flexDirection: 'column', backgroundColor: '#ffffff', border: '1px solid #dddddd' }}
-              className="group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.10)]"
+              className="group flex flex-col bg-white border border-[#dddddd] rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition-all duration-200"
             >
               {/* Photo */}
-              <div style={{ position: 'relative', width: '100%', height: '176px', backgroundColor: '#1a1a2e', overflow: 'hidden' }}>
+              <div className="relative w-full h-44 bg-[#1a1a2e] overflow-hidden">
                 <Image
                   src={col.image}
                   alt={col.name}
                   fill
+                  priority={true}
                   sizes="(max-width: 768px) 100vw, 360px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 50%, rgba(0,0,0,0.15) 100%)' }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
 
-                <div style={{ position: 'absolute', top: '12px', left: '12px' }}>
-                  <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.95)', color: '#374151', border: '1px solid #e5e7eb' }}>
-                    {col.type}
-                  </span>
-                </div>
+                <span className="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-gray-700 border border-gray-200">
+                  {col.type}
+                </span>
 
-                <div style={{ position: 'absolute', bottom: '10px', left: '12px', right: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <MapPin style={{ width: '14px', height: '14px', color: '#93c5fd' }} />
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-semibold text-white">
+                  <span>
                     {col.city}
                   </span>
-                  <span style={{ fontSize: '11px', fontWeight: 700, fontFamily: 'monospace', color: '#fcd34d' }}>
+                  <span className="font-mono text-amber-300">
                     WBJEE #{col.code}
                   </span>
                 </div>
               </div>
 
               {/* Card meta */}
-              <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px' }}>
+              <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                 <div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#102A56', lineHeight: 1.3, margin: 0 }} className="group-hover:text-[#1455B8] transition-colors">
+                  <h3 className="text-sm font-bold text-[#102A56] group-hover:text-[#1455B8] transition-colors">
                     {col.name}
                   </h3>
-                  <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>{col.cutoff}</p>
+                  <p className="text-xs text-gray-500 mt-1">{col.cutoff}</p>
                 </div>
 
-                <div style={{ paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#374151' }}>{col.fees}</span>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#1455B8', display: 'flex', alignItems: 'center', gap: '4px' }} className="group-hover:translate-x-0.5 transition-transform">
-                    View Profile <ArrowRight style={{ width: '14px', height: '14px' }} />
+                <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-gray-700">{col.fees}</span>
+                  <span className="font-bold text-[#1455B8] group-hover:translate-x-0.5 transition-transform">
+                    View Profile &rarr;
                   </span>
                 </div>
               </div>
