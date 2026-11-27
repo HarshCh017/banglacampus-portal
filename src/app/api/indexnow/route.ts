@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { VERIFIED_COLLEGES } from '@/data/colleges';
+import { VERIFIED_BRANCHES } from '@/data/branches';
 
 const INDEXNOW_KEY = 'bengalcampus67823f99a1244d82b45';
 const HOST = 'bengalcampus.in';
@@ -14,10 +15,13 @@ export async function POST(request: Request) {
     const urlList = [
       `${baseUrl}`,
       `${baseUrl}/colleges`,
+      `${baseUrl}/colleges?type=government`,
+      `${baseUrl}/colleges?type=private`,
       `${baseUrl}/compare`,
       `${baseUrl}/cutoffs`,
       `${baseUrl}/counselling-simulator`,
       ...VERIFIED_COLLEGES.map((c) => `${baseUrl}/colleges/${c.slug}`),
+      ...VERIFIED_BRANCHES.map((b) => `${baseUrl}/courses/${b.slug}`),
     ];
 
     const payload = {

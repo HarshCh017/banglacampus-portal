@@ -6,7 +6,6 @@ const BASE_URL = rawSiteUrl && !rawSiteUrl.includes('localhost') ? rawSiteUrl.re
 export default function robots(): MetadataRoute.Robots {
   const privateRoutes = [
     '/api/',
-    '/login',
     '/admin',
     '/dashboard',
     '/thank-you',
@@ -16,16 +15,36 @@ export default function robots(): MetadataRoute.Robots {
     '/*?*colleges=',
   ];
 
+  const publicAllow = [
+    '/',
+    '/privacy-policy',
+    '/privacy',
+    '/guides',
+    '/guides/*',
+    '/blog',
+    '/blog/*',
+    '/colleges',
+    '/colleges/*',
+    '/courses',
+    '/courses/*',
+    '/resources',
+    '/resources/*',
+    '/images/',
+    '/icon*.png',
+    '/apple-touch-icon.png',
+    '/_next/static/',
+  ];
+
   return {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/images/', '/icon*.png', '/apple-touch-icon.png', '/_next/static/'],
+        allow: publicAllow,
         disallow: privateRoutes,
       },
       {
         userAgent: 'Googlebot',
-        allow: ['/', '/images/', '/icon*.png', '/apple-touch-icon.png', '/google*.html', '/_next/static/'],
+        allow: [...publicAllow, '/google*.html'],
         disallow: privateRoutes,
       },
       {
@@ -34,7 +53,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: 'Bingbot',
-        allow: ['/', '/images/', '/icon*.png', '/apple-touch-icon.png', '/_next/static/'],
+        allow: publicAllow,
         disallow: privateRoutes,
       },
       // Modern AI Search Crawlers (Perplexity, ChatGPT Search, Claude, Apple Intelligence)
@@ -49,7 +68,7 @@ export default function robots(): MetadataRoute.Robots {
           'cohere-ai',
         ],
         allow: '/',
-        disallow: ['/api/', '/admin', '/dashboard', '/login'],
+        disallow: ['/api/', '/admin', '/dashboard'],
       },
       // Block aggressive commercial scrapers to conserve server resources
       {

@@ -172,16 +172,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        {/* Google tag (gtag.js / GTM container) */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2CDZJN6" />
+        {/* GTM: dataLayer init MUST come before the GTM script loads */}
         <script
-          id="google-tag-init"
+          id="gtm-datalayer-init"
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            `,
+            __html: `window.dataLayer = window.dataLayer || [];`,
+          }}
+        />
+        {/* Google Tag Manager */}
+        <script
+          id="gtm-script"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N2CDZJN6');`,
           }}
         />
         <link
@@ -201,6 +203,15 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-[#FAFBFD] text-[#172033] antialiased">
+        {/* GTM noscript fallback — must be first element inside <body> */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-N2CDZJN6"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1455B8] focus:text-white focus:rounded-md focus:shadow-xl focus:ring-2 focus:ring-white font-medium"

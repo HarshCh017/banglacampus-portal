@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
   const error = searchParams.get('error');
 
   if (error || !code) {
-    return NextResponse.redirect(new URL('/login?error=oauth_denied', req.url));
+    return NextResponse.redirect(new URL('/admin?error=oauth_denied', req.url));
   }
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     });
 
     if (!tokenRes.ok) {
-      return NextResponse.redirect(new URL('/login?error=token_exchange_failed', req.url));
+      return NextResponse.redirect(new URL('/admin?error=token_exchange_failed', req.url));
     }
 
     const tokens = await tokenRes.json();
@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
     const googleUser = JSON.parse(Buffer.from(payloadPart, 'base64url').toString('utf-8'));
     const cleanEmail = String(googleUser.email || '').trim().toLowerCase();
 
-    // Patch v1.1 §P3 & §P5 (A1): Staff-only Google OAuth allowlist
+    // Staff-only Google OAuth allowlist
     const adminEmails = (process.env.ADMIN_EMAILS || 'admin@bengalcampus.in,admissions@bengalcampus.in')
       .split(',')
       .map((e) => e.trim().toLowerCase())
@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
 
     if (!isAdmin && !isCounsellor) {
       // Reject non-staff Google logins with explicit notice
-      return NextResponse.redirect(new URL('/login?error=unauthorized_staff_only', req.url));
+      return NextResponse.redirect(new URL('/admin?error=unauthorized_staff_only', req.url));
     }
 
     const assignedRole: UserSession['role'] = isAdmin ? 'admin' : 'counsellor';
@@ -74,6 +74,6 @@ export async function GET(req: NextRequest) {
     await setSessionCookie(session);
     return NextResponse.redirect(new URL('/admin', req.url));
   } catch (err) {
-    return NextResponse.redirect(new URL('/login?error=oauth_exception', req.url));
+    return NextResponse.redirect(new URL('/admin?error=oauth_exception', req.url));
   }
 }

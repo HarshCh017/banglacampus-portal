@@ -6,9 +6,9 @@ export async function GET(req: NextRequest) {
   const { url, isConfigured } = getGoogleOAuthUrl(siteUrl);
 
   if (!isConfigured) {
-    // If Google Client ID is placeholder, redirect to login with informative query
+    // If Google Client ID is placeholder, redirect to admin with informative query
     return NextResponse.redirect(
-      new URL('/login?notice=google_oauth_pending_client_id', req.url)
+      new URL('/admin?notice=google_oauth_pending_client_id', req.url)
     );
   }
 
