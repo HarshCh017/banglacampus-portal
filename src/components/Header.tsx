@@ -76,10 +76,10 @@ export function Header() {
             <Image
               src="/logo.png"
               alt="BengalCampus Logo"
-              width={40}
-              height={40}
+              width={56}
+              height={56}
               priority
-              className="w-10 h-10 object-contain drop-shadow-xs transition-transform group-hover:scale-105"
+              className="w-14 h-14 object-contain drop-shadow-xs transition-transform group-hover:scale-105"
             />
             <span className="font-extrabold text-xl tracking-tight leading-none text-white">
               Bengal<span className="text-[#60A5FA]">Campus</span>
@@ -103,7 +103,7 @@ export function Header() {
                   <span>{label}</span>
                   {hasCompareCount && selectedSlugs.length > 0 && (
                     <span
-                      className="flex items-center justify-center w-5 h-5 rounded-full text-white text-[11px] font-bold shadow-xs"
+                      className="flex items-center justify-center w-5 h-5 rounded-full text-white text-xs font-bold shadow-xs"
                       style={{ background: '#2563EB' }}
                     >
                       {selectedSlugs.length}
@@ -130,7 +130,7 @@ export function Header() {
               <Search className="w-4 h-4 text-white/80" aria-hidden="true" />
               <span className="hidden md:inline font-medium text-xs">Search colleges</span>
               <kbd
-                className="hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded"
+                className="hidden md:inline text-xs font-mono px-1.5 py-0.5 rounded"
                 style={{
                   background: 'rgba(255, 255, 255, 0.15)',
                   border: '1px solid rgba(255, 255, 255, 0.25)',
@@ -197,9 +197,9 @@ export function Header() {
                 <Image
                   src="/logo.png"
                   alt="BengalCampus Logo"
-                  width={28}
-                  height={28}
-                  className="w-7 h-7 object-contain"
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 object-contain"
                 />
                 <span className="font-extrabold text-base tracking-tight text-white">
                   Bengal<span className="text-[#60A5FA]">Campus</span>
