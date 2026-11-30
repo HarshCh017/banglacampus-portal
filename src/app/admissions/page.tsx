@@ -15,15 +15,15 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'IEM Kolkata Admission Process 2026–2027 | IEM College B.Tech Admission Guide',
+  title: 'IEM Kolkata Admission Process 2027 | IEM College B.Tech Admission Guide',
   description:
-    'Comprehensive B.Tech admission guide for IEM Kolkata (Institute of Engineering & Management). WBJEE, JEE Main, and IEMJEE pathways, counselling dates, and Ashram campus verification.',
+    'Comprehensive B.Tech admission guide for IEM Kolkata (Institute of Engineering & Management). Exclusive IEMJEE 2027 pathway, WBJEE/JEE Main fee waivers, documents, and Ashram campus verification.',
   keywords: [
     'IEM admission',
     'IEM college admission',
-    'IEM Kolkata admission 2026',
+    'IEM Kolkata admission 2027',
     'IEM B.Tech admission process',
-    'IEMJEE admission',
+    'IEMJEE 2027 admission',
     'Institute of Engineering and Management Kolkata admission',
   ],
   alternates: {

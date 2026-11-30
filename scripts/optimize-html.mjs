@@ -51,21 +51,60 @@ function optimizeHtmlFile(filePath) {
     content = content.substring(0, headStart) + optimizedHead + content.substring(content.indexOf('</head>') + 7);
   }
 
-  // Ensure above-fold images have fetchpriority="high" and no loading="lazy"
+  // 2. Ensure all images have width and height attributes (CLS prevention)
+  // and ensure above-fold images have fetchpriority="high" without loading="lazy"
   let imgCount = 0;
   content = content.replace(/<img\b([^>]*)>/gi, (match, attrs) => {
+    let updatedAttrs = attrs;
     imgCount++;
-    // First 4 images are above-fold (logo + 3 showcase cards)
-    if (imgCount <= 4) {
-      let updatedAttrs = attrs.replace(/\s*loading=["']lazy["']/gi, '');
-      if (!updatedAttrs.includes('fetchpriority')) {
-        updatedAttrs += ' fetchpriority="high"';
+
+    // Add explicit width and height if missing
+    const hasWidth = /\bwidth=["'\d]/i.test(updatedAttrs);
+    const hasHeight = /\bheight=["'\d]/i.test(updatedAttrs);
+
+    if (!hasWidth && !hasHeight) {
+      if (updatedAttrs.includes('logo.png') || updatedAttrs.includes('BengalCampus Logo')) {
+        updatedAttrs += ' width="48" height="48"';
+      } else {
+        updatedAttrs += ' width="640" height="360"';
       }
       modified = true;
-      return `<img${updatedAttrs}>`;
+    } else if (!hasWidth) {
+      updatedAttrs += ' width="640"';
+      modified = true;
+    } else if (!hasHeight) {
+      updatedAttrs += ' height="360"';
+      modified = true;
     }
-    return match;
+
+    // First 4 images are above-fold (logo + 3 showcase cards)
+    if (imgCount <= 4) {
+      if (/\s*loading=["']lazy["']/i.test(updatedAttrs)) {
+        updatedAttrs = updatedAttrs.replace(/\s*loading=["']lazy["']/gi, '');
+        modified = true;
+      }
+      if (!updatedAttrs.includes('fetchpriority')) {
+        updatedAttrs += ' fetchpriority="high"';
+        modified = true;
+      }
+    }
+
+    return `<img${updatedAttrs}>`;
   });
+
+  // 3. Fix any sub-12px inline font styles in generated HTML
+  const smallFontRegex = /font-size:\s*(?:10|11)px/gi;
+  if (smallFontRegex.test(content)) {
+    content = content.replace(smallFontRegex, 'font-size: 12px');
+    modified = true;
+  }
+
+  // 4. Strip extraneous HTML comments to reduce payload size
+  const commentRegex = /<!--(?!\[if)[\s\S]*?-->/g;
+  if (commentRegex.test(content)) {
+    content = content.replace(commentRegex, '');
+    modified = true;
+  }
 
   if (modified) {
     fs.writeFileSync(filePath, content, 'utf8');

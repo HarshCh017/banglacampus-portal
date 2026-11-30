@@ -78,7 +78,7 @@ export function HowItWorksSection() {
           <span
             style={{
               display: 'inline-block',
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
               textTransform: 'uppercase',
               letterSpacing: '0.07em',
@@ -160,11 +160,11 @@ export function HowItWorksSection() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-semibold text-[#222222]">{t.name}</h4>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#dddddd] text-[#3f3f3f] shrink-0">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#dddddd] text-[#3f3f3f] shrink-0">
                     {t.badge}
                   </span>
                 </div>
-                <p className="text-[11px] font-mono font-semibold text-[#6a6a6a]">
+                <p className="text-xs font-mono font-semibold text-[#6a6a6a]">
                   {t.rule}
                 </p>
                 <p className="text-xs sm:text-sm text-[#6a6a6a] leading-relaxed">{t.desc}</p>
@@ -185,7 +185,7 @@ export function HowItWorksSection() {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#6a6a6a' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: '#6a6a6a' }}>
               <ShieldCheck style={{ width: 15, height: 15, color: '#0F8B70', flexShrink: 0 }} />
               <span>Sourced directly from WBJEEB e-counselling archives (2024–2026).</span>
             </div>
@@ -196,7 +196,7 @@ export function HowItWorksSection() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 4,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: 500,
                 color: '#102A56',
                 flexShrink: 0,

@@ -6,7 +6,7 @@ import { ShieldCheck, Phone, CheckCircle2, Clock, MapPin } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Apply for IEM Kolkata B.Tech Admission 2027 | BengalCampus',
   description:
-    'B.Tech merit admission guidance and eligibility verification for IEM Kolkata (Institute of Engineering & Management). Branch eligibility and counselling support.',
+    'Apply for IEM Kolkata B.Tech Admission 2027 | IEMJEE, Fees & Eligibility | BengalCampus. Admission exclusively via IEMJEE 2027. Total 4-year tuition: ₹9,45,000.',
   alternates: {
     canonical: 'https://bengalcampus.in/apply',
   },
@@ -42,14 +42,40 @@ export default function ApplyPage() {
             B.Tech Admission &amp; Branch Guidance (2027–28)
           </h1>
           <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            Autonomous under MAKAUT · Approved by AICTE · NAAC Grade &apos;A&apos; Accredited. Submit your Class 12 percentage below to check branch cutoffs &amp; fee demand letters.
+            Autonomous · Degrees via UEM Kolkata · AICTE Approved · NAAC Grade &apos;A&apos;. Submit your Class 12 percentage below to check branch cutoffs &amp; fee demand letters.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
           {/* Form Container (7 cols) */}
-          <div className="md:col-span-7">
+          <div className="md:col-span-7 space-y-5">
+            {/* Verified Fee & Admission Info Block */}
+            <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm p-5 space-y-3 text-xs">
+              <h2 className="text-sm font-bold text-[#102A56] uppercase tracking-wide flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#0F8B70]" />
+                Verified Admission Facts 2027
+              </h2>
+              <ul className="space-y-2 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F8B70] shrink-0 mt-0.5" />
+                  <span><strong>Admission:</strong> Exclusively via <a href="https://exam.iem.edu.in" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline font-medium">IEMJEE 2027</a> (exam.iem.edu.in) — WBJEE/JEE Main ranks do <em>not</em> allot seats.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F8B70] shrink-0 mt-0.5" />
+                  <span><strong>Total 4-Year Tuition:</strong> ₹9,45,000 (Sem 1: ₹1,40,000; Sems 2–8: ₹1,15,000 × 7)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F8B70] shrink-0 mt-0.5" />
+                  <span><strong>Seat Booking:</strong> ₹50,000 (Class 12 appearing 2027) · ₹1,40,000 (Class 12 passed)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F8B70] shrink-0 mt-0.5" />
+                  <span><strong>Degree:</strong> Conferred by UEM Kolkata — <em>not MAKAUT</em>. AICTE Approved · NAAC Grade &apos;A&apos;</span>
+                </li>
+              </ul>
+            </div>
+
             <LeadCaptureForm
               id="lead-form-apply"
               sourceCtaId="dedicated-apply-page"

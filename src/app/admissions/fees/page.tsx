@@ -6,9 +6,9 @@ import { LeadCaptureForm } from '@/components/LeadCaptureForm';
 import { ChevronRight, ShieldCheck, Landmark, CreditCard, AlertTriangle, FileText, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'IEM Kolkata Fees 2026–2027 | IEM College B.Tech Semester & Hostel Fee Structure',
+  title: 'IEM Kolkata Fees 2027 | IEM College B.Tech Semester & Hostel Fee Structure',
   description:
-    'Complete fee structure for IEM Kolkata (Institute of Engineering & Management, Salt Lake). Semester tuition fees, 4-year total cost, hostel fees, and loan guidance.',
+    'Complete 2027 fee structure for IEM Kolkata (Institute of Engineering & Management). Total 4-year tuition ₹9,45,000, semester breakdown, seat booking rules, hostel fees, and loan guidance.',
   keywords: [
     'IEM college fees',
     'IEM Kolkata fees',

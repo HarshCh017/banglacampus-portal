@@ -203,7 +203,7 @@ export function GuidesPreview() {
                   padding: '3px 10px',
                   borderRadius: '9999px',
                   background: '#f7f7f7',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   color: '#3f3f3f',
                   border: '1px solid #dddddd',
                 }}
@@ -264,7 +264,7 @@ export function GuidesPreview() {
               </div>
               <span
                 className="font-mono uppercase tracking-wider block"
-                style={{ fontSize: '10px', color: '#93c5fd' }}
+                style={{ fontSize: '12px', color: '#93c5fd' }}
               >
                 Engineering Specializations
               </span>
@@ -274,7 +274,7 @@ export function GuidesPreview() {
               >
                 Explore 50+ WBJEE Engineering Branches
               </h3>
-              <p className="leading-relaxed" style={{ fontSize: '13px', color: 'rgba(219,234,254,0.8)' }}>
+              <p className="leading-relaxed" style={{ fontSize: '14px', color: 'rgba(219,234,254,0.8)' }}>
                 Compare Computer Science, Electronics, Mechanical, Civil, and AI/Data Science
                 across colleges with approved intake seats.
               </p>
@@ -285,7 +285,7 @@ export function GuidesPreview() {
                 href="/courses"
                 className="inline-flex items-center justify-center gap-2 w-full font-semibold transition-colors"
                 style={{
-                  fontSize: '13px',
+                  fontSize: '14px',
                   color: '#102A56',
                   background: '#ffffff',
                   borderRadius: '8px',

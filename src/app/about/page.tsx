@@ -9,7 +9,6 @@ import {
   Compass,
   CheckCircle2,
   FileCheck2,
-  AlertTriangle,
   ArrowRight,
 } from 'lucide-react';
 
@@ -50,15 +49,37 @@ export default function AboutPage() {
         </p>
       </div>
 
-      {/* Pre-launch Notice */}
-      <div className="bg-[#FEF8EB] border border-[#FDE4B0] rounded-2xl p-5 text-xs text-[#B45309] space-y-1.5">
-        <div className="flex items-center gap-2 font-bold text-[#B45309]">
-          <AlertTriangle className="w-4 h-4 text-[#F4B740] shrink-0" />
-          <span>Pre-Launch Editorial Notice</span>
+      {/* Editorial Methodology & Data Sources */}
+      <div className="bg-[#E6F6F2] border border-[#A7E3D4] rounded-2xl p-5 text-xs text-[#0B5744] space-y-2.5">
+        <div className="flex items-center gap-2 font-bold text-[#0B5744]">
+          <FileCheck2 className="w-4 h-4 text-[#0F8B70] shrink-0" />
+          <span>Editorial Methodology &amp; Data Sources</span>
         </div>
-        <p className="leading-relaxed">
-          BengalCampus operates as an independent research initiative in pre-launch stage. The data published here is synthesized from public regulatory repositories (AICTE, WBJEEB, NIRF, NAAC). This platform does not provide legal counseling or represent admission agents.
+        <p className="leading-relaxed text-[#0B5744]">
+          All data published on BengalCampus is sourced exclusively from verifiable public regulatory repositories. We do not fabricate, estimate, or infer any college intake, fee, rank, or accreditation data.
         </p>
+        <ul className="space-y-1.5 text-[#0B5744]">
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F8B70] shrink-0 mt-0.5" />
+            <span><strong>AICTE Extension of Approval (EoA) 2026-27</strong> — College intake, approval status</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F8B70] shrink-0 mt-0.5" />
+            <span><strong>WBJEEB Opening/Closing Rank Archives</strong> — WBJEE cutoff data</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F8B70] shrink-0 mt-0.5" />
+            <span><strong>NIRF India Rankings Data</strong> — Placement medians, NIRF bands</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F8B70] shrink-0 mt-0.5" />
+            <span><strong>NAAC Accreditation Reports</strong> — Accreditation grades</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#0F8B70] shrink-0 mt-0.5" />
+            <span><strong>Direct College Fee Disclosure</strong> — All fees are paid directly to college bank accounts; zero hidden charges</span>
+          </li>
+        </ul>
       </div>
 
       {/* Core Principles Grid */}

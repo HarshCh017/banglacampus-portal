@@ -18,7 +18,7 @@ export function Hero() {
             {/* Accreditation Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg sm:rounded-full bg-navy-900 border border-navy-700 text-[11px] sm:text-xs font-medium text-slate-200 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Autonomous under MAKAUT · AICTE Approved · NAAC &apos;A&apos; Grade</span>
+              <span>Autonomous · Degrees via UEM Kolkata · AICTE Approved · NAAC &apos;A&apos; Grade</span>
             </div>
 
             {/* Main Headline */}

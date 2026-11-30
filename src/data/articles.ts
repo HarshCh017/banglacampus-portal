@@ -242,31 +242,78 @@ The West Bengal Joint Entrance Examinations Board (WBJEEB) prescribes three dist
       name: 'Dr. Amitava K. Roy',
       title: 'Senior Admissions Analyst & Former Counselling Observer',
     },
-    readTimeMinutes: 6,
+    readTimeMinutes: 10,
     tags: ['WBJEE 2026', 'Exam Dates', 'Counselling Schedule', 'WBJEEB Gazette'],
     heroImage: '/images/colleges/jadavpur-university-engineering.jpg',
     content: `## Official WBJEE 2026 Examination & Admission Timetable
 
-The West Bengal Joint Entrance Examinations Board (WBJEEB) officially conducts the state-level entrance assessment for admission into undergraduate engineering, technology, pharmacy, and architecture programs.
+The West Bengal Joint Entrance Examinations Board (WBJEEB) officially conducts the state-level entrance assessment for admission into undergraduate engineering, technology, pharmacy, and architecture programs across state universities, government engineering colleges, and private autonomous institutions.
 
 ### Examination & Admission Milestones
 
-| Event / Stage | Official Schedule Window | Authority Portal |
-| :--- | :--- | :--- |
-| **Online Application Form Submission** | March 10 – April 8, 2026 | [wbjeeb.nic.in](https://wbjeeb.nic.in) |
-| **Application Correction Window** | April 10 – April 12, 2026 | Candidate Dashboard |
-| **Admit Card Download Availability** | May 14 – May 24, 2026 | WBJEEB Portal |
-| **WBJEE 2026 Examination Date** | **May 24, 2026 (Sunday)** | Offline OMR Centers |
-| **Provisional Model Answer Key** | First Week of June 2026 | [wbjeeb.nic.in](https://wbjeeb.nic.in) |
-| **Official Results & GMR Ranks** | Third Week of June 2026 | Rank Card Release |
-| **Centralized e-Counselling Registration** | July 2026 | NIC Centralized Desk |
-| **Round 1 Allotment & Document Verification** | Mid-July 2026 | Reporting Centers |
-| **Round 2 Seat Allotment (Upgradation)** | Late July 2026 | Online Seat Acceptance |
-| **Mop-Up Round & Decentralized Spot Admissions** | August 2026 | Institutional Desks |
+| Event / Stage | Official Schedule Window | Authority Portal | Action Required |
+| :--- | :--- | :--- | :--- |
+| **Online Application Form Submission** | March 10 – April 8, 2026 | [wbjeeb.nic.in](https://wbjeeb.nic.in) | Complete registration, upload photo & signature |
+| **Application Correction Window** | April 10 – April 12, 2026 | Candidate Dashboard | Edit personal data, category, or test center choices |
+| **Admit Card Download Availability** | May 14 – May 24, 2026 | WBJEEB Portal | Download 2 printed copies of e-Admit Card |
+| **WBJEE 2026 Examination Date** | **May 24, 2026 (Sunday)** | Offline OMR Centers | Paper 1 (Math: 11 AM - 1 PM), Paper 2 (Phy/Chem: 2 PM - 4 PM) |
+| **Provisional Model Answer Key** | First Week of June 2026 | [wbjeeb.nic.in](https://wbjeeb.nic.in) | Review OMR responses & submit challenges online |
+| **Official Results & GMR Ranks** | Third Week of June 2026 | Rank Card Release | Download authentic General Merit Rank (GMR) Card |
+| **Centralized e-Counselling Registration** | First Week of July 2026 | NIC Centralized Desk | One-time registration fee payment & profile check |
+| **Choice Filling & Choice Locking** | Early July 2026 | Online Dashboard | Arrange college-branch preferences & lock choices |
+| **Round 1 Seat Allotment Result** | Mid-July 2026 | Candidate Portal | View provisional allotment letter |
+| **Round 1 Physical Reporting & DVC** | 3-Day Window post Round 1 | Reporting Centers | Pay ₹5,000 seat acceptance fee & verify original documents |
+| **Round 2 Seat Allotment (Upgradation)** | Late July 2026 | Online Dashboard | Auto-upgradation outcome for &quot;YES&quot; candidates |
+| **Mop-Up Round Registration & Choices** | Early August 2026 | NIC Centralized Desk | Fresh choice filling for unallotted or upgraded students |
+| **Decentralized Spot Admissions** | Mid to Late August 2026 | Institutional Desks | College-level vacancy filling based on GMR rank |
 
-### Strategic Advice for Aspirants
-1. Ensure your domicile proforma (a1 or a2) and caste/income certificates are dated within the valid financial year.
-2. Note that WBJEE scores determine General Merit Rank (GMR), which governs engineering seat allotments across all participating state universities, government colleges, and autonomous institutes.
+---
+
+### Understanding the Three-Phase Centralized e-Counselling
+
+WBJEEB conducts three consecutive centralized rounds followed by decentralized institutional counseling:
+
+#### Round 1: Primary Allotment
+- Candidates are allotted their highest achievable choice based strictly on GMR and category matrices.
+- **Mandatory Action**: Every candidate allotted a seat in Round 1 MUST pay the provisional **Seat Acceptance Fee of ₹5,000** online and physically report to their designated Reporting Center with all original documents.
+- Failure to report physically results in the immediate cancellation of the allotted seat AND disqualification from all subsequent centralized rounds.
+- During physical reporting, candidates must submit either:
+  1. **Yes-Upgradation Form**: Secures the current allotted seat while keeping the candidate eligible for higher preferences in Round 2.
+  2. **No-Upgradation Form**: Freezes the current allotment as final; the candidate proceeds directly to institutional admission.
+
+#### Round 2: Automatic Merit Upgradation
+- Seats vacated by candidates who opted for upgradation, failed physical verification, or cancelled admission are reallocated.
+- Candidates who submitted the Yes-Upgradation form are evaluated strictly against their higher-ordered preferences. A candidate is never demoted to a lower preference than their Round 1 seat.
+
+#### Mop-Up Round: Re-entry & Re-shuffling
+- Open to registered candidates who were not allotted any seat in Rounds 1 and 2, candidates who withdrew, or fresh registrants who missed initial registration.
+- A nominal mop-up participation fee (₹200) applies, and candidates must submit a fresh list of college-branch choices.
+
+---
+
+### Mandatory Document Verification Checklist for Physical Reporting
+
+When reporting to the assigned Document Verification Center (DVC), candidates must carry the original documents along with two sets of self-attested photocopies:
+
+1. **Rank Card & Allotment Letter**: Official WBJEE 2026 Rank Card downloaded from wbjeeb.nic.in, accompanied by the provisional seat allotment slip.
+2. **Class 10 Admit Card or Birth Certificate**: As official proof of date of birth and candidate name spelling.
+3. **Class 12 (10+2) Marksheet**: Sourced from a recognized board (WBCHSE, CBSE, ISC). Must demonstrate minimum 45% aggregate in Physics, Chemistry/Bio/CS, and Mathematics (40% for reserved categories).
+4. **Domicile Certificate**: Mandatory for state government colleges, university faculties (JU), and reserved category seats.
+   - **Proforma a1**: For candidates residing continuously in West Bengal for at least 10 years, issued by an authorized gazetted officer (BDO, SDO, District Magistrate, or Police Commissioner).
+   - **Proforma a2**: For candidates who have passed 10+2 from a West Bengal institution with continuous 10-year residency, issued by the Head of the Institution.
+   - **Proforma b**: For candidates whose parents are permanent residents of West Bengal.
+5. **Reserved Category Certificate**: SC/ST/OBC-A/OBC-B certificates issued by the Sub-Divisional Officer (SDO) or Department of Backward Classes Welfare.
+6. **Tuition Fee Waiver (TFW) Certificate**: Proforma b or valid family income certificate issued by a competent BDO/SDO showing annual family income under ₹2.5 Lakh.
+
+---
+
+### Top 5 Strategic Mistakes to Avoid in WBJEE Choice Filling
+
+1. **Placing Lower-Preference Colleges Above Higher Aspirations**: The allotment algorithm operates from Choice #1 downwards. The moment an allotment is matched, all lower choices are permanently discarded.
+2. **Neglecting College Location & Commute**: Check whether the institution is in central Kolkata (IEM, Heritage, STCET) or suburban districts requiring hostel accommodation (HIT Haldia, JGEC Jalpaiguri).
+3. **Confusing NBA Accreditation with NAAC Grading**: Verify whether your specific prospective B.Tech branch (CSE, ECE, IT) holds NBA accreditation, which ensures international outcome-based educational standing.
+4. **Skipping Physical Verification in Round 1**: Never assume that wanting a better college in Round 2 allows skipping Round 1 physical verification. Reporting with original documents is legally mandatory.
+5. **Underestimating Decentralized Spot Admissions**: Premier institutions like Jadavpur University and Kalyani Government Engineering College release institutional vacancy lists in late August, where high-tier branches occasionally open at competitive closing ranks.
 `,
   },
   {

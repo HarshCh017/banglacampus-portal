@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ChevronRight, ShieldAlert, AlertTriangle, Building2, Landmark, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Regulatory & Editorial Disclaimer | BengalCampus',
+  title: 'Regulatory & Editorial Disclaimer',
   description:
     'Mandatory legal disclaimer, independent publisher notice, non-affiliation disclosures, and fee verification guidelines for BengalCampus.',
   alternates: {

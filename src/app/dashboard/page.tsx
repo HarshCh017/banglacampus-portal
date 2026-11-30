@@ -35,7 +35,7 @@ export default async function DashboardPage() {
   const session = await getServerSession();
 
   if (!session) {
-    redirect('/login?notice=login_required');
+    redirect('/');
   }
 
   const savedColleges = (session.bookmarkedColleges || [])

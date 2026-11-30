@@ -211,16 +211,19 @@ export function GuidanceCallout() {
                   )}
 
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                    <label htmlFor="guidance-name" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                       Full Name <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <input
+                      id="guidance-name"
+                      name="name"
+                      aria-label="Full Name"
                       type="text"
                       required
                       placeholder="e.g. Suman Das"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm transition-all"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm transition-all"
                       style={{
                         borderRadius: '8px',
                         border: '1px solid #dddddd',
@@ -234,7 +237,7 @@ export function GuidanceCallout() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                    <label htmlFor="guidance-phone" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                       WhatsApp / Mobile Number <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <div className="flex">
@@ -251,13 +254,16 @@ export function GuidanceCallout() {
                         +91
                       </span>
                       <input
+                        id="guidance-phone"
+                        name="phone"
+                        aria-label="WhatsApp or Mobile Phone Number"
                         type="tel"
                         required
                         maxLength={10}
                         placeholder="10-digit number"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, ''))}
-                        className="w-full px-3.5 py-2.5 text-sm transition-all"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm transition-all"
                         style={{
                           borderRadius: '0 8px 8px 0',
                           border: '1px solid #dddddd',
@@ -273,10 +279,13 @@ export function GuidanceCallout() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                      <label htmlFor="guidance-class10" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                         10th Marks (%)
                       </label>
                       <input
+                        id="guidance-class10"
+                        name="class10Percentage"
+                        aria-label="Class 10 Percentage"
                         type="number"
                         step="0.1"
                         min="30"
@@ -284,7 +293,7 @@ export function GuidanceCallout() {
                         placeholder="e.g. 85.5"
                         value={class10Percentage}
                         onChange={(e) => setClass10Percentage(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm transition-all"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm transition-all"
                         style={{
                           borderRadius: '8px',
                           border: '1px solid #dddddd',
@@ -298,10 +307,13 @@ export function GuidanceCallout() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                      <label htmlFor="guidance-class12" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                         12th Marks (%)
                       </label>
                       <input
+                        id="guidance-class12"
+                        name="class12Percentage"
+                        aria-label="Class 12 Percentage"
                         type="number"
                         step="0.1"
                         min="30"
@@ -309,7 +321,7 @@ export function GuidanceCallout() {
                         placeholder="e.g. 82.0"
                         value={class12Percentage}
                         onChange={(e) => setClass12Percentage(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm transition-all"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm transition-all"
                         style={{
                           borderRadius: '8px',
                           border: '1px solid #dddddd',
@@ -325,13 +337,16 @@ export function GuidanceCallout() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                      <label htmlFor="guidance-state" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                         Home State / Domicile
                       </label>
                       <select
+                        id="guidance-state"
+                        name="state"
+                        aria-label="Home State or Domicile"
                         value={state}
                         onChange={(e) => setState(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm transition-all cursor-pointer"
+                        className="w-full px-3 py-2.5 text-base sm:text-sm transition-all cursor-pointer"
                         style={{
                           borderRadius: '8px',
                           border: '1px solid #dddddd',
@@ -349,13 +364,16 @@ export function GuidanceCallout() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                      <label htmlFor="guidance-branch" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                         Target Branch
                       </label>
                       <select
+                        id="guidance-branch"
+                        name="branch"
+                        aria-label="Target Engineering Branch"
                         value={branch}
                         onChange={(e) => setBranch(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm transition-all cursor-pointer"
+                        className="w-full px-3 py-2.5 text-base sm:text-sm transition-all cursor-pointer"
                         style={{
                           borderRadius: '8px',
                           border: '1px solid #dddddd',
@@ -374,15 +392,18 @@ export function GuidanceCallout() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium mb-1" style={{ color: '#3f3f3f' }}>
+                    <label htmlFor="guidance-rank" className="block text-xs font-semibold mb-1" style={{ color: '#3f3f3f' }}>
                       Expected WBJEE Rank <span style={{ color: '#6a6a6a', fontWeight: 400 }}>(Optional)</span>
                     </label>
                     <input
+                      id="guidance-rank"
+                      name="rank"
+                      aria-label="Expected WBJEE Rank"
                       type="text"
                       placeholder="e.g. 3,500 GMR"
                       value={rank}
                       onChange={(e) => setRank(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm transition-all"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm transition-all"
                       style={{
                         borderRadius: '8px',
                         border: '1px solid #dddddd',
@@ -398,7 +419,7 @@ export function GuidanceCallout() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full flex items-center justify-center gap-2 font-semibold text-sm text-white transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-2 font-semibold text-base text-white transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     style={{
                       background: '#102A56',
                       borderRadius: '8px',
@@ -411,7 +432,7 @@ export function GuidanceCallout() {
                     {submitting ? 'Sending Request...' : 'Request Free Guidance \u2192'}
                   </button>
 
-                  <p className="text-[10px] text-center" style={{ color: '#6a6a6a' }}>
+                  <p className="text-xs text-center" style={{ color: '#6a6a6a' }}>
                     By submitting, you agree to our{' '}
                     <a href="/privacy-policy" className="underline" style={{ color: '#102A56' }}>
                       Privacy Policy

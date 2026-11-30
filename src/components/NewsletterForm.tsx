@@ -100,6 +100,7 @@ export function NewsletterForm() {
               <input
                 type="text"
                 tabIndex={-1}
+                aria-label="Do not fill this field"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
                 autoComplete="off"
@@ -108,12 +109,15 @@ export function NewsletterForm() {
 
             <div className="flex flex-col sm:flex-row gap-2.5">
               <input
+                id="newsletter-email"
+                name="email"
                 type="email"
                 required
+                aria-label="Email address for admission updates"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="flex-1 px-4 py-3 bg-[#05080A] border border-[rgba(255,255,255,0.08)] rounded-xl text-sm text-[#ECF4F0] placeholder:text-[#60726A] focus:outline-none focus:border-[#10B981]"
+                className="flex-1 px-4 py-3 bg-[#05080A] border border-[rgba(255,255,255,0.08)] rounded-xl text-base sm:text-sm text-[#ECF4F0] placeholder:text-[#60726A] focus:outline-none focus:border-[#10B981]"
               />
               <button
                 type="submit"

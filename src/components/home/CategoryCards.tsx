@@ -149,7 +149,7 @@ export function CategoryCards() {
                   >
                     {cat.title}
                   </h3>
-                  <p style={{ fontSize: 13, color: '#6a6a6a', lineHeight: 1.5, marginBottom: 4 }}>
+                  <p style={{ fontSize: 14, color: '#6a6a6a', lineHeight: 1.5, marginBottom: 4 }}>
                     {cat.description}
                   </p>
                   <p style={{ fontSize: 12, color: '#6a6a6a' }}>{cat.examples}</p>

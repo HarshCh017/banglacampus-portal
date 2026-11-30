@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/optimize-html.mjs",
+    "build": "node scripts/prepare-build.mjs && next build && node scripts/optimize-html.mjs",
     "postbuild": "node scripts/optimize-html.mjs",
     "start": "next start",
     "lint": "next lint",

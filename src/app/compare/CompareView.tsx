@@ -43,14 +43,21 @@ export function CompareView() {
     }
 
     if (selectedSlugs.length === 0) {
-      ['jadavpur-university-engineering', 'kalyani-government-engineering-college', 'iem-kolkata'].forEach((slug) => {
+      ['jadavpur-university-engineering', 'iem-kolkata', 'heritage-institute-of-technology'].forEach((slug) => {
         addToCompare(slug);
       });
     }
   }, [searchParams, clearCompare, addToCompare, selectedSlugs.length]);
 
-  // Selected colleges resolved from catalog
-  const selectedColleges: College[] = selectedSlugs
+  // Selected colleges resolved from catalog (SSR fallback ensures non-empty pre-rendered HTML)
+  const DEFAULT_COMPARISON_SLUGS = [
+    'jadavpur-university-engineering',
+    'iem-kolkata',
+    'heritage-institute-of-technology',
+  ];
+  const activeSlugs = selectedSlugs.length > 0 ? selectedSlugs : DEFAULT_COMPARISON_SLUGS;
+
+  const selectedColleges: College[] = activeSlugs
     .map((slug) => getCollegeBySlug(slug))
     .filter((c): c is College => Boolean(c));
 

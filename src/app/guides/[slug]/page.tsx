@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : 'https://bengalcampus.in/images/hero-campus.jpg';
 
   return {
-    title: `${article.title} | BengalCampus Guide`,
+    title: `${article.title} | Admission Guide`,
     description: article.description,
     alternates: {
       canonical: canonicalUrl,

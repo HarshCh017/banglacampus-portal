@@ -70,11 +70,25 @@ export default async function ResourceArticlePage({ params }: ResourceArticlePag
     datePublished: '2027-01-01',
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bengalcampus.in' },
+      { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://bengalcampus.in/resources' },
+      { '@type': 'ListItem', position: 3, name: article.title, item: `https://bengalcampus.in/resources/${article.slug}` },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Breadcrumb Navigation */}
@@ -131,6 +145,31 @@ export default async function ResourceArticlePage({ params }: ResourceArticlePag
                 {renderInline(para)}
               </div>
             ))}
+          </div>
+
+          {/* Related Verified Colleges & Tools */}
+          <div className="mt-8 p-6 rounded-2xl bg-[#EAF2FF] border border-blue-100 space-y-3">
+            <h2 className="text-base font-bold text-[#102A56]">Related Verified Colleges &amp; Tools</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-semibold">
+              <Link href="/colleges/iem-kolkata" className="p-3 rounded-xl bg-white border border-slate-200 text-[#1455B8] hover:border-[#1455B8] transition-colors">
+                IEM Kolkata Profile (Fees &amp; Seats) →
+              </Link>
+              <Link href="/colleges/jadavpur-university-engineering" className="p-3 rounded-xl bg-white border border-slate-200 text-[#1455B8] hover:border-[#1455B8] transition-colors">
+                Jadavpur University Engineering →
+              </Link>
+              <Link href="/colleges/heritage-institute-of-technology" className="p-3 rounded-xl bg-white border border-slate-200 text-[#1455B8] hover:border-[#1455B8] transition-colors">
+                Heritage Institute of Technology →
+              </Link>
+              <Link href="/wbjee-predictor" className="p-3 rounded-xl bg-white border border-slate-200 text-[#102A56] hover:border-[#1455B8] transition-colors">
+                WBJEE College Predictor 2027 →
+              </Link>
+              <Link href="/fee-calculator" className="p-3 rounded-xl bg-white border border-slate-200 text-[#102A56] hover:border-[#1455B8] transition-colors">
+                4-Year B.Tech Fee Calculator →
+              </Link>
+              <Link href="/iemjee" className="p-3 rounded-xl bg-white border border-slate-200 text-[#102A56] hover:border-[#1455B8] transition-colors">
+                IEMJEE 2027 Official Guide →
+              </Link>
+            </div>
           </div>
 
           {/* In-Content Guidance Card */}

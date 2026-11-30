@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { VERIFIED_BRANCHES, getBranchBySlug } from '@/data/branches';
+import { getBranchCurriculum } from '@/data/branchCurricula';
 import { LeadCaptureForm } from '@/components/LeadCaptureForm';
 import {
   ChevronRight,
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
 
   if (slug === 'cse-iot-cs-bt') {
     return {
-      title: 'B.Tech CSE (Internet of Things): Subjects, Scope & Colleges in West Bengal | BengalCampus',
+      title: 'B.Tech CSE (Internet of Things): Subjects, Scope & Colleges in West Bengal',
       description:
         'Explore B.Tech Computer Science & Engineering with Internet of Things (IoT) in West Bengal. Comprehensive guide to IoT architecture, embedded systems, curriculum comparison vs Core CSE & ECE, WBJEE participating colleges, and career scope.',
       alternates: {
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'B.Tech CSE (Internet of Things): Subjects, Scope & Colleges | BengalCampus',
+        title: 'B.Tech CSE (Internet of Things): Subjects, Scope & Colleges',
         description: 'Comprehensive curriculum analysis and college guide for B.Tech CSE IoT in West Bengal.',
       },
       robots: {
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
   }
 
   return {
-    title: `B.Tech in ${branch.name}: Subjects, Scope & Colleges in West Bengal | BengalCampus`,
+    title: `B.Tech in ${branch.name}: Subjects, Scope & Colleges in West Bengal`,
     description: `Explore B.Tech in ${branch.name} across West Bengal engineering colleges. Sourced syllabus, intake capacity, WBJEE cutoff benchmarks, and career pathways.`,
     alternates: {
       canonical: pageUrl,
@@ -96,6 +97,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
 
   const isNba = branch.highlights.some((h) => h.includes('NBA'));
   const isIot = slug === 'cse-iot-cs-bt';
+  const branchCurriculum = getBranchCurriculum(slug);
 
   const courseJsonLd = {
     '@context': 'https://schema.org',
@@ -194,6 +196,100 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
             {/* Left Col: Curriculum, Labs & Career (7 cols) */}
             <div className="lg:col-span-7 space-y-10">
               
+              {/* Branch In-Depth Curriculum & College Analysis */}
+              {branchCurriculum && (
+                <div className="space-y-6 p-6 rounded-2xl bg-[#FAFBFD] border border-[#E2E8F0]">
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#102A56] font-heading flex items-center gap-2">
+                      <Cpu className="w-5 h-5 text-[#1455B8]" />
+                      <span>Understanding B.Tech in {branch.name}</span>
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-1 leading-relaxed">
+                      {branchCurriculum.detailedOverview}
+                    </p>
+                  </div>
+
+                  {/* Core Subjects Grid */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-[#102A56] font-heading">
+                      Key Curriculum Subjects &amp; Practical Modules
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      {branchCurriculum.coreModules.map((mod, i) => (
+                        <div key={i} className="p-3 bg-white rounded-xl border border-[#E2E8F0] space-y-1">
+                          <strong className="text-[#102A56] block">{mod.name}</strong>
+                          <p className="text-[#64748B] text-[11px] leading-relaxed">{mod.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Distinction Table */}
+                  <div className="space-y-3">
+                    <h3 className="text-sm font-bold text-[#102A56] font-heading">
+                      {branchCurriculum.comparisonTable.title}
+                    </h3>
+                    <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="bg-[#FAFBFD] border-b border-[#E2E8F0] text-[#102A56]">
+                            <th className="py-2.5 px-3 font-bold">Parameter</th>
+                            <th className="py-2.5 px-3 font-bold">{branchCurriculum.comparisonTable.col1Header}</th>
+                            <th className="py-2.5 px-3 font-bold">{branchCurriculum.comparisonTable.col2Header}</th>
+                            <th className="py-2.5 px-3 font-bold">{branchCurriculum.comparisonTable.col3Header}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F1F5F9] bg-white text-[#334155]">
+                          {branchCurriculum.comparisonTable.rows.map((row, i) => (
+                            <tr key={i}>
+                              <td className="py-2 px-3 font-semibold text-[#102A56]">{row.parameter}</td>
+                              <td className="py-2 px-3 font-medium text-[#1455B8]">{row.thisBranch}</td>
+                              <td className="py-2 px-3">{row.alt1}</td>
+                              <td className="py-2 px-3">{row.alt2}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Colleges in WB Offering the Branch */}
+                  <div className="space-y-2 pt-2 border-t border-[#E2E8F0]">
+                    <h3 className="text-xs font-bold text-[#102A56] uppercase tracking-wider">
+                      Participating Colleges in West Bengal Offering {branch.shortName}:
+                    </h3>
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {branchCurriculum.participatingColleges.map((col, i) => (
+                        <Link
+                          key={i}
+                          href={`/colleges/${col.slug}`}
+                          className="px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#1455B8] text-[#102A56] hover:text-[#1455B8] font-semibold transition-colors"
+                        >
+                          {col.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Branch FAQs */}
+                  {branchCurriculum.faqs.length > 0 && (
+                    <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+                      <h3 className="text-sm font-bold text-[#102A56] font-heading">
+                        Frequently Asked Questions: {branch.shortName}
+                      </h3>
+                      <div className="space-y-2.5">
+                        {branchCurriculum.faqs.map((faq, i) => (
+                          <div key={i} className="p-3 bg-white rounded-xl border border-[#E2E8F0] space-y-1">
+                            <h4 className="font-bold text-xs text-[#102A56]">{faq.question}</h4>
+                            <p className="text-[11px] text-[#64748B] leading-relaxed">{faq.answer}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Detailed IoT Architecture Breakdown (when viewing cse-iot-cs-bt) */}
               {isIot && (
                 <div className="space-y-6 p-6 rounded-2xl bg-[#FAFBFD] border border-[#E2E8F0]">
@@ -386,6 +482,24 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                 >
                   Explore Historical Cutoffs &rarr;
                 </Link>
+              </div>
+
+              {/* Related Engineering Disciplines (Internal Linking for Discoverability) */}
+              <div className="pt-6 border-t border-[#E2E8F0] space-y-3">
+                <h3 className="text-xs font-bold text-[#102A56] uppercase tracking-wider">
+                  Explore Related Engineering Disciplines:
+                </h3>
+                <div className="flex flex-wrap gap-2 text-xs">
+                  {VERIFIED_BRANCHES.filter((b) => b.slug !== slug).map((b) => (
+                    <Link
+                      key={b.slug}
+                      href={`/courses/${b.slug}`}
+                      className="px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#1455B8] text-[#102A56] hover:text-[#1455B8] font-semibold transition-colors"
+                    >
+                      {b.shortName}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
             </div>

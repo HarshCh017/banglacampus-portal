@@ -6,7 +6,7 @@ import { LeadCaptureForm } from '@/components/LeadCaptureForm';
 import { ChevronRight, ShieldCheck, AlertCircle, Building2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'West Bengal Engineering College Placements: Average Packages, Top Recruiters & Salary Benchmarks | BengalCampus',
+  title: 'West Bengal Engineering College Placements: Average Packages, Top Recruiters & Salary Benchmarks',
   description:
     'Compare verified placement records, median salary packages (NIRF-sourced), and recruiter footprints across top West Bengal engineering colleges, including Jadavpur University, KGEC, IEM, and Heritage.',
   keywords: [

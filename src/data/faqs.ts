@@ -7,27 +7,27 @@ export const FAQ_DATA: FaqItem[] = [
   {
     question: 'Is IEM Kolkata a government or private college, and who awards the degree?',
     answer:
-      'IEM (Institute of Engineering & Management) is an autonomous private engineering institution established in 1989. It is approved by AICTE, New Delhi and affiliated with Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal (formerly WBUT). The B.Tech degrees are conferred by MAKAUT under the autonomous curriculum framework.',
+      'IEM (Institute of Engineering & Management) is an autonomous private engineering institution established in 1989. It is approved by AICTE, New Delhi and NAAC Grade A accredited. For the 2026–2027+ academic cycle, IEM Kolkata is autonomous and its B.Tech degrees are conferred via the University of Engineering & Management (UEM), Kolkata (no longer affiliated with MAKAUT).',
   },
   {
     question: 'What is the distinction between IEM Kolkata and UEM Kolkata?',
     answer:
-      'IEM Kolkata is an autonomous engineering college affiliated with MAKAUT located at Sector V, Salt Lake. UEM Kolkata (University of Engineering & Management) is a State Private University established under the West Bengal State Act located in New Town. Both institutions belong to the IEM-UEM educational trust group but operate under distinct regulatory structures.',
+      'IEM Kolkata operates across Sector V, Salt Lake (1,320 B.Tech seats) and New Town (1,560 B.Tech seats), totalling 2,880 B.Tech seats. UEM Kolkata is a State Private University in New Town belonging to the IEM-UEM educational group that confers the B.Tech degrees for IEM Kolkata under its autonomous governance framework.',
   },
   {
     question: 'What is IEMJEE 2027 and is there an exam registration fee?',
     answer:
-      'IEMJEE (IEM Joint Entrance Examination) is the entrance test conducted by the IEM-UEM group for admission into its engineering programs. Crucially, there is ZERO examination fee (100% free of charge) to register and appear for IEMJEE on the official exam portal (exam.iem.edu.in).',
+      'IEMJEE (IEM Joint Entrance Examination) is the mandatory entrance test conducted by the IEM-UEM group for B.Tech seat allotment at IEM Kolkata. It consists of 90 MCQs (30 Physics, 30 Chemistry, 30 Mathematics) for 360 marks with +4/−1 marking. Registration at exam.iem.edu.in carries ZERO fee (₹0), and Aadhaar is mandatory.',
   },
   {
     question: 'Can I secure admission through WBJEE or JEE Main?',
     answer:
-      'Yes. IEM Kolkata participates actively in the centralized West Bengal Joint Entrance Examination (WBJEEB) counselling under College Code 104, as well as All-India quotas via JEE Main. Candidates with competitive ranks can participate in decentralized institutional counselling rounds.',
+      'B.Tech seat allotment at IEM Kolkata is conducted exclusively via IEMJEE 2027. WBJEE 2027 and JEE Main 2027 ranks do not grant direct B.Tech seats at IEM Kolkata; instead, high WBJEE or JEE Main rankers qualify for merit-based tuition fee waivers and scholarships.',
   },
   {
     question: 'What are the published eligibility criteria for B.Tech CSE?',
     answer:
-      'For B.Tech Computer Science & Engineering (Core), typical published criteria require a minimum of 80% aggregate marks in Class 10 & 12, with at least 60% in Physics, Chemistry, and Mathematics (PCM). Other allied streams (AI&ML, IT, ECE) generally require between 60% and 75% aggregate.',
+      'For IEM Kolkata 2027 B.Tech admissions, Class 10 & Class 12 (PCM) minimum eligibility thresholds are: 80%+ for CSE Core, 75%+ for CSE (AI & ML), 70%+ for CSE (AI) and Information Technology (IT), and 60%+ for CSE (Data Science), CSE (IoT/Cyber Security), ECE, EE, and ME.',
   },
   {
     question: 'Are formal education loan demand letters provided for bank financing?',

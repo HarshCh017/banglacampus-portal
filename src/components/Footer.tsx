@@ -77,13 +77,13 @@ export function Footer() {
                 >
                   Bengal<span style={{ color: '#102A56' }}>Campus</span>
                 </h3>
-                <p style={{ fontSize: '11px', color: '#6a6a6a', fontWeight: 400 }}>
+                <p style={{ fontSize: '12px', color: '#6a6a6a', fontWeight: 400 }}>
                   West Bengal Engineering Intelligence
                 </p>
               </div>
             </Link>
 
-            <p style={{ fontSize: '13px', color: '#3f3f3f', lineHeight: '1.6' }}>
+            <p style={{ fontSize: '14px', color: '#3f3f3f', lineHeight: '1.6' }}>
               Independent admissions intelligence for West Bengal B.Tech students. Auditing
               AICTE seat matrices, WBJEE cutoffs, and fee schedules from verified regulatory sources.
             </p>
@@ -99,7 +99,7 @@ export function Footer() {
                   key={tag}
                   className="font-mono"
                   style={{
-                    fontSize: '11px',
+                    fontSize: '12px',
                     color: '#6a6a6a',
                     background: '#f7f7f7',
                     border: '1px solid #dddddd',
@@ -156,7 +156,7 @@ export function Footer() {
                     style={linkStyle}
                   >
                     {item.label}
-                    <span className="font-mono text-[11px] text-[#6a6a6a]">{item.rank}</span>
+                    <span className="font-mono text-xs text-[#6a6a6a]">{item.rank}</span>
                   </Link>
                 </li>
               ))}
@@ -185,7 +185,7 @@ export function Footer() {
                     style={linkStyle}
                   >
                     {s.name}
-                    <span className="font-mono text-[10px] text-[#6a6a6a] bg-[#f7f7f7] border border-[#dddddd] rounded px-1.5 py-0.5">
+                    <span className="font-mono text-xs text-[#6a6a6a] bg-[#f7f7f7] border border-[#dddddd] rounded px-1.5 py-0.5">
                       {s.badge}
                     </span>
                   </a>

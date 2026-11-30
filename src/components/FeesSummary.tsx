@@ -26,7 +26,7 @@ export function FeesSummary() {
               Estimated 4-Year B.Tech Tuition Schedule
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Autonomous curriculum under MAKAUT · Tuition fees payable semester-wise.
+              Autonomous curriculum · Degrees conferred via UEM Kolkata · Tuition fees payable semester-wise.
             </p>
 
             <div className="overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
@@ -70,7 +70,7 @@ export function FeesSummary() {
               <div>
                 <strong>*Source &amp; Demand Notice Qualification:</strong>
                 <p className="mt-0.5">
-                  Semester fee circulars vary between historical MAKAUT approvals and autonomous specializations. Specific fee challans are generated individually via the official portal (<code>iemcrp.com</code>). Contact our counselling team for the official 2027 demand letter.
+                  For the 2027–28 B.Tech cycle at IEM Kolkata, total 4-year tuition is ₹9,45,000 (Semester 1: ₹1,40,000; Semesters 2–8: ₹1,15,000/sem). Specific fee challans are generated individually via the official portal (<code>iemcrp.com</code>). Contact our counselling team for the official 2027 demand letter.
                 </p>
               </div>
             </div>

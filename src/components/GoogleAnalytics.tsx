@@ -1,7 +1,6 @@
 'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
-import Script from 'next/script';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { GA_MEASUREMENT_ID, pageview } from '@/lib/gtag';
 
@@ -31,6 +30,14 @@ export function GoogleAnalytics() {
           const parsed = JSON.parse(stored);
           if (parsed.analytics === true) {
             setHasConsent(true);
+            if (typeof window !== 'undefined') {
+              const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+              if (typeof win.gtag === 'function') {
+                win.gtag('consent', 'update', {
+                  analytics_storage: 'granted',
+                });
+              }
+            }
             return;
           }
         }
@@ -38,6 +45,14 @@ export function GoogleAnalytics() {
         // Local storage inaccessible
       }
       setHasConsent(false);
+      if (typeof window !== 'undefined') {
+        const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+        if (typeof win.gtag === 'function') {
+          win.gtag('consent', 'update', {
+            analytics_storage: 'denied',
+          });
+        }
+      }
     };
 
     checkConsent();
@@ -48,35 +63,14 @@ export function GoogleAnalytics() {
   }, []);
 
   // Patch v1.1 §P5 (A3): Gate Google Analytics behind explicit DPDP consent
-  if (!GA_MEASUREMENT_ID || !hasConsent) {
+  if (!hasConsent) {
     return null;
   }
 
   return (
-    <>
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
-      <Script
-        id="google-analytics-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-              send_page_view: true,
-              anonymize_ip: true
-            });
-          `,
-        }}
-      />
-      <Suspense fallback={null}>
-        <AnalyticsTracker />
-      </Suspense>
-    </>
+    <Suspense fallback={null}>
+      <AnalyticsTracker />
+    </Suspense>
   );
 }
+

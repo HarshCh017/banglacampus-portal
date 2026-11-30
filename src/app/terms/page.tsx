@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ChevronRight, FileText, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Platform Usage Conditions | BengalCampus',
+  title: 'Terms of Service & Platform Usage Conditions',
   description:
     'Terms and conditions governing the use of the BengalCampus engineering discovery platform, counselling simulator, and comparison tools.',
   alternates: {

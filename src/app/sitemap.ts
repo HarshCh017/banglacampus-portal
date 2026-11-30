@@ -52,7 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/colleges/${c.slug}`,
       lastModified,
       changeFrequency: 'weekly' as const,
-      priority: c.slug === 'iem-kolkata' || c.slug === 'haldia-institute-of-technology' ? 0.95 : 0.9,
+      priority:
+        c.slug === 'iem-kolkata' ||
+        c.slug === 'heritage-institute-of-technology' ||
+        c.slug === 'jadavpur-university-engineering' ||
+        c.slug === 'haldia-institute-of-technology'
+          ? 0.95
+          : 0.9,
     };
   });
 
@@ -60,8 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const branchRoutes: MetadataRoute.Sitemap = VERIFIED_BRANCHES.map((b) => ({
     url: `${BASE_URL}/courses/${b.slug}`,
     lastModified: RECENT_CONTENT_DATE,
-    changeFrequency: 'monthly' as const,
-    priority: b.slug === 'cse-iot-cs-bt' ? 0.9 : 0.8,
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
   }));
 
   // Guides Library Slugs (/guides/[slug])

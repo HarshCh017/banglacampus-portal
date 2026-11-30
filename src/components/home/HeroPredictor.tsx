@@ -88,17 +88,19 @@ export function HeroPredictor() {
             <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 sm:border-r border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-rank"
-                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
+                className="block text-xs font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 WBJEE Rank
               </label>
               <input
                 id="hero-rank"
+                name="rank"
                 type="text"
                 placeholder="e.g. 2,450"
                 value={rank}
                 onChange={(e) => setRank(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-[#102A56] placeholder:text-gray-400 focus:outline-none"
+                aria-label="WBJEE Rank"
+                className="w-full bg-transparent text-base sm:text-sm font-semibold text-[#102A56] placeholder:text-gray-400 focus:outline-none"
               />
             </div>
 
@@ -106,15 +108,17 @@ export function HeroPredictor() {
             <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 sm:border-r border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-category"
-                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
+                className="block text-xs font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 Category
               </label>
               <select
                 id="hero-category"
+                name="category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
+                aria-label="Category"
+                className="w-full bg-transparent text-base sm:text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
               >
                 <option value="General">General / Open</option>
                 <option value="TFW">TFW (Fee Waiver)</option>
@@ -129,15 +133,17 @@ export function HeroPredictor() {
             <div className="flex-1 px-5 sm:px-6 py-3.5 sm:py-2.5 flex flex-col justify-center border-b sm:border-b-0 border-[#dddddd] min-w-0">
               <label
                 htmlFor="hero-branch"
-                className="block text-[10px] sm:text-[11px] font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
+                className="block text-xs font-bold text-[#6a6a6a] tracking-wider uppercase mb-0.5"
               >
                 Branch
               </label>
               <select
                 id="hero-branch"
+                name="branch"
                 value={branch}
                 onChange={(e) => setBranch(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
+                aria-label="Branch"
+                className="w-full bg-transparent text-base sm:text-sm font-semibold text-[#102A56] focus:outline-none cursor-pointer appearance-none"
               >
                 <option value="All Branches">All Branches</option>
                 <option value="Computer Science (CSE)">Computer Science (CSE)</option>
@@ -153,10 +159,10 @@ export function HeroPredictor() {
               <button
                 type="submit"
                 aria-label="Predict College Matches"
-                className="w-full sm:w-12 h-11 sm:h-12 rounded-xl sm:rounded-full bg-[#102A56] hover:bg-[#0E3A70] text-white flex items-center justify-center gap-2 font-bold text-sm transition-all cursor-pointer shadow-xs"
+                className="w-full sm:w-12 h-11 sm:h-12 rounded-xl sm:rounded-full bg-[#102A56] hover:bg-[#0E3A70] text-white flex items-center justify-center gap-2 font-bold text-base transition-all cursor-pointer shadow-xs"
               >
                 <Search style={{ width: 18, height: 18 }} />
-                <span className="sm:hidden font-semibold">Predict Matches</span>
+                <span className="sm:hidden font-semibold text-base">Predict Matches</span>
               </button>
             </div>
           </form>
@@ -164,7 +170,7 @@ export function HeroPredictor() {
 
         {/* Quick-search chips */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          <span style={{ fontSize: '13px', fontWeight: 600, color: '#6a6a6a' }}>Popular:</span>
+          <span style={{ fontSize: '14px', fontWeight: 600, color: '#6a6a6a' }}>Popular:</span>
           {[
             { label: 'Jadavpur University', href: '/colleges/jadavpur-university-engineering' },
             { label: 'IEM Kolkata', href: '/colleges/iem-kolkata' },
@@ -177,8 +183,8 @@ export function HeroPredictor() {
               style={{
                 borderRadius: '9999px',
                 border: '1px solid #dddddd',
-                padding: '5px 14px',
-                fontSize: '13px',
+                padding: '6px 14px',
+                fontSize: '14px',
                 fontWeight: 500,
                 color: '#222222',
                 backgroundColor: '#ffffff',
@@ -195,8 +201,8 @@ export function HeroPredictor() {
             style={{
               borderRadius: '9999px',
               border: '1px solid #BFDBFE',
-              padding: '5px 14px',
-              fontSize: '13px',
+              padding: '6px 14px',
+              fontSize: '14px',
               fontWeight: 600,
               color: '#1455B8',
               backgroundColor: '#EAF2FF',
@@ -228,11 +234,11 @@ export function HeroPredictor() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
 
-                <span className="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-gray-700 border border-gray-200">
+                <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/95 text-gray-700 border border-gray-200">
                   {col.type}
                 </span>
 
-                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-semibold text-white">
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs font-semibold text-white">
                   <span>
                     {col.city}
                   </span>

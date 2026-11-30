@@ -7,6 +7,7 @@ import { FeaturedColleges } from '@/components/home/FeaturedColleges';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
 import { GuidesPreview } from '@/components/home/GuidesPreview';
 import { GuidanceCallout } from '@/components/home/GuidanceCallout';
+import { AdmissionHandbookSection } from '@/components/home/AdmissionHandbookSection';
 import { AnimatedFaqAccordion } from '@/components/home/AnimatedFaqAccordion';
 import { getSiteUrl } from '@/lib/site';
 
@@ -116,9 +117,12 @@ export default function HomePage() {
 
         {/* 7. Guidance CTA Banner */}
         <GuidanceCallout />
+
+        {/* 8. West Bengal Engineering Admissions & Counselling Handbook (SSR) */}
+        <AdmissionHandbookSection />
       </div>
 
-      {/* 8. Frequently Asked Questions */}
+      {/* 9. Frequently Asked Questions */}
       <section className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-[#1455B8] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#BFDBFE]">

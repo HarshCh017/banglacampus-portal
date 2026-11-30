@@ -212,7 +212,7 @@ export function FeaturedColleges() {
 
                   {/* Category badge */}
                   <span
-                    className={`absolute top-2.5 left-2.5 z-10 text-[10px] font-semibold px-2.5 py-0.5 rounded-full text-white ${
+                    className={`absolute top-2.5 left-2.5 z-10 text-xs font-semibold px-2.5 py-0.5 rounded-full text-white ${
                       isGovt ? 'bg-[#0F8B70]' : 'bg-[#102A56]'
                     }`}
                   >
@@ -221,7 +221,7 @@ export function FeaturedColleges() {
 
                   {/* NAAC badge */}
                   {college.naacGrade && (
-                    <span className="absolute top-2.5 right-2.5 z-10 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#3f3f3f] border border-[#dddddd]">
+                    <span className="absolute top-2.5 right-2.5 z-10 text-xs font-semibold px-2 py-0.5 rounded-full bg-white text-[#3f3f3f] border border-[#dddddd]">
                       NAAC {college.naacGrade}
                     </span>
                   )}
@@ -243,7 +243,7 @@ export function FeaturedColleges() {
                   {/* Metrics row */}
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#f7f7f7] text-xs">
                     <div>
-                      <span className="text-[10px] text-[#6a6a6a] uppercase tracking-wider block font-medium">
+                      <span className="text-xs text-[#6a6a6a] uppercase tracking-wider block font-medium">
                         Annual Tuition
                       </span>
                       <span className="font-semibold text-[#222222] block">
@@ -253,7 +253,7 @@ export function FeaturedColleges() {
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-[#6a6a6a] uppercase tracking-wider block font-medium">
+                      <span className="text-xs text-[#6a6a6a] uppercase tracking-wider block font-medium">
                         Branches
                       </span>
                       <span className="font-semibold text-[#222222] block">

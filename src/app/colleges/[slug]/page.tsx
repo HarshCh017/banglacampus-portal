@@ -75,14 +75,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     metaDesc =
       'Explore Haldia Institute of Technology (HIT Haldia): 2026–27 B.Tech fees, WBJEE and JEE Main cutoff data, courses, placements, hostel details and official-source links.';
   } else if (college.slug === 'asansol-engineering-college') {
-    metaTitle = 'Asansol Engineering College: WBJEE Cutoff 2026, Fees & B.Tech Courses | BengalCampus';
+    metaTitle = 'Asansol Engineering College: WBJEE Cutoff 2026, Fees & B.Tech Courses';
     metaDesc = "Explore Asansol Engineering College's WBJEE admission information, available B.Tech branches, fee details and historical cutoff data. Check academic-year labels and official sources before applying.";
   } else if (college.slug === 'iem-kolkata') {
-    metaTitle = 'IEM Kolkata (Salt Lake): B.Tech Admission 2026–27, Fees, Cutoff & Placements | BengalCampus';
+    metaTitle = 'IEM Kolkata (Salt Lake): B.Tech Admission 2027, Fees, Cutoff & Placements [Audited] | BengalCampus';
     metaDesc =
       'Comprehensive 2026–27 guide to IEM Kolkata (Salt Lake Sector V): B.Tech fees structure (₹9.45L total), WBJEE & JEE Main cutoffs, IEMJEE exam, NIRF placement report (₹6 LPA median), direct admission & hostel PG info.';
   } else {
-    metaTitle = `${college.name} (${college.shortName}): WBJEE Cutoff 2026, Fees & Courses | BengalCampus`;
+    metaTitle = `${college.shortName || college.name}: B.Tech Admission 2027, Fees, Cutoff & Placements [Audited] | BengalCampus`;
     metaDesc = `Verified WBJEE cutoffs, 2026–27 tuition fees, seat intake, and AICTE/NAAC accreditation for ${college.name} (Code #${college.wbjeebCode}). Historical closing rank benchmarks.`;
   }
 
@@ -530,6 +530,15 @@ export default async function CollegeDetailPage({ params }: PageProps) {
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
                 {college.overview}
               </p>
+
+              {/* Answer-First Featured Snippet Box (Optimised for Google AI Overviews & Position-Zero citations) */}
+              {college.overview && (
+                <div className="mt-4 p-4 bg-blue-50 border-l-4 border-[#1455B8] rounded-r-lg">
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {college.overview}
+                  </p>
+                </div>
+              )}
 
               {/* Google AI Overview & Generative Engine Snapshot (Structured for featured answer citations) */}
               <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50/80 to-slate-50 border border-blue-200/80 text-xs text-slate-800 space-y-2">

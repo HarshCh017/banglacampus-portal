@@ -77,10 +77,10 @@ export default async function AdminPage() {
         </div>
         <div className="pt-2">
           <Link
-            href="/login?role=counsellor"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl transition-all shadow-md"
+            href="/api/auth/google"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#1455B8] hover:bg-[#102A56] text-white font-bold text-sm rounded-xl transition-all shadow-md"
           >
-            <span>Log In as Counsellor / Admin</span>
+            <span>Sign In with Staff Google Account</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

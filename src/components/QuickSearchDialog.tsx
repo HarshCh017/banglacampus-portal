@@ -159,6 +159,9 @@ export function QuickSearchDialog({ isOpen, onClose }: QuickSearchDialogProps) {
         <div className="relative flex items-center px-4 py-3.5 border-b border-slate-200 bg-slate-50/50">
           <Search className="w-5 h-5 text-emerald-700 shrink-0 mr-3" />
           <input
+            id="quicksearch-input"
+            name="query"
+            aria-label="Search verified colleges, cities, and WBJEE codes"
             ref={inputRef}
             type="text"
             value={query}
