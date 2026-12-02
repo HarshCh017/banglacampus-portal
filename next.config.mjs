@@ -2,7 +2,7 @@ const isVercel = process.env.VERCEL === '1';
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'sha256-SADd6CkTx5zK+SH3J+XEB5MHv9cpDyKQRn0/OMLvuMw=' https://www.googletagmanager.com https://accounts.google.com;
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://accounts.google.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' blob: data: https:;
   font-src 'self' data: https://fonts.gstatic.com;
