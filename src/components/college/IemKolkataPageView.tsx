@@ -38,37 +38,37 @@ export const IEM_KOLKATA_FAQS: IemFaqItem[] = [
   {
     question: 'What is the four-year B.Tech fee at IEM Kolkata?',
     answer:
-      'Based on the published B.Tech fee schedule for IEM Kolkata, total 4-year (8-semester) institutional tuition is ₹9,45,000. Semester 1 is ₹1,40,000 (including ₹25,000 one-time admission fee and ₹10,000 refundable caution deposit), and Semesters 2 through 8 are ₹1,15,000 per semester. Year 1 totals ₹2,55,000 and Years 2–4 are ₹2,30,000/year. University examination fees, uniform (₹6,500), medical fee (₹1,000), and optional hostel/PG charges are separate. Students should confirm the final 2027 payable amount on their official iemcrp.com demand letter.',
+      'Based on the most recent published B.Tech fee circular for IEM Salt Lake (2026–27 cycle, iem.edu.in/admission/fees-structure/), the total 4-year (8-semester) institutional fee is ₹9,45,000: ₹9,10,000 tuition (Sem 1: ₹1,05,000 + Sems 2–8: ₹1,15,000 × 7) plus ₹25,000 one-time admission fee and ₹10,000 refundable caution deposit in Semester 1 (Year 1: ₹2,55,000; Years 2–4: ₹2,30,000/year). University semester examination fees, uniform/medical charges, and optional hostel accommodation are excluded. Final 2027–28 payable amounts are subject to official confirmation on iemcrp.com.',
   },
   {
     question: 'What is the IEM Kolkata CSE fee?',
     answer:
-      'For B.Tech Computer Science & Engineering (CSE) and allied computing specializations, the published 4-year institutional fee is ₹9,45,000 (₹1,40,000 in Semester 1 and ₹1,15,000 per semester from Semesters 2 to 8), excluding examination fees, uniform, and accommodation.',
+      'Based on the published 2026–27 fee schedule, B.Tech Computer Science & Engineering (CSE) at IEM Salt Lake has the same uniform institutional fee of ₹9,45,000 over 4 years (₹1,40,000 in Semester 1 and ₹1,15,000 per semester from Semesters 2 to 8), excluding university examination fees, uniform/medical charges, and optional hostel. Final 2027–28 fees are subject to official confirmation.',
   },
   {
     question: 'How can I get admission to IEM Kolkata?',
     answer:
-      'B.Tech admission at IEM Kolkata is governed by merit through the IEMJEE entrance examination (free registration at exam.iem.edu.in) alongside meeting Class 10 and Class 12 PCM eligibility thresholds. Historical WBJEE Code #104 and JEE Main quota benchmarks are also referenced, and high WBJEE/JEE Main rankers may qualify for merit tuition-fee waivers. All applications and admissions must be completed through official IEM channels.',
+      'For 1st-year B.Tech admission at IEM Salt Lake, the primary official entrance route is IEMJEE 2027 (free registration at exam.iem.edu.in) alongside meeting branch-wise Class 10 and Class 12 PCM eligibility requirements. For 2nd-year B.Tech Lateral Entry, diploma and eligible B.Sc. candidates apply via WBJEE JELET (wbjeeb.nic.in) or IEMJEE Lateral Entry. WBJEE and JEE Main ranks are also evaluated for merit scholarships/waivers.',
   },
   {
     question: 'What is the IEM Kolkata admission process for 2027?',
     answer:
-      'The 2027 admission workflow involves: (1) verifying Class 10/12 PCM branch eligibility, (2) registering for free at exam.iem.edu.in for IEMJEE 2027, (3) appearing in Online CBT rolling slots or the Offline pen-and-paper exam (scheduled April 3, 2027 in Kolkata), (4) receiving rank/scorecard, (5) attending institutional counselling and document verification at Ashram Building, Salt Lake Sector V, and (6) paying the Semester 1 / seat booking fee via official banking channels.',
+      'The 2027 B.Tech admission workflow involves: (1) verifying Class 10/12 PCM branch eligibility on iem.edu.in, (2) registering for free at exam.iem.edu.in for IEMJEE 2027, (3) appearing in Online CBT or the Offline pen-and-paper exam (April 3, 2027 in Kolkata), (4) reviewing your IEMJEE rank/scorecard, (5) attending institutional counselling and document verification at Ashram Building, Salt Lake Sector V, and (6) paying the Semester 1 / seat booking fee via official IEM banking channels.',
   },
   {
     question: 'Does IEM Kolkata accept WBJEE?',
     answer:
-      'IEM Kolkata holds WBJEEB Institute Code 104 and has extensive historical WBJEE closing rank archives. For the 2027 B.Tech cycle, seat allotment is conducted primarily via IEMJEE 2027, while high WBJEE ranks qualify eligible candidates for merit-based tuition fee waivers and scholarships. Candidates should verify any state counselling participation directly on wbjeeb.nic.in and iem.edu.in.',
+      'IEM Salt Lake holds WBJEEB Institute Code 104 with historical WBJEE closing rank archives. For the 2027 B.Tech cycle, primary seat allotment is conducted via IEMJEE 2027 (exam.iem.edu.in), while competitive WBJEE ranks qualify applicants for merit-based tuition fee waivers. Diploma holders can also use WBJEE JELET for 2nd-year lateral entry. Always verify current state counselling participation on wbjeeb.nic.in and iem.edu.in.',
   },
   {
     question: 'Does IEM Kolkata accept JEE Main?',
     answer:
-      'Yes, IEM Kolkata references NTA JEE Main ranks for its All-India quota / merit scholarship evaluation alongside IEMJEE 2027. Historical JEE Main CRL closing ranks for CSE have ranged between ~28,000 and ~36,000.',
+      'Yes. IEM references NTA JEE Main scores alongside IEMJEE 2027 for All-India merit evaluation and merit-based tuition fee waiver consideration, and explicitly advises IEMJEE candidates to prepare using the JEE Main PCM syllabus.',
   },
   {
     question: 'What is IEMJEE?',
     answer:
-      'IEMJEE (IEM Joint Entrance Examination) is the official entrance exam conducted by the IEM-UEM Group for B.Tech and B.Tech Lateral Entry admissions. Registration at exam.iem.edu.in carries ₹0 application fee. For 2027, the exam pattern comprises 90 MCQs (30 Physics, 30 Chemistry, 30 Mathematics) with +4/−1 marking for a total of 360 marks, conducted in Online CBT (2 hours) and Offline (April 3, 2027, 3 hours) modes.',
+      'IEMJEE (IEM Joint Entrance Examination) is the official entrance test conducted by the IEM-UEM Group at exam.iem.edu.in with ₹0 application fee for B.Tech and B.Tech Lateral Entry admissions. For 2027, 1st-year B.Tech follows the PCM pattern (90 MCQs: 30 Physics, 30 Chemistry, 30 Maths; 360 marks; +4/−1 marking; Online CBT and April 3, 2027 Offline mode), while Lateral Entry follows the WB JELET pattern.',
   },
   {
     question: 'What is the WBJEE cutoff for IEM Kolkata?',
@@ -83,12 +83,12 @@ export const IEM_KOLKATA_FAQS: IemFaqItem[] = [
   {
     question: 'Does IEM Kolkata provide hostel facilities?',
     answer:
-      'IEM Kolkata does not have on-campus residential hostel buildings inside its compact Salt Lake Sector V academic complex (Ashram Building). The institution facilitates separate off-campus residential hostel arrangements for boys and girls (exact current Salt Lake hostel charges require confirmation from the IEM office), and most outstation students also choose private PGs and external student hostels within 1–3 km in Salt Lake Sector V, Karunamoyee, and New Town (typically ₹8,000–₹12,000/month with meals).',
+      'IEM Salt Lake does not have residential hostel buildings inside its Sector V academic complex (Ashram Building / Management House). The institution facilitates separate off-campus boys and girls hostel arrangements, but exact 2027–28 Salt Lake hostel and mess charges are not published in an official 2027 circular and require direct confirmation from the IEM office. Private PGs and external hostels in Salt Lake and New Town are independent third-party accommodations and are not college-owned.',
   },
   {
     question: 'Where is IEM Salt Lake located?',
     answer:
-      'IEM Kolkata is located at Ashram Building, GN-34/2, Sector V, Salt Lake Electronics Complex, Kolkata – 700091, West Bengal (alongside Management House at D-1, Sector V and the Gurukul campus). It sits inside Kolkata’s primary IT hub near Sector V Metro and Karunamoyee.',
+      'IEM Salt Lake is located at Ashram Building, GN-34/2, Sector V, Salt Lake Electronics Complex, Kolkata – 700091, West Bengal (alongside Management House at D-1, Sector V and the Gurukul campus).',
   },
   {
     question: 'Is IEM Kolkata a private or government college?',
@@ -103,17 +103,17 @@ export const IEM_KOLKATA_FAQS: IemFaqItem[] = [
   {
     question: 'What courses are available at IEM Kolkata?',
     answer:
-      'IEM Kolkata offers 4-year B.Tech programs in CSE, CSE (AI & ML), CSE (AI), CSE (Data Science), CSE (IoT), CSE (Cyber Security), CSBS, IT, ECE, EE, and Mechanical Engineering, as well as M.Tech, MBA, MCA, BBA, and BCA programs.',
+      'At the IEM Salt Lake Sector V campus, B.Tech programs include CSE, CSE (AI & ML), IT, ECE, EE, and Mechanical Engineering, alongside M.Tech, MBA, MCA, BBA, and BCA programs. Additional emerging B.Tech specializations are offered separately at UEM New Town.',
   },
   {
     question: 'What is the campus area of IEM Kolkata?',
     answer:
-      'IEM Kolkata operates as a compact, multi-building urban vertical campus in Salt Lake Sector V (Ashram Building, Management House, and Gurukul). Exact official campus acreage is not published on iem.edu.in and therefore cannot be verified as a single official acre figure; unlike large suburban residential campuses, its footprint is built vertically inside the IT corridor.',
+      'IEM Salt Lake operates as a compact, multi-building urban vertical campus in Salt Lake Sector V (Ashram Building, Management House, and Gurukul). Exact official campus acreage is not published on iem.edu.in and is therefore marked unverified.',
   },
   {
     question: 'What is the difference between IEM and UEM?',
     answer:
-      'IEM Salt Lake (est. 1989) is the flagship autonomous engineering and management campus located in Salt Lake Sector V, Kolkata. UEM Kolkata is a State Private University located in New Town, Action Area III. Both belong to the IEM-UEM educational group; UEM serves as the degree-conferring university while specific B.Tech specializations and seats are distributed across the Salt Lake and New Town campuses.',
+      'IEM Salt Lake (est. 1989) is the flagship autonomous campus located in Salt Lake Sector V, Kolkata. UEM Kolkata is a separate State Private University campus located in New Town, Action Area III. Both belong to the IEM-UEM Group; UEM Kolkata serves as the degree-conferring university while maintaining its own separate New Town campus programs.',
   },
 ];
 
@@ -209,9 +209,9 @@ export function IemKolkataPageView({
             {/* Key Quick-Answer Snapshot Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
-                <span className="text-[#6a6a6a] block font-medium">4-Year B.Tech Tuition</span>
+                <span className="text-[#6a6a6a] block font-medium">4-Year B.Tech Fee (2026–27)</span>
                 <strong className="text-base sm:text-lg font-extrabold text-[#1455B8] block mt-0.5">₹9,45,000</strong>
-                <span className="text-[#6a6a6a] text-xs block">Yr 1: ₹2.55L · Yrs 2–4: ₹2.30L/yr</span>
+                <span className="text-[#6a6a6a] text-xs block">₹9.10L tuition + ₹35k adm/deposit</span>
               </div>
               <div className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0]">
                 <span className="text-[#6a6a6a] block font-medium">2027 Admission Route</span>
@@ -351,10 +351,10 @@ export function IemKolkataPageView({
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#eeeeee] pb-3">
                 <div>
                   <h2 className="font-heading font-extrabold text-xl text-[#102A56]">
-                    Courses and B.Tech Branches
+                    Courses and B.Tech Branches (IEM Salt Lake)
                   </h2>
                   <p className="text-xs text-[#6a6a6a]">
-                    Verified 4-year B.Tech disciplines ({totalVerifiedIntake.toLocaleString('en-IN')} listed Salt Lake core/allied intake) · Degrees conferred by UEM Kolkata
+                    IEM Salt Lake Sector V 4-year B.Tech programs ({totalVerifiedIntake.toLocaleString('en-IN')} est. intake) · Degrees conferred by UEM Kolkata. (UEM New Town courses are offered separately at New Town.)
                   </p>
                 </div>
                 <Link href="/courses" className="text-xs font-bold text-[#1455B8] hover:underline">
@@ -379,9 +379,9 @@ export function IemKolkataPageView({
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs text-[#3f3f3f]">
+                      <span>Campus: <strong>IEM Salt Lake</strong></span>
                       <span>Duration: <strong>4 Years</strong></span>
                       <span>Est. Intake: <strong>{prog.intakeEst || 'Per AICTE'}</strong></span>
-                      <span>Route: <strong>IEMJEE 2027</strong></span>
                       <span>Degree: <strong>UEM Kolkata</strong></span>
                     </div>
                   </div>
@@ -394,10 +394,10 @@ export function IemKolkataPageView({
                   <thead className="bg-[#f7f7f7] border-b border-[#dddddd] text-[#102A56] uppercase font-bold">
                     <tr>
                       <th className="py-3 px-3.5">B.Tech Branch</th>
+                      <th className="py-3 px-3.5">Campus</th>
                       <th className="py-3 px-3.5">Duration</th>
                       <th className="py-3 px-3.5">Est. Intake</th>
                       <th className="py-3 px-3.5">Accreditation</th>
-                      <th className="py-3 px-3.5">Admission Route</th>
                       <th className="py-3 px-3.5">Degree Authority</th>
                     </tr>
                   </thead>
@@ -405,7 +405,7 @@ export function IemKolkataPageView({
                     {college.programs.map((prog) => (
                       <tr key={prog.slug} className="hover:bg-[#FAFBFD]">
                         <td className="py-3 px-3.5 font-semibold text-[#102A56]">
-                          {['cse', 'it', 'cse-aiml', 'cse-ai', 'cse-ds', 'ece', 'ee', 'me'].includes(prog.slug) ? (
+                          {['cse', 'it', 'cse-aiml', 'ece', 'ee', 'me'].includes(prog.slug) ? (
                             <Link href={`/courses/${prog.slug}`} className="hover:text-[#1455B8] hover:underline">
                               {prog.name}
                             </Link>
@@ -413,6 +413,7 @@ export function IemKolkataPageView({
                             prog.name
                           )}
                         </td>
+                        <td className="py-3 px-3.5">IEM Salt Lake (Sector V)</td>
                         <td className="py-3 px-3.5">4 Years (8 Sem)</td>
                         <td className="py-3 px-3.5 font-mono">{prog.intakeEst ? `${prog.intakeEst} seats` : 'Per AICTE'}</td>
                         <td className="py-3 px-3.5">
@@ -426,7 +427,6 @@ export function IemKolkataPageView({
                             {prog.nbaAccredited ? 'NBA Accredited' : 'AICTE Approved'}
                           </span>
                         </td>
-                        <td className="py-3 px-3.5">IEMJEE 2027 / Merit</td>
                         <td className="py-3 px-3.5">UEM Kolkata</td>
                       </tr>
                     ))}
@@ -452,30 +452,43 @@ export function IemKolkataPageView({
               </div>
 
               {/* Entrance Route Breakdown */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div className="p-4 rounded-xl bg-[#EAF2FF]/60 border border-[#BFDBFE] space-y-1.5">
-                  <span className="font-bold text-[#1455B8] uppercase block">Primary Route: IEMJEE 2027</span>
+                  <span className="font-bold text-[#1455B8] uppercase block">1. IEMJEE 2027 (Primary)</span>
                   <p className="text-[#222222] leading-relaxed">
-                    Free entrance exam (<strong>₹0 fee</strong>) at{' '}
+                    Official B.Tech entrance test (<strong>₹0 fee</strong>) at{' '}
                     <a href="https://exam.iem.edu.in" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline font-semibold">
                       exam.iem.edu.in
                     </a>
-                    . <strong>90 MCQs</strong> (30 Physics, 30 Chemistry, 30 Maths), +4/−1 marking, 360 marks. Online CBT rolling slots (2 hrs) or Offline exam on <strong>April 3, 2027</strong> (3 hrs).
+                    . 90 MCQs (30P/30C/30M), +4/−1, 360 marks. Online CBT &amp; Offline (<strong>April 3, 2027</strong>).{' '}
+                    <a href="https://iem.edu.in/iemjee-2027/" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline">
+                      Official IEMJEE Notice
+                    </a>
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
-                  <span className="font-bold text-[#0B7A62] uppercase block">WBJEE 2027 (Code #104)</span>
+                  <span className="font-bold text-[#0B7A62] uppercase block">2. WBJEE (Code #104)</span>
                   <p className="text-[#3f3f3f] leading-relaxed">
-                    WBJEEB Institute Code 104 provides historical state cutoff benchmarks. High WBJEE ranks qualify IEM applicants for merit-based tuition fee waivers; verify state seat matrix updates on{' '}
+                    Historical state counselling archive &amp; merit tuition-fee waiver benchmark. Verify any 2027 state seat matrix participation directly at{' '}
                     <a href="https://wbjeeb.nic.in" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline">
                       wbjeeb.nic.in
                     </a>.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
-                  <span className="font-bold text-[#102A56] uppercase block">JEE Main (All-India Quota)</span>
+                  <span className="font-bold text-[#102A56] uppercase block">3. JEE Main</span>
                   <p className="text-[#3f3f3f] leading-relaxed">
-                    Outstation and All-India applicants may apply via IEMJEE 2027 or submit NTA JEE Main CRL scores for All-India quota &amp; merit scholarship consideration.
+                    Referenced for All-India merit evaluation &amp; scholarship waivers, and serves as the syllabus benchmark for IEMJEE PCM preparation.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
+                  <span className="font-bold text-[#102A56] uppercase block">4. JELET (Lateral Entry)</span>
+                  <p className="text-[#3f3f3f] leading-relaxed">
+                    2nd-year B.Tech entry for Diploma / B.Sc. graduates via{' '}
+                    <a href="https://wbjeeb.nic.in" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline">
+                      WBJEE JELET
+                    </a>{' '}
+                    or IEMJEE Lateral Entry (JELET syllabus).
                   </p>
                 </div>
               </div>
@@ -524,7 +537,7 @@ export function IemKolkataPageView({
                     IEM Kolkata Fees Structure 2027
                   </h2>
                   <p className="text-xs text-[#6a6a6a]">
-                    Verified 8-semester B.Tech fee schedule (2026–27 published circular; 2027–28 final challans subject to iemcrp.com confirmation)
+                    Most recent published circular (<strong>2026–27 Cycle</strong> · iem.edu.in/admission/fees-structure/) — 2027–28 final challans are <strong>subject to official confirmation</strong> via iemcrp.com.
                   </p>
                 </div>
                 <a
@@ -533,7 +546,7 @@ export function IemKolkataPageView({
                   rel="noopener noreferrer"
                   className="text-xs text-[#0B7A62] hover:underline font-semibold inline-flex items-center gap-1"
                 >
-                  <span>Official Fee Circular</span>
+                  <span>Official Fee Circular (2026–27)</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -541,19 +554,19 @@ export function IemKolkataPageView({
               {/* Reconciled Summary Cards (Resolving 9.20L-10.20L vs 9.45L discrepancy) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1">
-                  <span className="text-[#6a6a6a] font-medium block">Annual Tuition Schedule</span>
+                  <span className="text-[#6a6a6a] font-medium block">Year-Wise Breakdown (2026–27)</span>
                   <strong className="text-base font-extrabold text-[#102A56] block">₹2,55,000 (Year 1)</strong>
                   <span className="text-[#3f3f3f] block">₹2,30,000 / year (Years 2, 3 &amp; 4)</span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#EAF2FF]/70 border border-[#BFDBFE] space-y-1">
-                  <span className="text-[#1455B8] font-bold block">Total 4-Year Tuition (8 Sem)</span>
+                  <span className="text-[#1455B8] font-bold block">4-Year Institutional Total (2026–27)</span>
                   <strong className="text-lg font-extrabold text-[#1455B8] block">₹9,45,000</strong>
-                  <span className="text-[#3f3f3f] block">₹1.40L (Sem 1) + 7 × ₹1.15L</span>
+                  <span className="text-[#3f3f3f] block">₹9,10,000 tuition + ₹35,000 adm/deposit</span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1">
-                  <span className="text-[#6a6a6a] font-medium block">Included One-Time / Deposit</span>
-                  <strong className="text-base font-extrabold text-[#102A56] block">₹35,000 (in Sem 1)</strong>
-                  <span className="text-[#3f3f3f] block">₹25k admission + ₹10k caution deposit</span>
+                  <span className="text-[#6a6a6a] font-medium block">Excluded Separate Charges</span>
+                  <strong className="text-base font-extrabold text-[#102A56] block">Exam, Kit &amp; Hostel</strong>
+                  <span className="text-[#3f3f3f] block">Uni exam fees, ~₹7.5k kit/med, opt. hostel</span>
                 </div>
               </div>
 
@@ -869,15 +882,15 @@ export function IemKolkataPageView({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
-                  <strong className="text-[#102A56] block text-sm">Institution-Facilitated Hostels</strong>
+                  <strong className="text-[#102A56] block text-sm">Institution-Facilitated Off-Campus Hostels</strong>
                   <p className="text-[#3f3f3f] leading-relaxed">
-                    IEM Kolkata does <strong>not</strong> operate residential hostel buildings inside its GN-34/2 Ashram academic complex. Separate off-campus boys and girls hostel arrangements are coordinated by the institution; <strong>exact 2027 Salt Lake hostel seat rent and mess charges require direct confirmation</strong> from the IEM Ashram office.
+                    IEM Salt Lake does <strong>not</strong> operate residential hostel buildings inside its Sector V academic complex (Ashram Building / Management House). Separate off-campus boys and girls hostel arrangements are facilitated by the institution; <strong>exact 2027–28 Salt Lake hostel and mess charges are unverified in public 2027 circulars and require direct confirmation</strong> from the IEM Ashram office.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E2E8F0] space-y-1.5">
-                  <strong className="text-[#102A56] block text-sm">Private PGs &amp; External Hostels</strong>
+                  <strong className="text-[#102A56] block text-sm">Private PGs &amp; External Hostels (Third-Party)</strong>
                   <p className="text-[#3f3f3f] leading-relaxed">
-                    Most outstation students stay in private student hostels and Paying Guest (PG) accommodations located within 1–3 km in <strong>Salt Lake Sector I/II/III/V, Karunamoyee, and New Town</strong>. Typical private PG rates range from <strong>₹8,000 to ₹12,000 per month</strong> (shared furnished rooms with 3 meals, Wi-Fi, and power).
+                    Many outstation students opt for private Paying Guest (PG) accommodations and independent student hostels in <strong>Salt Lake (Sectors I, II, III, V), Karunamoyee, and New Town</strong>. These are third-party private facilities — not college-owned or official institutional charges; verify current rent, meals, and deposits directly with the accommodation provider.
                   </p>
                 </div>
               </div>
@@ -891,7 +904,11 @@ export function IemKolkataPageView({
                     Eligibility Criteria (Class 10 &amp; 12 PCM)
                   </h2>
                   <p className="text-xs text-[#6a6a6a]">
-                    Minimum academic thresholds alongside IEMJEE 2027 qualification
+                    2027–28 B.Tech eligibility thresholds (Source:{' '}
+                    <a href="https://iem.edu.in/iemjee-2027/" target="_blank" rel="noopener noreferrer" className="text-[#1455B8] underline">
+                      iem.edu.in/iemjee-2027
+                    </a>{' '}
+                    · subject to final branch circular confirmation)
                   </p>
                 </div>
                 <Link href="/resources/iem-kolkata-class-12-eligibility-criteria-2027" className="text-xs font-bold text-[#1455B8] hover:underline">
@@ -903,30 +920,30 @@ export function IemKolkataPageView({
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#f7f7f7] border-b border-[#dddddd] text-[#102A56] font-bold uppercase">
                     <tr>
-                      <th className="py-2.5 px-3.5">B.Tech Branch Group</th>
-                      <th className="py-2.5 px-3.5">Class 10 &amp; 12 (PCM) Threshold</th>
+                      <th className="py-2.5 px-3.5">IEM Salt Lake B.Tech Branch</th>
+                      <th className="py-2.5 px-3.5">Published Academic Threshold (10th &amp; 12th)</th>
                       <th className="py-2.5 px-3.5">Entrance Requirement</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#eeeeee] text-[#222222]">
                     <tr>
                       <td className="py-2.5 px-3.5 font-semibold">CSE (Core)</td>
-                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">80%+ (up to 85% in select Salt Lake circulars)</td>
+                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">80%+ in 10th &amp; 12th PCM (confirm 2027 circular)</td>
                       <td className="py-2.5 px-3.5">IEMJEE 2027</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-3.5 font-semibold">CSE (AI &amp; ML)</td>
-                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">75%+ in Class 10 &amp; 12 PCM</td>
+                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">75%+ in 10th &amp; 12th PCM</td>
                       <td className="py-2.5 px-3.5">IEMJEE 2027</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3.5 font-semibold">CSE (AI) &amp; Information Technology (IT)</td>
-                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">70%+ in Class 10 &amp; 12 PCM</td>
+                      <td className="py-2.5 px-3.5 font-semibold">Information Technology (IT)</td>
+                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">70%+ in 10th &amp; 12th (min 50% PCM)</td>
                       <td className="py-2.5 px-3.5">IEMJEE 2027</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3.5 font-semibold">CSE (DS / IoT / Cyber), ECE, EE, ME</td>
-                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">60%+ in Class 10 &amp; 12 (45% statutory min)</td>
+                      <td className="py-2.5 px-3.5 font-semibold">ECE, EE &amp; Mechanical (ME)</td>
+                      <td className="py-2.5 px-3.5 font-bold text-[#1455B8]">60%+ in 10th &amp; 12th (min 45% PCM)</td>
                       <td className="py-2.5 px-3.5">IEMJEE 2027</td>
                     </tr>
                   </tbody>
