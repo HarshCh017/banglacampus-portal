@@ -186,11 +186,11 @@ export function LeadCaptureForm({
       className={`bg-white rounded-xl sm:rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-6 md:p-8 transition-all ${className}`}
     >
       <div className="mb-5 sm:mb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brandBlue-100 text-brandBlue-700 text-xs font-semibold uppercase tracking-wider mb-2">
-          <ShieldCheck className="w-3.5 h-3.5 text-brandBlue-600" />
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF2FF] text-[#1455B8] text-xs font-semibold uppercase tracking-wider mb-2">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#1455B8]" />
           Verified Admission Guidance
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{headline}</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-[#102A56]">{headline}</h2>
         <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{subheadline}</p>
       </div>
 
@@ -288,7 +288,7 @@ export function LeadCaptureForm({
             <span className="text-[11px] sm:text-xs text-slate-500">Board exam or pre-board estimate</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="space-y-2.5">
             {/* Number Input */}
             <div>
               <div className="relative">
@@ -305,7 +305,7 @@ export function LeadCaptureForm({
                   className={`w-full px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm rounded-lg border text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
                     errors.twelfthPercentage
                       ? 'border-red-400 focus:ring-red-400'
-                      : 'border-slate-300 focus:ring-brandBlue-600 focus:border-brandBlue-600'
+                      : 'border-slate-300 focus:ring-[#1455B8] focus:border-[#1455B8]'
                   }`}
                 />
                 <span className="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-slate-400 font-semibold text-sm">
@@ -321,26 +321,26 @@ export function LeadCaptureForm({
             </div>
 
             {/* Radio Modifier: Percentage Type */}
-            <div className="flex flex-col justify-center space-y-1 bg-white p-2 rounded-lg border border-slate-200">
-              <span className="text-[11px] font-semibold text-slate-600">Calculate based on:</span>
-              <div className="grid grid-cols-2 gap-1.5">
-                <label className="flex items-center justify-center gap-1.5 cursor-pointer text-xs font-medium text-slate-700 py-1.5 px-2 rounded-md hover:bg-slate-50 transition-colors">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span className="text-xs font-semibold text-slate-600">Based on:</span>
+              <div className="flex items-center gap-4">
+                <label className="flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-700 py-1 px-1.5 rounded-md hover:bg-slate-50 transition-colors">
                   <input
                     id={pctTypeAggregateId}
                     type="radio"
                     value="Aggregate"
                     {...register('percentageType')}
-                    className="text-brandBlue-600 focus:ring-brandBlue-600"
+                    className="text-[#1455B8] focus:ring-[#1455B8]"
                   />
                   <span>Aggregate</span>
                 </label>
-                <label className="flex items-center justify-center gap-1.5 cursor-pointer text-xs font-medium text-slate-700 py-1.5 px-2 rounded-md hover:bg-slate-50 transition-colors">
+                <label className="flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-700 py-1 px-1.5 rounded-md hover:bg-slate-50 transition-colors">
                   <input
                     id={pctTypePcmId}
                     type="radio"
                     value="PCM"
                     {...register('percentageType')}
-                    className="text-brandBlue-600 focus:ring-brandBlue-600"
+                    className="text-[#1455B8] focus:ring-[#1455B8]"
                   />
                   <span>PCM</span>
                 </label>
@@ -415,11 +415,11 @@ export function LeadCaptureForm({
               aria-invalid={errors.consent ? 'true' : 'false'}
               aria-describedby={errors.consent ? `${consentId}-error` : undefined}
               {...register('consent')}
-              className="mt-0.5 rounded border-slate-300 text-brandBlue-600 focus:ring-brandBlue-600 h-4 w-4 shrink-0 cursor-pointer"
+              className="mt-0.5 rounded border-slate-300 text-[#1455B8] focus:ring-[#1455B8] h-4 w-4 shrink-0 cursor-pointer"
             />
             <span>
               I agree to be contacted about I.E.M admissions and counselling via Call, SMS, and WhatsApp.{' '}
-              <a href="/privacy-policy" target="_blank" className="text-brandBlue-600 underline font-medium hover:text-brandBlue-700">
+              <a href="/privacy-policy" target="_blank" className="text-[#1455B8] underline font-medium hover:text-[#0E4496]">
                 Privacy Policy
               </a>
               .
@@ -437,12 +437,12 @@ export function LeadCaptureForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-brandBlue-600 hover:bg-brandBlue-500 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brandBlue-600 focus:ring-offset-2 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+          className="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#1455B8] hover:bg-[#0E4496] active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1455B8] focus:ring-offset-2 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
               <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Verifying & Connecting...</span>
+              <span>Verifying &amp; Connecting...</span>
             </>
           ) : (
             <>
@@ -454,10 +454,10 @@ export function LeadCaptureForm({
       </form>
 
       {/* Operator SLA note */}
-      <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          Counsellor Response SLA: &lt; 15 mins
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span>Counsellor Response SLA: &lt; 15 mins</span>
         </span>
         <span>Zero Application Fee for IEMJEE</span>
       </div>

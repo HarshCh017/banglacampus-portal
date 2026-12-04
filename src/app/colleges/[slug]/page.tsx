@@ -11,6 +11,7 @@ import { CollegeHeaderEnquiry } from '@/components/college/CollegeHeaderEnquiry'
 import { CollegeMobileHeroEnquiry } from '@/components/college/CollegeMobileHeroEnquiry';
 import { CollegeGallery } from '@/components/CollegeGallery';
 import { CollegeCounsellingCard } from '@/components/college/CollegeCounsellingCard';
+import { IemKolkataPageView, IEM_KOLKATA_FAQS } from '@/components/college/IemKolkataPageView';
 import {
   MapPin,
   Building,
@@ -67,22 +68,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : `https://bengalcampus.in${rawImage}`;
   const pageUrl = `https://bengalcampus.in/colleges/${college.slug}`;
 
-  let metaTitle: string;
+  let metaTitle: Metadata['title'];
+  let ogTitle: string;
   let metaDesc: string;
 
   if (college.slug === 'haldia-institute-of-technology') {
     metaTitle = 'Haldia Institute of Technology: Fees, Cutoff & Placements 2026–27';
+    ogTitle = metaTitle;
     metaDesc =
       'Explore Haldia Institute of Technology (HIT Haldia): 2026–27 B.Tech fees, WBJEE and JEE Main cutoff data, courses, placements, hostel details and official-source links.';
   } else if (college.slug === 'asansol-engineering-college') {
     metaTitle = 'Asansol Engineering College: WBJEE Cutoff 2026, Fees & B.Tech Courses';
+    ogTitle = metaTitle;
     metaDesc = "Explore Asansol Engineering College's WBJEE admission information, available B.Tech branches, fee details and historical cutoff data. Check academic-year labels and official sources before applying.";
   } else if (college.slug === 'iem-kolkata') {
-    metaTitle = 'IEM Kolkata (Salt Lake): B.Tech Admission 2027, Fees, Cutoff & Placements [Audited] | BengalCampus';
+    ogTitle = 'IEM Kolkata Fees 2027, Admission, Cutoff & Placements | BengalCampus';
+    metaTitle = { absolute: ogTitle };
     metaDesc =
-      'Comprehensive 2026–27 guide to IEM Kolkata (Salt Lake Sector V): B.Tech fees structure (₹9.45L total), WBJEE & JEE Main cutoffs, IEMJEE exam, NIRF placement report (₹6 LPA median), direct admission & hostel PG info.';
+      'Explore IEM Kolkata B.Tech fees for 4 years, 2027 admission process, eligibility, IEMJEE, WBJEE cutoff, placements, courses and campus details.';
   } else {
     metaTitle = `${college.shortName || college.name}: B.Tech Admission 2027, Fees, Cutoff & Placements [Audited] | BengalCampus`;
+    ogTitle = metaTitle;
     metaDesc = `Verified WBJEE cutoffs, 2026–27 tuition fees, seat intake, and AICTE/NAAC accreditation for ${college.name} (Code #${college.wbjeebCode}). Historical closing rank benchmarks.`;
   }
 
@@ -93,7 +99,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: pageUrl,
     },
     openGraph: {
-      title: metaTitle,
+      title: ogTitle,
       description: metaDesc,
       url: pageUrl,
       siteName: 'BengalCampus',
@@ -110,7 +116,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: metaTitle,
+      title: ogTitle,
       description: metaDesc,
       images: [fullImageUrl],
     },
@@ -193,6 +199,13 @@ export default async function CollegeDetailPage({ params }: PageProps) {
     ],
     url: `https://bengalcampus.in/colleges/${college.slug}`,
     sameAs: college.officialWebsite ? [college.officialWebsite] : undefined,
+    ...(college.slug === 'iem-kolkata'
+      ? {
+          foundingDate: '1989',
+          email: college.contact.officialEmail,
+          telephone: '+91-33-2357-2059',
+        }
+      : {}),
     image: college.campusImageUrl
       ? (college.campusImageUrl.startsWith('http') ? college.campusImageUrl : `https://bengalcampus.in${college.campusImageUrl}`)
       : undefined,
@@ -245,68 +258,7 @@ export default async function CollegeDetailPage({ params }: PageProps) {
 
   const faqs =
     college.slug === 'iem-kolkata'
-      ? [
-          {
-            question: 'What is the full name, campus location, and difference between IEM Salt Lake and UEM Kolkata?',
-            answer:
-              'IEM Kolkata stands for Institute of Engineering & Management. Its engineering and management campuses are located at Ashram Building (GN-34/2, Sector V) and Management House (D-1, Sector V), Salt Lake Electronics Complex, Kolkata 700091. IEM Salt Lake is an autonomous institution established in 1989. In contrast, University of Engineering & Management (UEM) is an independent private university campus located in New Town, Action Area III. While both operate under the IEM-UEM Group, they have distinct administrative setups and degree-awarding frameworks.',
-          },
-          {
-            question: 'What is the official WBJEE counselling code and admission procedure for IEM Kolkata?',
-            answer:
-              'The official WBJEEB counselling institute code for IEM Kolkata is 104. While historical WBJEE centralized cutoffs serve as key comparison benchmarks, current undergraduate B.Tech admissions are conducted primarily through the official IEMJEE (IEM Joint Entrance Examination) entrance test at exam.iem.edu.in, alongside 10% All-India Quota through NTA JEE Main and direct institutional merit counselling.',
-          },
-          {
-            question: 'What is the total fee for B.Tech CSE and semester-wise fee structure at IEM Kolkata?',
-            answer:
-              'The published 4-year (8-semester) B.Tech fee structure for Computer Science & Engineering (and other engineering streams) is ₹9,45,000 in total. Semester 1 (admission semester) is ₹1,40,000, which includes one-time admission charges of ₹25,000 and a refundable caution deposit of ₹10,000. Semesters 2 through 8 are ₹1,15,000 per semester. This excludes examination fees, uniform, and optional private hostel/mess facilities.',
-          },
-          {
-            question: 'What WBJEE rank is required for B.Tech CSE and other branches at IEM Kolkata?',
-            answer:
-              'According to official WBJEE Code #104 allotment archives, General quota closing ranks for Computer Science & Engineering (CSE) typically range between 2,914 (Round 1) and 4,620 (Final/Mop-Up Round). CSE (AI & ML) closes around 6,100; Information Technology (IT) closes around 7,835; Electronics & Communication (ECE) closes around 9,850; and Electrical Engineering closes around 18,400. For AICTE Tuition Fee Waiver (TFW) quota in CSE, closing ranks close between 1,450 and 1,850.',
-          },
-          {
-            question: 'What is the minimum Class 12 percentage requirement for direct admission at IEM Kolkata?',
-            answer:
-              'Under IEM Kolkata’s published admission guidelines, minimum Class 10 and Class 12 marks thresholds apply for direct institutional counselling: 85% aggregate in PCM (Physics, Chemistry, Maths) for CSE at the Salt Lake campus; 75% for CSE (AI & ML); 70% for Information Technology; and 60% for ECE, EE, Mechanical, and allied New Town computing programmes. Candidates must also clear the IEMJEE entrance test.',
-          },
-          {
-            question: 'Can students from outside West Bengal apply to IEM Kolkata via JEE Main?',
-            answer:
-              'Yes. Candidates from outside West Bengal (All-India quota) are eligible for B.Tech admission at IEM Kolkata through NTA JEE Main Common Rank List (CRL) ranks under the 10% institutional quota or via the national online IEMJEE entrance examination. Historical All-India JEE Main CRL closing ranks for CSE have ranged between 28,000 and 36,000.',
-          },
-          {
-            question: 'Is IEMJEE mandatory for IEM Kolkata B.Tech admission, and what is the exam pattern?',
-            answer:
-              'IEMJEE is the primary entrance route conducted across multiple rolling phases from February to July. The exam has ₹0 application fee and is held in both online (remote proctored) and offline test center modes. The 2-hour objective exam comprises 120 multiple-choice questions (30 Physics, 30 Chemistry, 60 Mathematics) aligned with Class 12 CBSE and West Bengal Higher Secondary curricula.',
-          },
-          {
-            question: 'Can students get direct admission or management quota seats in IEM Kolkata without donation?',
-            answer:
-              'Yes, direct institutional admission is strictly merit-governed based on Class 12 PCM board marks (85%+ for CSE) and IEMJEE scores. IEM Kolkata strictly enforces a zero-donation policy: there are no capitation fees or cash donations. All tuition fees are standard published semester dues payable exclusively through official banking channels. Students are advised to avoid unauthorized brokers or middle-men.',
-          },
-          {
-            question: 'What is the audited NIRF placement package and median salary at IEM Kolkata?',
-            answer:
-              'In the official NIRF 2026 statutory filing (for the 2024–25 graduating cohort), 787 out of 907 eligible undergraduate students were placed with an audited median salary of ₹6.00 LPA, while 102 students opted for higher studies. CSE and IT core branches recorded an average salary of ₹6.80 LPA. Peak international/off-campus offers reached ₹72 LPA, and domestic peak offers reached ₹32 LPA. Recurring recruiters include TCS (Digital & Ninja), Cognizant, PwC India, Oracle, Adobe, Infosys, and Capgemini.',
-          },
-          {
-            question: 'Does IEM Kolkata have its own hostel, and what are the hostel/mess and PG charges?',
-            answer:
-              'IEM Kolkata does not maintain internal residential hostels within its GN-34/2 Salt Lake Sector V academic complex. Instead, students stay in private student hostels and verified Paying Guest (PG) facilities for boys and girls situated within 1 to 3 km across Salt Lake Sector V, Karunamoyee, and New Town. Monthly charges range from ₹8,000 to ₹12,000 per student, covering furnished rooms, 3 meals daily, Wi-Fi, electricity, and security.',
-          },
-          {
-            question: 'What scholarships and financial assistance are available at IEM Kolkata?',
-            answer:
-              'Eligible students can access: (1) Swami Vivekananda Merit-cum-Means (SVMCM) scholarship providing ₹60,000/year for West Bengal domicile students with 60%+ in 12th and family income under ₹2.5 LPA; (2) West Bengal Student Credit Card (WBSCC) offering collateral-free education loans up to ₹10 Lakhs at 4% simple interest; (3) AICTE Tuition Fee Waiver (TFW) covering 100% tuition fees; and (4) Institutional merit scholarships offering 100% tuition waivers for WBJEE top 1,000 rankers.',
-          },
-          {
-            question: 'How does IEM Kolkata compare to Heritage Institute of Technology (HIT) and Techno Main Salt Lake?',
-            answer:
-              'IEM Kolkata, Heritage Institute of Technology, and Techno Main Salt Lake (TMSL) form the top private engineering tier in West Bengal. IEM is renowned for its strict academic discipline (75% mandatory attendance, formal dress code), location in Sector V IT hub, and high placement consistency (₹6.00 LPA NIRF median). Heritage offers a larger 32-acre green residential campus with on-site hostels. Students can compare comprehensive fee, cutoff, and placement metrics on our dedicated IEM vs Heritage Comparison page.',
-          },
-        ]
+      ? IEM_KOLKATA_FAQS
       : college.slug === 'haldia-institute-of-technology'
       ? [
           {
@@ -407,7 +359,14 @@ export default async function CollegeDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+      {college.slug === 'iem-kolkata' ? (
+        <IemKolkataPageView
+          college={college}
+          cutoffs={collegeCutoffs}
+          relatedColleges={relatedColleges}
+        />
+      ) : (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
         {/* Breadcrumb Trail */}
         <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 text-xs text-slate-500">
           <Link href="/" className="hover:text-[#1455B8] flex items-center gap-1">
@@ -2436,6 +2395,7 @@ export default async function CollegeDetailPage({ params }: PageProps) {
           />
         </section>
       </div>
+      )}
     </>
   );
 }

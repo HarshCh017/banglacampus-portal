@@ -94,6 +94,38 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       '**5. Recruiter & Placement Reality:**\n• Major national and multinational IT recruiters (TCS, Cognizant, Wipro, Capgemini, PwC, Infosys, Deloitte) allow students from CSE, IT, CSE (AI & ML), and CSE (IoT) to sit for common campus coding assessments.\n• Core product companies (Google, Amazon, Microsoft) test Data Structures and Algorithms (DSA) and Low-Level/High-Level System Design (LLD/HLD), regardless of whether your degree suffix says Core, IT, or AI/ML.\n• Therefore, choose based on genuine interest in software vs applied data science vs hardware-connected systems, while maintaining strong problem-solving skills in C++, Java, or Python.',
     ],
   },
+  {
+    slug: 'iem-kolkata-placements-reality-check-2027',
+    title: 'IEM Kolkata Placements 2027: NIRF Median Package, Recruiters & ROI',
+    excerpt: 'Audited NIRF 2026 placement data for IEM Kolkata: ₹6.00 LPA median salary, 86.8% placement rate, CSE/IT average, and 4-year tuition ROI analysis.',
+    category: 'Placements & ROI',
+    readTime: '6 min read',
+    publishedDate: 'Cycle 2027',
+    updatedAt: '2026-12-05',
+    content: [
+      'When evaluating [IEM Kolkata](/colleges/iem-kolkata) against its ₹9,45,000 4-year B.Tech tuition fee, students should rely on audited National Institutional Ranking Framework (NIRF) median packages rather than headline international outlier offers.',
+      '**Audited 3-Year NIRF UG (4-Year B.Tech) Placement History:**\n• **2024–25 Graduating Cohort (NIRF 2026):** 907 eligible graduates · 787 placed (86.8%) · **₹6,00,000 (₹6.00 LPA) Median Salary** · 102 opted for higher studies.\n• **2023–24 Graduating Cohort (NIRF 2025):** 885 eligible graduates · 774 placed (87.5%) · **₹6,00,000 (₹6.00 LPA) Median Salary** · 85 opted for higher studies.\n• **2022–23 Graduating Cohort (NIRF 2024):** 854 eligible graduates · 742 placed (86.9%) · **₹5,50,000 (₹5.50 LPA) Median Salary** · 92 opted for higher studies.',
+      '**Median vs Average vs Highest Package:**\n• **NIRF Median Package (₹6.00 LPA):** Represents the middle salary offer across all placed B.Tech graduates.\n• **CSE / IT Branch Average (~₹6.80 LPA):** Core computing branches record higher averages than non-IT streams.\n• **Peak Offers (₹72 LPA International / ₹32 LPA Domestic):** Isolated individual offers and should not be used for baseline ROI budgeting.',
+      '**Major Corporate Recruiters:** Recurring campus recruiters include TCS (Digital & Ninja), Cognizant, PwC India, Oracle, Adobe, Infosys, Capgemini, Wipro, Amazon India, LTIMindtree, SAP Labs, and IBM India.',
+      '**Next Steps:** Review the complete [IEM Kolkata Fees & Cutoff Profile](/colleges/iem-kolkata), compare against [Heritage Institute of Technology](/compare/iem-kolkata-vs-heritage), or calculate total 4-year expenses in the [Fee Calculator](/fee-calculator).',
+    ],
+  },
+  {
+    slug: 'wbjee-tfw-scheme-complete-guide-fee-waiver-colleges',
+    title: 'WBJEE TFW Scheme 2027: Tuition Fee Waiver Eligibility & Income Limit',
+    excerpt: 'Complete guide to AICTE Tuition Fee Waiver (TFW) seats in West Bengal engineering colleges: ₹8 Lakh income limit, domicile requirement, and closing rank cutoffs.',
+    category: 'Scholarships & Fee Waivers',
+    readTime: '6 min read',
+    publishedDate: 'Cycle 2027',
+    updatedAt: '2026-12-05',
+    content: [
+      'The **AICTE Tuition Fee Waiver (TFW)** scheme reserves up to **5% supernumerary seats** across West Bengal engineering colleges for meritorious candidates from economically weaker families, waiving **100% of annual tuition fees**.',
+      '**Eligibility Criteria for WBJEE 2027 TFW Quota:**\n• **West Bengal Domicile:** Candidate must be domiciled in West Bengal with valid Proforma A1, A2, or B documentation.\n• **Annual Family Income:** Total annual family income from all sources must be **below ₹8,00,000 (₹8 Lakh)**, certified by a competent authority (BDO, SDO, or Group-A Gazetted Officer).\n• **Centralized WBJEE Counselling:** TFW seats are allotted strictly via centralized WBJEEB merit counselling.',
+      '**What TFW Covers (and Excludes):** TFW waives 100% of tuition fees across all 8 semesters. However, university registration fees, semester examination fees, caution deposits, uniform/kit charges, and hostel/mess charges remain payable.',
+      '**Historical TFW Closing Rank Benchmarks:** Because TFW saves ₹4.5L–₹9.45L over 4 years, TFW cutoffs are significantly tighter than General Open ranks (for example, in historical WBJEE Code #104 archives for [IEM Kolkata](/colleges/iem-kolkata), CSE TFW closed around ~1,450–1,850 vs ~2,914–4,620 General).',
+      'Check which TFW and General colleges fit your rank in our [WBJEE 2027 College Predictor](/wbjee-predictor) or review [IEMJEE 2027](/iemjee) and [IEM Kolkata Fees](/colleges/iem-kolkata).',
+    ],
+  },
 ];
 
 export function getResourceBySlug(slug: string): ResourceArticle | undefined {

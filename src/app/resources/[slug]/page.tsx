@@ -28,16 +28,23 @@ export async function generateMetadata({ params }: ResourceArticlePageProps): Pr
   const pageUrl = `https://bengalcampus.in/resources/${article.slug}`;
 
   return {
-    title: `${article.title} | Educational Resource`,
+    title: { absolute: `${article.title} | BengalCampus` },
     description: article.excerpt,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
-      title: article.title,
+      title: `${article.title} | BengalCampus`,
       description: article.excerpt,
       url: pageUrl,
+      siteName: 'BengalCampus',
+      locale: 'en_IN',
       type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${article.title} | BengalCampus`,
+      description: article.excerpt,
     },
     robots: {
       index: true,
@@ -59,15 +66,19 @@ export default async function ResourceArticlePage({ params }: ResourceArticlePag
     '@type': 'Article',
     headline: article.title,
     description: article.excerpt,
+    mainEntityOfPage: `https://bengalcampus.in/resources/${article.slug}`,
     author: {
-      '@type': 'EducationalOrganization',
-      name: 'Institute of Engineering & Management (IEM), Kolkata',
+      '@type': 'Organization',
+      name: 'BengalCampus Editorial & Research Desk',
+      url: 'https://bengalcampus.in/about',
     },
     publisher: {
-      '@type': 'EducationalOrganization',
-      name: 'Institute of Engineering & Management (IEM), Kolkata',
+      '@type': 'Organization',
+      name: 'BengalCampus',
+      url: 'https://bengalcampus.in',
     },
-    datePublished: '2027-01-01',
+    datePublished: '2026-11-20',
+    dateModified: article.updatedAt || '2026-12-05',
   };
 
   const breadcrumbJsonLd = {
